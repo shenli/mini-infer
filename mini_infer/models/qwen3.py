@@ -252,9 +252,18 @@ class Qwen3ForCausalLM(nn.Module):
                 self.model.embed_tokens.weight
             )
 
-    def forward(self, input_ids, positions=None):
+    def forward(
+        self, 
+        input_ids, 
+        positions=None,
+        *,
+        last_token_only: bool = False,
+    ):
         hidden_states = self.model(
             input_ids, positions
         )
+
+        if last_token_only:
+            hidden_states = hidden_states[:, -1:, :]
 
         return self.lm_head(hidden_states)

@@ -96,3 +96,31 @@ def test_local_weights(tmp_path):
         loaded.model.embed_tokens.weight
         is loaded.lm_head.weight
     )
+
+@torch.inference_mode()
+def test_last_token_logits():
+    torch.manual_seed(42)
+
+    model = Qwen3ForCausalLM(tiny_config()).eval()
+
+    input_ids = torch.tensor([
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+    ])
+
+    # Compute logits for all tokens.
+    full_logits = model(input_ids)
+
+    # Compute logits only for the last token.
+    last_logits = model(
+        input_ids,
+        last_token_only=True,
+    )
+
+    assert full_logits.shape == (2, 4, 64)
+    assert last_logits.shape == (2, 1, 64)
+
+    torch.testing.assert_close(
+        last_logits,
+        full_logits[:, -1:, :],
+    )
