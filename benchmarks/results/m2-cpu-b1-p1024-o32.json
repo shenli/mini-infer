@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "dtype": "torch.float32",
+  "workload": {
+    "device": "cpu",
+    "dtype": null,
+    "batch_size": 1,
+    "prompt_len": 1024,
+    "output_len": 32,
+    "warmup": 1,
+    "repeats": 3,
+    "json": "benchmarks/results/m2-cpu-b1-p1024-o32.json"
+  },
+  "without_cache": {
+    "ttft_ms": 1162.0267499238253,
+    "tpot_ms": 1080.0340026767262,
+    "itl_p50_ms": 1052.5647080503404,
+    "itl_p95_ms": 1331.72691706568,
+    "e2e_ms": 34514.87645902671,
+    "throughput": 0.9271364490609674,
+    "output_tokens": 32,
+    "peak_memory_mb": null,
+    "extra_memory_mb": null
+  },
+  "contiguous_cache": {
+    "ttft_ms": 1065.557959023863,
+    "tpot_ms": 53.826459675967214,
+    "itl_p50_ms": 51.84191698208451,
+    "itl_p95_ms": 67.13529187254608,
+    "e2e_ms": 2745.255999965593,
+    "throughput": 11.656472110579509,
+    "output_tokens": 32,
+    "peak_memory_mb": null,
+    "extra_memory_mb": null
+  },
+  "generated_texts_match": true
+}

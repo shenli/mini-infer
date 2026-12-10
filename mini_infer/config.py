@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass, fields
 from pathlib import Path
+from typing import Literal
 
 import torch
 
@@ -83,9 +84,13 @@ class EngineConfig:
     attention_backend: str = "naive"
 
     enable_kv_cache: bool = True
+    kv_cache_type: Literal[
+        "contiguous",
+        "preallocated",
+    ] = "contiguous"
 
-    enable_radix_cache: bool = False
     enable_cuda_graph: bool = False
+
 
     def __post_init__(self):
         if self.device == "auto":

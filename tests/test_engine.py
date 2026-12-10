@@ -20,9 +20,16 @@ class FakeModel(nn.Module):
         self.config = SimpleNamespace(
             max_position_embeddings=128,
             num_hidden_layers=2,
+            num_key_value_heads=1,
+            head_dim=1,
         )
         self.cache_lengths = []
         self.caches = []
+
+        self.dummy_param = nn.Parameter(
+            torch.empty(1),
+            requires_grad=False,
+        )
 
     def forward(self, input_ids, kv_cache=None, last_token_only=False, **kwargs):
         step = len(self.calls)
@@ -99,7 +106,7 @@ class FakeTokenizer:
         return " ".join(str(token) for token in ids)
 
 
-def make_engine(tokens, enable_kv_cache=True):
+def make_engine(tokens, enable_kv_cache=True, kv_cache_type="contiguous"):
     # Bypass __init__ to avoid downloading real weights.
     engine = Engine.__new__(Engine)
 
@@ -153,13 +160,18 @@ def test_ignore_eos():
     assert len(engine.model.calls) == 4
 
 @pytest.mark.parametrize(
-    "enable_kv_cache",
-    [True, False],
+    "enable_kv_cache, kv_cache_type",
+    [
+        (False, "contiguous"),
+        (True, "contiguous"),
+        (True, "preallocated"),
+    ],
 )
-def test_autoregressive_generation(enable_kv_cache):
+def test_autoregressive_generation(enable_kv_cache, kv_cache_type):
     engine = make_engine(
         [5, 6, 7],
         enable_kv_cache=enable_kv_cache,
+        kv_cache_type=kv_cache_type,
     )
 
     params = SamplingParams(
