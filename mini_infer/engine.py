@@ -5,6 +5,7 @@ from mini_infer.sampling import sample
 from mini_infer.models.weights import load_model
 from mini_infer.sampling import SamplingParams
 from mini_infer.config import EngineConfig
+from mini_infer.kv_cache.contiguous import ContiguousKVCache
 
 class Engine:
     def __init__(self, config: EngineConfig):
@@ -74,16 +75,39 @@ class Engine:
             device=self.config.device,
         )
 
+        prompt_len = input_ids.size(-1)
+
+        max_seq_len = min(
+            self.config.max_seq_len,
+            self.model.config.max_position_embeddings,
+        )
+
+        if prompt_len > max_seq_len:
+            raise ValueError("Prompt exceeds max_seq_len")
+
+        max_new_tokens = min(
+            params.max_new_tokens,
+            max_seq_len - prompt_len,
+        )
+
         output_ids: list[list[int]] = [
             [] for _ in range(batch_size)
         ]
 
         finished = [False] * batch_size
+
+        kv_cache = (
+            ContiguousKVCache(
+                self.model.config.num_hidden_layers
+            )
+            if self.config.enable_kv_cache
+            else None
+        )
         
-        for _ in range(params.max_new_tokens):
+        for _ in range(max_new_tokens):
             if all(finished):
                 break
-            logits = self.model(input_ids, last_token_only=True)[:, -1, :]
+            logits = self.model(input_ids, last_token_only=True, kv_cache=kv_cache)[:, -1, :]
             next_tokens = sample(logits, params)
             for i, token_id in enumerate(next_tokens.tolist()):
                 if finished[i]:
@@ -91,8 +115,11 @@ class Engine:
                 output_ids[i].append(token_id)
                 if not params.ignore_eos and token_id in self.eos_token_ids:
                     finished[i] = True
-            input_ids = torch.cat(
-                [input_ids, next_tokens.unsqueeze(-1)], 
-                dim=-1,
-            )
+            if kv_cache is not None:
+                input_ids = next_tokens.unsqueeze(-1)
+            else:
+                input_ids = torch.cat(
+                    [input_ids, next_tokens.unsqueeze(-1)],
+                    dim=-1,
+                )
         return [self.tokenizer.decode(output_ids[i], skip_special_tokens=True) for i in range(batch_size)]

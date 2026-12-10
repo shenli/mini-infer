@@ -82,6 +82,8 @@ class EngineConfig:
     page_size: int = 16
     attention_backend: str = "naive"
 
+    enable_kv_cache: bool = True
+
     enable_radix_cache: bool = False
     enable_cuda_graph: bool = False
 

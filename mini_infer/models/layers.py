@@ -61,7 +61,8 @@ class RMSNorm(nn.Module):
 
 class SwiGLU(nn.Module):
     """
-    This module implements the SwiGLU activation function, refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modular_qwen3.py for more details.
+    This module implements the SwiGLU activation function
+    Refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modular_qwen3.py for more details.
     """
     def __init__(self, hidden_size, intermediate_size):
         super().__init__()

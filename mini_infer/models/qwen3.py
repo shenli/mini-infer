@@ -4,6 +4,7 @@ import logging
 from mini_infer.models.layers import RotaryEmbedding, RMSNorm, SwiGLU, apply_rope
 from mini_infer.config import ModelConfig
 from mini_infer.attention.naive_backend import scaled_dot_product_attention
+from mini_infer.kv_cache import KVCache
 
 logger = logging.getLogger(__name__)
 
@@ -19,8 +20,11 @@ class Qwen3Attention(nn.Module):
     Returns:
         A Qwen3Attention object.
     """
-    def __init__(self, config: ModelConfig):
+    def __init__(self, config: ModelConfig, layer_id: int):
         super().__init__()
+        
+        self.layer_id = layer_id
+
 
         self.num_q_heads = config.num_attention_heads
         self.num_kv_heads = config.num_key_value_heads
@@ -57,7 +61,7 @@ class Qwen3Attention(nn.Module):
             self.head_dim, config.rms_norm_eps
         )
 
-    def forward(self, x, cos, sin, mask):
+    def forward(self, x, cos, sin, mask, kv_cache: KVCache | None = None):
         b, t, _ = x.shape
 
         def split_heads(tensor, num_heads):
@@ -83,7 +87,13 @@ class Qwen3Attention(nn.Module):
         q = apply_rope(q, cos, sin)
         k = apply_rope(k, cos, sin)
 
-        # Future KV caching belongs here.
+        # Write new KV and read all historical KV.
+        if kv_cache is not None:
+            k, v = kv_cache.update(
+                self.layer_id,
+                k,
+                v,
+            )
 
         k = k.repeat_interleave(
             self.num_groups, dim=1
@@ -112,10 +122,10 @@ class Qwen3DecoderLayer(nn.Module):
     Returns:
         A Qwen3DecoderLayer object.
     """
-    def __init__(self, config: ModelConfig):
+    def __init__(self, config: ModelConfig, layer_id: int):
         super().__init__()
 
-        self.self_attn = Qwen3Attention(config)
+        self.self_attn = Qwen3Attention(config, layer_id=layer_id)
 
         self.mlp = SwiGLU(
             config.hidden_size,
@@ -132,12 +142,13 @@ class Qwen3DecoderLayer(nn.Module):
             config.rms_norm_eps,
         )
 
-    def forward(self, x, cos, sin, mask):
+    def forward(self, x, cos, sin, mask, kv_cache: KVCache | None = None):
         x = x + self.self_attn(
             self.input_layernorm(x),
             cos,
             sin,
             mask,
+            kv_cache=kv_cache,
         )
 
         return x + self.mlp(
@@ -172,8 +183,8 @@ class Qwen3Model(nn.Module):
         The decoder layers, #N_layers transformer blocks
         """
         self.layers = nn.ModuleList(
-            Qwen3DecoderLayer(config)
-            for _ in range(config.num_hidden_layers)
+            Qwen3DecoderLayer(config, layer_id=i)
+            for i in range(config.num_hidden_layers)
         )
 
         """
@@ -192,13 +203,21 @@ class Qwen3Model(nn.Module):
             config.rope_theta,
         )
 
-    def forward(self, input_ids, positions=None):
+    def forward(self, input_ids, positions=None, kv_cache: KVCache | None = None):
         b, t = input_ids.shape
+
+        past_len = (
+            kv_cache.get_seq_length()
+            if kv_cache is not None
+            else 0
+        )
 
         if positions is None:
             positions = torch.arange(
-                t, device=input_ids.device
-            ).expand(b, t)
+                past_len,
+                past_len + t,
+                device=input_ids.device,
+            ).unsqueeze(0).expand(b, -1)
 
         """
         TokenIDs to embeddings.
@@ -226,7 +245,7 @@ class Qwen3Model(nn.Module):
         [batch_size, sequence_length, hidden_size] -> [batch_size, sequence_length, hidden_size]
         """
         for layer in self.layers:
-            x = layer(x, cos, sin, mask)
+            x = layer(x, cos, sin, mask, kv_cache=kv_cache)
 
         """
         Post-attention layernorm.
@@ -258,9 +277,10 @@ class Qwen3ForCausalLM(nn.Module):
         positions=None,
         *,
         last_token_only: bool = False,
+        kv_cache: KVCache | None = None,
     ):
         hidden_states = self.model(
-            input_ids, positions
+            input_ids, positions, kv_cache=kv_cache
         )
 
         if last_token_only:
