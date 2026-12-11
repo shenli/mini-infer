@@ -1,12 +1,18 @@
 import torch
 from transformers import AutoTokenizer, GenerationConfig
 from collections.abc import Callable
+from itertools import count
+
 
 from mini_infer.sampling import sample
 from mini_infer.models.weights import load_model
 from mini_infer.sampling import SamplingParams
 from mini_infer.config import EngineConfig
 from mini_infer.kv_cache import KVCache, ContiguousKVCache, PreallocatedKVCache
+from mini_infer.scheduler import Request, RequestStatus
+from mini_infer.scheduler import Scheduler
+from mini_infer.model_runner import ModelRunner
+from mini_infer.forward_batch import ForwardMode
 
 class Engine:
     def __init__(self, config: EngineConfig):
@@ -34,6 +40,21 @@ class Engine:
             self.eos_token_ids = {eos}
         else:
             self.eos_token_ids = set(eos)
+
+        self._init_scheduler()
+
+    def _init_scheduler(self):
+        self.scheduler = Scheduler(
+            self.config.max_running_requests
+        )
+
+        self.model_runner = ModelRunner(
+            self.model,
+            self.config.device,
+            self.eos_token_ids,
+        )
+
+        self.request_ids = count()
 
     def _create_kv_cache(
         self,
@@ -166,3 +187,90 @@ class Engine:
                 break
         
         return [self.tokenizer.decode(output_ids[i], skip_special_tokens=True) for i in range(batch_size)]
+
+    def add_request(
+        self,
+        prompt: str,
+        params: SamplingParams,
+    ) -> Request:
+        """
+        This is for continous batching
+        """
+        if not self.config.enable_kv_cache:
+            raise ValueError(
+                "Continuous batching requires KV cache"
+            )
+
+        prompt_ids = self.tokenizer(
+            [prompt],
+            padding=False,
+        ).input_ids[0]
+
+        max_seq_len = min(
+            self.config.max_seq_len,
+            self.model.config.max_position_embeddings,
+        )
+
+        if not prompt_ids:
+            raise ValueError("Empty prompt")
+
+        if len(prompt_ids) > max_seq_len:
+            raise ValueError("Prompt exceeds max_seq_len")
+
+        max_new_tokens = min(
+            params.max_new_tokens,
+            max_seq_len - len(prompt_ids),
+        )
+
+        req = Request(
+            request_id=next(self.request_ids),
+            prompt_ids=prompt_ids,
+            sampling_params=params,
+            max_new_tokens=max_new_tokens,
+        )
+
+        if max_new_tokens == 0:
+            req.status = RequestStatus.FINISHED
+        else:
+            self.scheduler.add_request(req)
+
+        return req
+
+    @torch.inference_mode()
+    def step(self) -> list[Request]:
+
+        batch = self.scheduler.schedule()
+
+        # Allocate KV cache for newly admitted requests.
+        for req in batch.prefill_requests:
+
+            req.kv_cache = self._create_kv_cache(
+                batch_size=1,
+                max_seq_length=(
+                    req.prompt_len + req.max_new_tokens
+                ),
+            )
+
+        # Decode existing requests first.
+        self.model_runner.run(
+            batch.decode_requests,
+            ForwardMode.DECODE,
+        )
+
+        # Prefill newly admitted requests.
+        self.model_runner.run(
+            batch.prefill_requests,
+            ForwardMode.PREFILL,
+        )
+
+        # Remove completed requests.
+        finished = self.scheduler.remove_finished()
+
+        # Release KV cache references.
+        for req in finished:
+            req.kv_cache = None
+
+        return finished
+    
+    def has_pending_requests(self) -> bool:
+        return self.scheduler.has_pending_requests()
