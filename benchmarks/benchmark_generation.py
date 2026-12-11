@@ -241,7 +241,9 @@ def main():
     )
 
     parser.add_argument(
-        "--dtype", default=None
+        "--dtype",
+        choices=["float32", "float16", "bfloat16"],
+        default=None,
     )
 
     parser.add_argument(
@@ -290,8 +292,17 @@ def main():
         max_seq_len=args.prompt_len + args.output_len,
     )
 
+    dtype_map = {
+        "float32": torch.float32,
+        "float16": torch.float16,
+        "bfloat16": torch.bfloat16,
+    }
+
     if args.dtype is not None:
-        config = replace(config, dtype=args.dtype)
+        config = replace(
+            config,
+            dtype=dtype_map[args.dtype],
+        )
 
     # Load model weights only once.
     engine = Engine(config)
@@ -352,6 +363,38 @@ def main():
     )
 
     print("\nGenerated texts match:", texts_match)
+    if args.json:
+        path = Path(args.json)
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        result = {
+            "environment": {
+                "torch_version": torch.__version__,
+                "cuda_version": torch.version.cuda,
+                "gpu": (
+                    torch.cuda.get_device_name(
+                    torch.device(config.device)
+                )
+                if torch.device(config.device).type == "cuda"
+                else None
+                ),
+            },
+            "model": config.model_name,
+            "device": str(config.device),
+            "dtype": str(config.dtype),
+            "workload": vars(args),
+            "results": results,
+            "generated_texts_match": (
+                texts_match if len(all_outputs) > 1 else None
+            ),
+        }
+
+        path.write_text(
+            json.dumps(result, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+        print(f"\nResults saved to {path}")
 
 
 if __name__ == "__main__":

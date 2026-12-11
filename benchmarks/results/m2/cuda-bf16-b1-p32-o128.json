@@ -1,0 +1,49 @@
+{
+  "environment": {
+    "torch_version": "2.15.0+cu132",
+    "cuda_version": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "model": "Qwen/Qwen3-0.6B",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "workload": {
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "prompt_len": 32,
+    "output_len": 128,
+    "warmup": 2,
+    "repeats": 5,
+    "json": "benchmarks/results/m2/cuda-bf16-b1-p32-o128.json",
+    "cache_types": [
+      "contiguous",
+      "preallocated"
+    ]
+  },
+  "results": {
+    "contiguous": {
+      "ttft_ms": 10.506382008315995,
+      "tpot_ms": 10.06718713381808,
+      "itl_p50_ms": 10.057659994345158,
+      "itl_p95_ms": 10.209195999777876,
+      "e2e_ms": 1289.2036539997207,
+      "throughput": 99.2860977417209,
+      "output_tokens": 128,
+      "peak_memory_mb": 1163.9609375,
+      "extra_memory_mb": 27.072265625
+    },
+    "preallocated": {
+      "ttft_ms": 10.854663996724412,
+      "tpot_ms": 10.029697708701201,
+      "itl_p50_ms": 10.022902992204763,
+      "itl_p95_ms": 10.190642002271488,
+      "e2e_ms": 1284.7868499957258,
+      "throughput": 99.6274206888293,
+      "output_tokens": 128,
+      "peak_memory_mb": 1164.0703125,
+      "extra_memory_mb": 27.181640625
+    }
+  },
+  "generated_texts_match": true
+}
