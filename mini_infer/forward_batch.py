@@ -15,6 +15,14 @@ class ForwardMode(Enum):
 @dataclass
 class ForwardBatch:
     mode: ForwardMode
+
     requests: list[Request]
+
     input_ids: torch.Tensor
+
     kv_cache: KVCache
+
+    # The positions of the current tokens
+    positions: torch.Tensor | None = None
+    # The KV matrixs are padded, so need this mask to ignore the padded data
+    attention_mask: torch.Tensor | None = None

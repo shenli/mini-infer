@@ -35,6 +35,10 @@ class Request:
     def seq_len(self) -> int:
         return self.prompt_len + self.output_len
 
+    @property
+    def required_cache_tokens(self) -> int:
+        return self.prompt_len + self.max_new_tokens
+
     def is_finished(self) -> bool:
         return self.status == RequestStatus.FINISHED
 

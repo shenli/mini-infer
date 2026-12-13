@@ -18,3 +18,6 @@ class KVCache(Protocol):
         layer_id: int = 0,
     ) -> int:
         ...
+    
+    def release(self) -> None:
+        ...

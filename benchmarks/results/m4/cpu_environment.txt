@@ -1,0 +1,35 @@
+Sat Dec 12 21:29:58 PST 2026
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+Apple M5
+hw.physicalcpu: 10
+hw.logicalcpu: 10
+hw.memsize: 17179869184
+Python 3.12.13
+PyTorch: 2.15.0
+Threads: 4
+7b2dd511a6a37a197611504e5a03f60fdfdf7d17
+ M benchmarks/benchmark_serving.py
+ M examples/continuous_batching.py
+ M mini_infer/attention/naive_backend.py
+ M mini_infer/config.py
+ M mini_infer/engine.py
+ M mini_infer/forward_batch.py
+ M mini_infer/kv_cache/__init__.py
+ M mini_infer/kv_cache/base.py
+ M mini_infer/kv_cache/batched.py
+ M mini_infer/kv_cache/contiguous.py
+ M mini_infer/kv_cache/preallocated.py
+ M mini_infer/model_runner.py
+ M mini_infer/models/qwen3.py
+ M mini_infer/scheduler/request.py
+ M mini_infer/scheduler/scheduler.py
+ M tests/test_kv_cache.py
+?? benchmarks/results/m4/
+?? mini_infer/kv_cache/allocator.py
+?? mini_infer/kv_cache/memory_pool.py
+?? mini_infer/kv_cache/padded.py
+?? mini_infer/kv_cache/paged.py
+?? mini_infer/kv_cache/request_pool.py
+?? tests/test_paged_kv_cache.py

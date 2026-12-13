@@ -15,8 +15,9 @@ engine = Engine(
     EngineConfig(
         device=device,
         enable_kv_cache=True,
-        kv_cache_type="preallocated",
+        kv_cache_type="paged",
         max_running_requests=2,
+        kv_cache_capacity=1024,
     )
 )
 
@@ -57,3 +58,20 @@ while engine.has_pending_requests():
         print(
             f"Request {req.request_id}: {text}"
         )
+
+        print(
+            "Available slots:",
+            engine.allocator.available_size,
+        )
+
+        print(
+            "Request mapping:",
+            engine.request_pool.mapping,
+        )
+        
+assert (
+    engine.allocator.available_size
+    == engine.config.kv_cache_capacity
+)
+
+assert engine.request_pool.mapping == {}

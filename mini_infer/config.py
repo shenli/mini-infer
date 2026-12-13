@@ -87,10 +87,12 @@ class EngineConfig:
     kv_cache_type: Literal[
         "contiguous",
         "preallocated",
+        "paged",
     ] = "contiguous"
-
+    kv_cache_capacity: int = 1024
+    enable_padded_decode: bool = True
+    
     enable_cuda_graph: bool = False
-
 
     def __post_init__(self):
         if self.device == "auto":

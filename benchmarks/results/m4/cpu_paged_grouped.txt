@@ -1,0 +1,21 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1063.19it/s]
+
+Benchmarking: wave
+
+Benchmarking: continuous
+
+Metric                              Wave     Continuous
+-------------------------------------------------------
+elapsed_s                           9.29           9.23
+output_throughput                  24.11          24.28
+request_throughput                  0.86           0.87
+mean_ttft_ms                     2843.35        1983.36
+mean_tpot_ms                       92.48         142.81
+mean_e2e_ms                      5035.52        5475.61
+max_e2e_ms                       9231.91        9166.60
+model_forward_count               208.00         224.00
+decode_forward_count              201.00         216.00
+avg_decode_batch_size               1.07           1.00
+decode_request_count              216.00         216.00
+
+Generated token IDs match: True

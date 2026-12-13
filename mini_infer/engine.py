@@ -8,7 +8,7 @@ from mini_infer.sampling import sample
 from mini_infer.models.weights import load_model
 from mini_infer.sampling import SamplingParams
 from mini_infer.config import EngineConfig
-from mini_infer.kv_cache import KVCache, ContiguousKVCache, PreallocatedKVCache
+from mini_infer.kv_cache import KVCache, ContiguousKVCache, KVCacheAllocator, PreallocatedKVCache, PagedKVCache, ReqToTokenPool, TokenToKVPool
 from mini_infer.scheduler import Request, RequestStatus
 from mini_infer.scheduler import Scheduler
 from mini_infer.model_runner import ModelRunner
@@ -42,24 +42,59 @@ class Engine:
             self.eos_token_ids = set(eos)
 
         self._init_scheduler()
+        if (
+            config.enable_kv_cache
+            and config.kv_cache_type == "paged"
+        ):
+            self._init_kv_pool()
 
     def _init_scheduler(self):
+        max_cache_tokens = (
+            self.config.kv_cache_capacity
+            if (
+                self.config.enable_kv_cache
+                and self.config.kv_cache_type == "paged"
+            )
+            else None
+        )
         self.scheduler = Scheduler(
-            self.config.max_running_requests
+            self.config.max_running_requests,
+            max_cache_tokens,
         )
 
         self.model_runner = ModelRunner(
             self.model,
             self.config.device,
             self.eos_token_ids,
+            enable_padded_decode=self.config.enable_padded_decode,
         )
 
         self.request_ids = count()
+    
+    def _init_kv_pool(self):
+        config = self.model.config
+        param = next(self.model.parameters())
+
+        capacity = self.config.kv_cache_capacity
+
+        self.request_pool = ReqToTokenPool()
+
+        self.allocator = KVCacheAllocator(capacity)
+
+        self.memory_pool = TokenToKVPool(
+            num_layers=config.num_hidden_layers,
+            capacity=capacity,
+            num_kv_heads=config.num_key_value_heads,
+            head_dim=config.head_dim,
+            dtype=param.dtype,
+            device=param.device,
+        )
 
     def _create_kv_cache(
         self,
         batch_size: int,
         max_seq_length: int,
+        request_id: int | None = None,
     ) -> KVCache | None:
 
         if not self.config.enable_kv_cache:
@@ -83,6 +118,24 @@ class Engine:
                 max_seq_length=max_seq_length,
                 dtype=param.dtype,
                 device=param.device,
+            )
+        if self.config.kv_cache_type == "paged":
+            if request_id is None:
+                raise ValueError(
+                    "PagedKVCache requires a request ID"
+                )
+
+            if batch_size != 1:
+                raise ValueError(
+                    "PagedKVCache requires batch_size=1"
+                )
+
+            return PagedKVCache(
+                request_id=request_id,
+                num_layers=config.num_hidden_layers,
+                allocator=self.allocator,
+                memory_pool=self.memory_pool,
+                request_pool=self.request_pool,
             )
 
         raise ValueError(
@@ -112,6 +165,16 @@ class Engine:
         """
         Generate text in batch. This is a more efficient way to generate text for multiple prompts at once.
         """
+
+        if (
+            self.config.enable_kv_cache
+            and self.config.kv_cache_type == "paged"
+        ):
+            raise ValueError(
+                "Paged KV cache requires continuous batching. "
+                "Use add_request() and step()."
+            )
+        
         batch_size = len(prompts)
         if batch_size == 0:
             return []
@@ -159,32 +222,36 @@ class Engine:
             max_seq_length=prompt_len + max_new_tokens,
         )
         
-        for _ in range(max_new_tokens):
-            logits = self.model(input_ids, last_token_only=True, kv_cache=kv_cache)[:, -1, :]
-            next_tokens = sample(logits, params)
+        try:
+            for _ in range(max_new_tokens):
+                logits = self.model(input_ids, last_token_only=True, kv_cache=kv_cache)[:, -1, :]
+                next_tokens = sample(logits, params)
 
-            generated_count = 0
+                generated_count = 0
 
-            for i, token_id in enumerate(next_tokens.tolist()):
-                if finished[i]:
-                    continue
-                output_ids[i].append(token_id)
-                generated_count += 1
-                if not params.ignore_eos and token_id in self.eos_token_ids:
-                    finished[i] = True
+                for i, token_id in enumerate(next_tokens.tolist()):
+                    if finished[i]:
+                        continue
+                    output_ids[i].append(token_id)
+                    generated_count += 1
+                    if not params.ignore_eos and token_id in self.eos_token_ids:
+                        finished[i] = True
+                if kv_cache is not None:
+                    input_ids = next_tokens.unsqueeze(-1)
+                else:
+                    input_ids = torch.cat(
+                        [input_ids, next_tokens.unsqueeze(-1)],
+                        dim=-1,
+                    )
+                # Notify the caller after each generation step.
+                if on_step is not None:
+                    on_step(generated_count)
+                
+                if all(finished):
+                    break
+        finally:
             if kv_cache is not None:
-                input_ids = next_tokens.unsqueeze(-1)
-            else:
-                input_ids = torch.cat(
-                    [input_ids, next_tokens.unsqueeze(-1)],
-                    dim=-1,
-                )
-            # Notify the caller after each generation step.
-            if on_step is not None:
-                on_step(generated_count)
-            
-            if all(finished):
-                break
+                kv_cache.release()
         
         return [self.tokenizer.decode(output_ids[i], skip_special_tokens=True) for i in range(batch_size)]
 
@@ -246,9 +313,8 @@ class Engine:
 
             req.kv_cache = self._create_kv_cache(
                 batch_size=1,
-                max_seq_length=(
-                    req.prompt_len + req.max_new_tokens
-                ),
+                max_seq_length=req.required_cache_tokens,
+                request_id=req.request_id,
             )
 
         # Decode existing requests first.
@@ -268,6 +334,7 @@ class Engine:
 
         # Release KV cache references.
         for req in finished:
+            req.kv_cache.release()
             req.kv_cache = None
 
         return finished

@@ -50,3 +50,5 @@ class BatchedKVCache(KVCache):
             torch.cat(keys, dim=0),
             torch.cat(values, dim=0),
         )
+    def release(self) -> None:
+        self.caches = []
