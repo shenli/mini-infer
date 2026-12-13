@@ -43,3 +43,7 @@ class ContiguousKVCache(KVCache):
         key = self.keys[layer_id]
 
         return 0 if key is None else key.size(2)
+    
+    def release(self) -> None:
+        self.keys.clear()
+        self.values.clear()

@@ -104,7 +104,7 @@ class Qwen3Attention(nn.Module):
         )
 
         out = scaled_dot_product_attention(
-            q, k, v, mask
+            q, k, v, mask=mask
         )
 
         out = out.transpose(1, 2).reshape(b, t, -1)
@@ -203,16 +203,21 @@ class Qwen3Model(nn.Module):
             config.rope_theta,
         )
 
-    def forward(self, input_ids, positions=None, kv_cache: KVCache | None = None):
+    def forward(
+        self, 
+        input_ids, 
+        positions=None, 
+        kv_cache: KVCache | None = None,
+        mask: torch.Tensor | None = None,
+    ):
         b, t = input_ids.shape
 
-        past_len = (
-            kv_cache.get_seq_length()
-            if kv_cache is not None
-            else 0
-        )
-
         if positions is None:
+            past_len = (
+                kv_cache.get_seq_length()
+                if kv_cache is not None
+                else 0
+            )
             positions = torch.arange(
                 past_len,
                 past_len + t,
@@ -233,12 +238,6 @@ class Qwen3Model(nn.Module):
         cos, sin = self.rotary_emb(
             positions, x.dtype
         )
-
-        mask = torch.ones(
-            t, t,
-            device=x.device,
-            dtype=torch.bool,
-        ).tril()
 
         """
         Transformer blocks.
@@ -278,9 +277,10 @@ class Qwen3ForCausalLM(nn.Module):
         *,
         last_token_only: bool = False,
         kv_cache: KVCache | None = None,
+        mask: torch.Tensor | None = None,
     ):
         hidden_states = self.model(
-            input_ids, positions, kv_cache=kv_cache
+            input_ids, positions, kv_cache=kv_cache, mask=mask
         )
 
         if last_token_only:

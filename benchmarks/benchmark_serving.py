@@ -174,6 +174,23 @@ def benchmark(engine, workloads, mode):
         "max_e2e_ms": max(latencies),
     }
 
+    runner = engine.model_runner
+
+    metrics["model_forward_count"] = runner.forward_count
+
+    metrics["decode_forward_count"] = (
+        runner.decode_forward_count
+    )
+
+    metrics["avg_decode_batch_size"] = (
+        runner.decode_request_count
+        / max(1, runner.decode_forward_count)
+    )
+
+    metrics["decode_request_count"] = (
+        runner.decode_request_count
+    )
+
     outputs = {
         idx: req.output_ids.copy()
         for idx, req in requests.items()
@@ -207,6 +224,24 @@ def main():
         action="store_true",
     )
 
+    parser.add_argument(
+        "--cache-type",
+        choices=["contiguous", "preallocated", "paged"],
+        default="paged",
+    )
+
+    parser.add_argument(
+        "--decode-mode",
+        choices=["grouped", "padded"],
+        default="padded",
+    )
+
+    parser.add_argument(
+        "--kv-cache-capacity",
+        type=int,
+        default=4096,
+    )
+
     args = parser.parse_args()
 
     dtype = {
@@ -218,9 +253,14 @@ def main():
         EngineConfig(
             device=args.device,
             dtype=dtype,
-            enable_kv_cache=True,
-            kv_cache_type="preallocated",
             max_running_requests=args.max_running_requests,
+            enable_kv_cache=True,
+            kv_cache_type=args.cache_type,
+            kv_cache_capacity=args.kv_cache_capacity,
+            enable_padded_decode=(
+            args.decode_mode == "padded"
+        ),
+
         )
     )
 
@@ -237,6 +277,9 @@ def main():
 
         # Warmup
         benchmark(engine, workloads, mode)
+
+        # Reset after warmup.
+        engine.model_runner.reset_stats()
 
         # Measurement
         metrics, outputs = benchmark(
@@ -269,6 +312,16 @@ def main():
         all_outputs["wave"]
         == all_outputs["continuous"],
     )
+
+    assert not engine.has_pending_requests()
+
+    if engine.config.kv_cache_type == "paged":
+        assert (
+            engine.allocator.available_size
+            == engine.config.kv_cache_capacity
+        )
+
+        assert engine.request_pool.mapping == {}
 
 
 if __name__ == "__main__":

@@ -62,3 +62,8 @@ class PreallocatedKVCache(KVCache):
     ) -> int:
 
         return self.seq_lengths[layer_id]
+
+    def release(self) -> None:
+        self.keys = None
+        self.values = None
+        self.seq_lengths.clear()

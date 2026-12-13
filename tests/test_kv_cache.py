@@ -3,7 +3,12 @@ import pytest
 
 from mini_infer.config import ModelConfig
 from mini_infer.models.qwen3 import Qwen3ForCausalLM
-from mini_infer.kv_cache.contiguous import ContiguousKVCache
+from mini_infer.kv_cache import ContiguousKVCache, KVCacheAllocator, ReqToTokenPool, TokenToKVPool, PagedKVCache, PaddedDecodeKVCache
+
+from mini_infer.model_runner import ModelRunner
+from mini_infer.forward_batch import ForwardMode 
+from mini_infer.scheduler import Request, RequestStatus
+from mini_infer.sampling import SamplingParams
 
 def tiny_config():
     return ModelConfig(
@@ -145,3 +150,218 @@ def test_cached_decode_matches_full_forward(chunk_sizes):
         atol=1e-5,
         rtol=1e-4,
     )
+
+@torch.inference_mode()
+def test_variable_length_paged_decode():
+
+    torch.manual_seed(42)
+
+    config = tiny_config()
+    model = Qwen3ForCausalLM(config).eval()
+
+    allocator = KVCacheAllocator(32)
+    request_pool = ReqToTokenPool()
+
+    memory_pool = TokenToKVPool(
+        num_layers=config.num_hidden_layers,
+        capacity=32,
+        num_kv_heads=config.num_key_value_heads,
+        head_dim=config.head_dim,
+        dtype=torch.float32,
+        device="cpu",
+    )
+
+    sequences = [
+        [1, 2, 3, 4, 5, 6],
+        [7, 8, 9, 10],
+        [11, 12, 13, 14, 15],
+    ]
+
+    requests = []
+    expected_logits = []
+
+    params = SamplingParams(
+        temperature=0,
+        max_new_tokens=3,
+        ignore_eos=True,
+    )
+
+    for i, ids in enumerate(sequences):
+
+        cache = PagedKVCache(
+            request_id=i,
+            num_layers=config.num_hidden_layers,
+            allocator=allocator,
+            memory_pool=memory_pool,
+            request_pool=request_pool,
+        )
+
+        # Reference: independent full forward.
+        expected = model(
+            torch.tensor([ids]),
+            last_token_only=True,
+        )
+
+        expected_logits.append(expected)
+
+        # Cache all tokens except the last one.
+        model(
+            torch.tensor([ids[:-1]]),
+            kv_cache=cache,
+        )
+
+        req = Request(
+            request_id=i,
+            prompt_ids=ids[:-1],
+            sampling_params=params,
+            max_new_tokens=3,
+            output_ids=[ids[-1]],
+            status=RequestStatus.RUNNING,
+            kv_cache=cache,
+        )
+
+        requests.append(req)
+
+    expected = torch.cat(
+        expected_logits,
+        dim=0,
+    )
+
+    runner = ModelRunner(
+        model,
+        "cpu",
+        set(),
+        enable_padded_decode=True,
+    )
+
+    actual_logits = []
+
+    def hook(module, args, output):
+        actual_logits.append(output.clone())
+
+    handle = model.register_forward_hook(hook)
+
+    try:
+        runner.run(
+            requests,
+            ForwardMode.DECODE,
+        )
+    finally:
+        handle.remove()
+
+    # All requests must execute in one model forward.
+    assert len(actual_logits) == 1
+
+    # Compare actual logits.
+    torch.testing.assert_close(
+        actual_logits[0],
+        expected,
+        atol=1e-5,
+        rtol=1e-4,
+    )
+
+    # Compare generated token IDs.
+    expected_tokens = expected[:, -1, :].argmax(
+        dim=-1
+    ).tolist()
+
+    assert [
+        req.output_ids[-1]
+        for req in requests
+    ] == expected_tokens
+
+    # Verify actual cache lengths.
+    for layer_id in range(config.num_hidden_layers):
+        assert [
+            req.kv_cache.get_seq_length(layer_id)
+            for req in requests
+        ] == [6, 4, 5]
+
+    # Padding must not consume physical slots.
+    assert allocator.available_size == 32 - 15
+
+    # Release all request caches.
+    for req in requests:
+        req.kv_cache.release()
+        req.kv_cache = None
+
+    assert allocator.available_size == 32
+    assert request_pool.mapping == {}
+
+
+def test_padded_decode_cache():
+    a = ContiguousKVCache(num_layers=1)
+    b = ContiguousKVCache(num_layers=1)
+
+    # Request A: 3 historical tokens.
+    k_a = torch.randn(1, 2, 3, 4)
+    v_a = torch.randn_like(k_a)
+
+    a.update(0, k_a, v_a)
+
+    # Request B: 1 historical token.
+    k_b = torch.randn(1, 2, 1, 4)
+    v_b = torch.randn_like(k_b)
+
+    b.update(0, k_b, v_b)
+
+    batch_cache = PaddedDecodeKVCache([a, b])
+
+    # Each request receives one new token.
+    new_k = torch.randn(2, 2, 1, 4)
+    new_v = torch.randn_like(new_k)
+
+    k, v = batch_cache.update(0, new_k, new_v)
+
+    assert k.shape == (2, 2, 4, 4)
+    assert v.shape == (2, 2, 4, 4)
+
+    # Real sequence lengths must not include padding.
+    assert a.get_seq_length() == 4
+    assert b.get_seq_length() == 2
+
+    expected_a = torch.cat(
+        [k_a, new_k[0:1]], dim=2
+    )
+
+    expected_b = torch.cat(
+        [k_b, new_k[1:2]], dim=2
+    )
+
+    torch.testing.assert_close(
+        k[0:1], expected_a
+    )
+
+    torch.testing.assert_close(
+        k[1:2, :, :2, :], expected_b
+    )
+
+    # Padding must be zero.
+    assert torch.count_nonzero(
+        k[1:2, :, 2:, :]
+    ).item() == 0
+
+    # Verify value tensor as well.
+    torch.testing.assert_close(
+        v[0:1],
+        torch.cat([v_a, new_v[0:1]], dim=2),
+    )
+
+    torch.testing.assert_close(
+        v[1:2, :, :2, :],
+        torch.cat([v_b, new_v[1:2]], dim=2),
+    )
+
+    assert torch.count_nonzero(
+        v[1:2, :, 2:, :]
+    ).item() == 0
+
+    # Releasing the adapter must not release
+    # the underlying request caches.
+    batch_cache.release()
+
+    assert a.get_seq_length() == 4
+    assert b.get_seq_length() == 2
+
+    a.release()
+    b.release()
