@@ -6,6 +6,9 @@ from .memory_pool import TokenToKVPool
 from .request_pool import ReqToTokenPool
 
 
+"""
+PagedKVCache is the kv cache memory management system. Now we only support 1 as page size. 
+"""
 class PagedKVCache(KVCache):
 
     def __init__(
@@ -124,11 +127,14 @@ class PagedKVCache(KVCache):
             k.transpose(0, 1).unsqueeze(0),
             v.transpose(0, 1).unsqueeze(0),
         )
+
     def reserve_append(
         self,
         num_tokens: int,
     ) -> list[int]:
-
+        """
+        Reserved slots and append to the cache list, but don't change the sequence length
+        """
         if num_tokens <= 0:
             raise ValueError("Invalid token count")
 

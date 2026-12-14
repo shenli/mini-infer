@@ -5,6 +5,9 @@ import torch
 
 @dataclass
 class PagedAttentionMetadata:
+    """
+    This is metadata for FlashInfer
+    """
 
     kv_indptr: torch.Tensor
 
