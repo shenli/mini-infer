@@ -92,7 +92,11 @@ class EngineConfig:
     kv_cache_capacity: int = 1024
     enable_padded_decode: bool = True
     
-    enable_cuda_graph: bool = False
+    attention_backend: Literal[
+        "naive",
+        "paged_reference",
+        "flashinfer",
+    ] = "naive"
 
     def __post_init__(self):
         if self.device == "auto":

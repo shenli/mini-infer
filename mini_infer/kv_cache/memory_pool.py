@@ -64,3 +64,13 @@ class TokenToKVPool:
             self.keys[layer_id].index_select(0, indices),
             self.values[layer_id].index_select(0, indices),
         )
+
+    def get_paged_kv(
+        self,
+        layer_id: int,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+
+        return (
+            self.keys[layer_id].unsqueeze(1),
+            self.values[layer_id].unsqueeze(1),
+        )

@@ -5,6 +5,7 @@ import torch
 
 from mini_infer.scheduler import Request
 from mini_infer.kv_cache import KVCache
+from mini_infer.attention.context import PagedDecodeContext
 
 
 class ForwardMode(Enum):
@@ -26,3 +27,5 @@ class ForwardBatch:
     positions: torch.Tensor | None = None
     # The KV matrixs are padded, so need this mask to ignore the padded data
     attention_mask: torch.Tensor | None = None
+
+    paged_context: PagedDecodeContext | None = None
