@@ -1,4 +1,5 @@
 import torch
+import warnings
 
 from mini_infer.config import ModelConfig
 from mini_infer.attention.metadata import (
@@ -7,7 +8,6 @@ from mini_infer.attention.metadata import (
 from mini_infer.kv_cache.memory_pool import (
     TokenToKVPool,
 )
-
 
 class FlashInferAttentionBackend:
 
@@ -33,7 +33,13 @@ class FlashInferAttentionBackend:
             )
 
         # Lazy import.
-        import flashinfer
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=r".*is deprecated;.*",
+                module=r"flashinfer(\.|$)",
+            )
+            import flashinfer
 
         self.config = config
         self.dtype = dtype

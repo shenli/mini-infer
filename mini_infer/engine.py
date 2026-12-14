@@ -80,9 +80,7 @@ class Engine:
             param = next(self.model.parameters())
 
             paged_backend = FlashInferAttentionBackend(
-                num_q_heads=model_config.num_attention_heads,
-                num_kv_heads=model_config.num_key_value_heads,
-                head_dim=model_config.head_dim,
+                config=model_config,
                 dtype=param.dtype,
                 device=param.device,
             )
