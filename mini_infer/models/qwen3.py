@@ -1,9 +1,11 @@
 import torch
 import torch.nn as nn
 import logging
+from mini_infer.attention.context import PagedDecodeContext
 from mini_infer.models.layers import RotaryEmbedding, RMSNorm, SwiGLU, apply_rope
 from mini_infer.config import ModelConfig
 from mini_infer.attention.naive_backend import scaled_dot_product_attention
+from mini_infer.attention.context import PagedDecodeContext
 from mini_infer.kv_cache import KVCache
 
 logger = logging.getLogger(__name__)
@@ -61,7 +63,15 @@ class Qwen3Attention(nn.Module):
             self.head_dim, config.rms_norm_eps
         )
 
-    def forward(self, x, cos, sin, mask, kv_cache: KVCache | None = None):
+    def forward(
+        self,
+        x,
+        cos,
+        sin,
+        mask,
+        kv_cache: KVCache | None = None,
+        paged_context: PagedDecodeContext | None = None,
+    ):
         b, t, _ = x.shape
 
         def split_heads(tensor, num_heads):
@@ -87,28 +97,41 @@ class Qwen3Attention(nn.Module):
         q = apply_rope(q, cos, sin)
         k = apply_rope(k, cos, sin)
 
-        # Write new KV and read all historical KV.
-        if kv_cache is not None:
-            k, v = kv_cache.update(
+        if paged_context is not None:
+            # use paged attetion kernel, FlashInfer
+            paged_context.write(
                 self.layer_id,
                 k,
                 v,
             )
 
-        k = k.repeat_interleave(
-            self.num_groups, dim=1
-        )
+            out = paged_context.attend(
+                self.layer_id,
+                q,
+            )
+        else:
+            # Use native attention kernel
+            # Write new KV and read all historical KV.
+            if kv_cache is not None:
+                k, v = kv_cache.update(
+                    self.layer_id,
+                    k,
+                    v,
+                )
 
-        v = v.repeat_interleave(
-            self.num_groups, dim=1
-        )
+            k = k.repeat_interleave(
+                self.num_groups, dim=1
+            )
 
-        out = scaled_dot_product_attention(
-            q, k, v, mask=mask
-        )
+            v = v.repeat_interleave(
+                self.num_groups, dim=1
+            )
+
+            out = scaled_dot_product_attention(
+                q, k, v, mask=mask
+            )
 
         out = out.transpose(1, 2).reshape(b, t, -1)
-
         return self.o_proj(out)
 
 class Qwen3DecoderLayer(nn.Module):
@@ -142,13 +165,22 @@ class Qwen3DecoderLayer(nn.Module):
             config.rms_norm_eps,
         )
 
-    def forward(self, x, cos, sin, mask, kv_cache: KVCache | None = None):
+    def forward(
+        self, 
+        x, 
+        cos, 
+        sin, 
+        mask, 
+        kv_cache: KVCache | None = None,
+        paged_context: PagedDecodeContext | None = None,
+    ):
         x = x + self.self_attn(
             self.input_layernorm(x),
             cos,
             sin,
             mask,
             kv_cache=kv_cache,
+            paged_context=paged_context,
         )
 
         return x + self.mlp(
@@ -208,6 +240,7 @@ class Qwen3Model(nn.Module):
         input_ids, 
         positions=None, 
         kv_cache: KVCache | None = None,
+        paged_context: PagedDecodeContext | None = None,
         mask: torch.Tensor | None = None,
     ):
         b, t = input_ids.shape
@@ -244,7 +277,7 @@ class Qwen3Model(nn.Module):
         [batch_size, sequence_length, hidden_size] -> [batch_size, sequence_length, hidden_size]
         """
         for layer in self.layers:
-            x = layer(x, cos, sin, mask, kv_cache=kv_cache)
+            x = layer(x, cos, sin, mask, kv_cache=kv_cache, paged_context=paged_context)
 
         """
         Post-attention layernorm.
@@ -277,10 +310,11 @@ class Qwen3ForCausalLM(nn.Module):
         *,
         last_token_only: bool = False,
         kv_cache: KVCache | None = None,
+        paged_context: PagedDecodeContext | None = None,
         mask: torch.Tensor | None = None,
     ):
         hidden_states = self.model(
-            input_ids, positions, kv_cache=kv_cache, mask=mask
+            input_ids, positions, kv_cache=kv_cache, paged_context = paged_context, mask=mask
         )
 
         if last_token_only:

@@ -8,8 +8,11 @@ from mini_infer.forward_batch import (
     ForwardMode,
 )
 from mini_infer.kv_cache import BatchedKVCache, PaddedDecodeKVCache
-
 from mini_infer.sampling import sample
+from mini_infer.attention.base import PagedAttentionBackend
+from mini_infer.attention.context import PagedDecodeContext
+from mini_infer.attention.metadata import PagedAttentionMetadata
+from mini_infer.kv_cache import PagedKVCache
 
 
 class ModelRunner:
@@ -20,12 +23,15 @@ class ModelRunner:
         device, 
         eos_token_ids,
         *, 
-        enable_padded_decode: bool = True
+        enable_padded_decode: bool = True,
+        paged_backend: PagedAttentionBackend | None = None,
     ):
         self.model = model
         self.device = device
         self.eos_token_ids = eos_token_ids
         self.enable_padded_decode = enable_padded_decode
+
+        self.paged_backend = paged_backend
 
         # for benchmark
         self.forward_count = 0
@@ -44,10 +50,21 @@ class ModelRunner:
         if not requests:
             return
 
+        
+        if (
+            mode == ForwardMode.DECODE
+            and self.paged_backend is not None
+        ):
+            # this is the M5: metadata+slots
+            batch = self._prepare_paged_decode_batch(requests)
+            self._forward(batch)
+            return
+
         if (
             mode == ForwardMode.DECODE
             and self.enable_padded_decode
         ):
+            # this is the M4: padding + mask
             batch = self._prepare_decode_batch(requests)
 
             self._forward(batch)
@@ -127,6 +144,7 @@ class ModelRunner:
             positions=batch.positions,
             mask=batch.attention_mask,
             kv_cache=batch.kv_cache,
+            paged_context=batch.paged_context,
             last_token_only=True,
         )[:, -1, :]
 
@@ -226,3 +244,82 @@ class ModelRunner:
         self.forward_count = 0
         self.decode_forward_count = 0
         self.decode_request_count = 0
+
+
+    def _prepare_paged_decode_batch(
+        self,
+        requests: list[Request],
+    ) -> ForwardBatch:
+
+        caches = []
+        input_ids = []
+        past_lengths = []
+
+        for req in requests:
+
+            cache = req.kv_cache
+
+            if not isinstance(cache, PagedKVCache):
+                raise ValueError(
+                    "Paged attention requires PagedKVCache"
+                )
+
+            caches.append(cache)
+
+            past_lengths.append(
+                cache.get_seq_length()
+            )
+
+            input_ids.append(
+                [req.output_ids[-1]]
+            )
+
+        memory_pool = caches[0].memory_pool
+
+        if any(
+            cache.memory_pool is not memory_pool
+            for cache in caches
+        ):
+            raise RuntimeError(
+                "Requests must share the same memory pool"
+            )
+
+        # Allocate slots for the incoming tokens.
+        for cache in caches:
+            cache.reserve_append(1)
+
+        # Include both historical and newly reserved slots.
+        slot_lists = [
+            cache.request_pool.get(cache.request_id)
+            for cache in caches
+        ]
+
+        metadata = PagedAttentionMetadata.from_slot_lists(
+            slot_lists,
+            device=self.device,
+        )
+
+        self.paged_backend.prepare(metadata)
+
+        context = PagedDecodeContext(
+            caches=caches,
+            memory_pool=memory_pool,
+            backend=self.paged_backend,
+        )
+
+        return ForwardBatch(
+            mode=ForwardMode.DECODE,
+            requests=requests,
+            input_ids=torch.tensor(
+                input_ids,
+                dtype=torch.long,
+                device=self.device,
+            ),
+            positions=torch.tensor(
+                past_lengths,
+                dtype=torch.long,
+                device=self.device,
+            ).unsqueeze(-1),
+            kv_cache=None,
+            paged_context=context,
+        )

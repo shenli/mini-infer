@@ -13,6 +13,11 @@ dependencies = [
     "transformers>=5.27.0",
 ]
 
+[project.optional-dependencies]
+cuda = [
+    "flashinfer-python==0.7.7 ; platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

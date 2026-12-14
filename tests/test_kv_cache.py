@@ -10,6 +10,8 @@ from mini_infer.forward_batch import ForwardMode
 from mini_infer.scheduler import Request, RequestStatus
 from mini_infer.sampling import SamplingParams
 
+from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
+
 def tiny_config():
     return ModelConfig(
         vocab_size=64,
@@ -151,8 +153,12 @@ def test_cached_decode_matches_full_forward(chunk_sizes):
         rtol=1e-4,
     )
 
+@pytest.mark.parametrize(
+    "backend_type",
+    ["naive", "paged_reference"],
+)
 @torch.inference_mode()
-def test_variable_length_paged_decode():
+def test_variable_length_paged_decode(backend_type):
 
     torch.manual_seed(42)
 
@@ -227,11 +233,18 @@ def test_variable_length_paged_decode():
         dim=0,
     )
 
+    backend = (
+        ReferencePagedAttentionBackend()
+        if backend_type == "paged_reference"
+        else None
+    )
+    
     runner = ModelRunner(
         model,
         "cpu",
         set(),
         enable_padded_decode=True,
+        paged_backend=backend,
     )
 
     actual_logits = []

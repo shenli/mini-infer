@@ -1,0 +1,23 @@
+uv run --extra cuda python -m benchmarks.benchmark_serving \
+	--device cuda --dtype bfloat16         --max-running-requests 4         --cache-type paged         --decode-mode padded         --attention-backend naive         --variable-prompt
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 447.51it/s]
+
+Benchmarking: wave
+
+Benchmarking: continuous
+
+Metric                              Wave     Continuous
+-------------------------------------------------------
+elapsed_s                           2.03           1.40
+output_throughput                 110.26         160.37
+request_throughput                  3.94           5.73
+mean_ttft_ms                      563.94         217.78
+mean_tpot_ms                       15.50          18.91
+mean_e2e_ms                       966.86         707.75
+max_e2e_ms                       1971.57        1336.73
+model_forward_count               148.00          87.00
+decode_forward_count              141.00          79.00
+avg_decode_batch_size               1.53           2.73
+decode_request_count              216.00         216.00
+
+Generated token IDs match: False

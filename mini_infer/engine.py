@@ -4,13 +4,13 @@ from collections.abc import Callable
 from itertools import count
 
 
-from mini_infer.sampling import sample
+from mini_infer.sampling import sample, SamplingParams
 from mini_infer.models.weights import load_model
-from mini_infer.sampling import SamplingParams
 from mini_infer.config import EngineConfig
 from mini_infer.kv_cache import KVCache, ContiguousKVCache, KVCacheAllocator, PreallocatedKVCache, PagedKVCache, ReqToTokenPool, TokenToKVPool
-from mini_infer.scheduler import Request, RequestStatus
-from mini_infer.scheduler import Scheduler
+from mini_infer.scheduler import Request, RequestStatus, Scheduler
+from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
+from mini_infer.attention.flashinfer_backend import FlashInferAttentionBackend
 from mini_infer.model_runner import ModelRunner
 from mini_infer.forward_batch import ForwardMode
 
@@ -62,11 +62,35 @@ class Engine:
             max_cache_tokens,
         )
 
+        paged_backend = None
+        if self.config.attention_backend == "paged_reference":
+
+            if (
+                not self.config.enable_kv_cache
+                or self.config.kv_cache_type != "paged"
+            ):
+                raise ValueError(
+                    "Paged backend requires paged KV cache"
+                )
+
+            paged_backend = ReferencePagedAttentionBackend()
+
+        elif self.config.attention_backend == "flashinfer":
+            model_config = self.model.config
+            param = next(self.model.parameters())
+
+            paged_backend = FlashInferAttentionBackend(
+                config=model_config,
+                dtype=param.dtype,
+                device=param.device,
+            )
+
         self.model_runner = ModelRunner(
             self.model,
             self.config.device,
             self.eos_token_ids,
             enable_padded_decode=self.config.enable_padded_decode,
+            paged_backend=paged_backend,
         )
 
         self.request_ids = count()
