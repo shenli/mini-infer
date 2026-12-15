@@ -6,13 +6,25 @@ from mini_infer.scheduler import Request
 from mini_infer.forward_batch import (
     ForwardBatch,
     ForwardMode,
+    pack_prefill_inputs,
 )
-from mini_infer.kv_cache import BatchedKVCache, PaddedDecodeKVCache
+from mini_infer.kv_cache import (
+    BatchedKVCache, PaddedDecodeKVCache, PagedKVCache
+)
 from mini_infer.sampling import sample
-from mini_infer.attention.base import PagedAttentionBackend
-from mini_infer.attention.context import PagedDecodeContext
-from mini_infer.attention.metadata import PagedAttentionMetadata
-from mini_infer.kv_cache import PagedKVCache
+from mini_infer.attention.base import (
+    PagedAttentionBackend,
+    PackedPrefillAttentionBackend,
+)
+from mini_infer.attention.context import (
+    PagedDecodeContext,
+    PackedPrefillContext,
+)
+
+from mini_infer.attention.metadata import (
+    PagedAttentionMetadata,
+    PackedPrefillMetadata,
+)
 
 
 class ModelRunner:
@@ -25,6 +37,9 @@ class ModelRunner:
         *, 
         enable_padded_decode: bool = True,
         paged_backend: PagedAttentionBackend | None = None,
+        packed_prefill_backend: (
+            PackedPrefillAttentionBackend | None
+        ) = None,
     ):
         self.model = model
         self.device = device
@@ -32,13 +47,24 @@ class ModelRunner:
         self.enable_padded_decode = enable_padded_decode
 
         self.paged_backend = paged_backend
+        self.packed_prefill_backend = packed_prefill_backend
 
         # for benchmark
         self.forward_count = 0
         self.decode_forward_count = 0
         self.decode_request_count = 0
+        self.prefill_forward_count = 0
+        self.prefill_request_count = 0
+        self.prefill_token_count = 0
 
-
+        
+    def reset_stats(self) -> None:
+        self.forward_count = 0
+        self.decode_forward_count = 0
+        self.decode_request_count = 0
+        self.prefill_forward_count = 0
+        self.prefill_request_count = 0
+        self.prefill_token_count = 0
     
     @torch.inference_mode()
     def run(
@@ -66,6 +92,18 @@ class ModelRunner:
         ):
             # this is the M4: padding + mask
             batch = self._prepare_decode_batch(requests)
+
+            self._forward(batch)
+
+            return
+        
+        if (
+            mode == ForwardMode.PREFILL
+            and self.packed_prefill_backend is not None
+        ):
+            batch = self._prepare_packed_prefill_batch(
+                requests
+            )
 
             self._forward(batch)
 
@@ -138,7 +176,17 @@ class ModelRunner:
         if batch.mode == ForwardMode.DECODE:
             self.decode_forward_count += 1
             self.decode_request_count += len(batch.requests)
+        elif batch.mode == ForwardMode.PREFILL:
+            self.prefill_forward_count += 1
 
+            self.prefill_request_count += len(
+                batch.requests
+            )
+
+            self.prefill_token_count += (
+                batch.input_ids.numel()
+            )
+            
         logits = self.model(
             batch.input_ids,
             positions=batch.positions,
@@ -146,6 +194,7 @@ class ModelRunner:
             kv_cache=batch.kv_cache,
             paged_context=batch.paged_context,
             last_token_only=True,
+            last_token_indices=batch.last_token_indices,
         )[:, -1, :]
 
         # Each request has its own sampling parameters.
@@ -239,11 +288,6 @@ class ModelRunner:
             attention_mask=attention_mask,
             kv_cache=PaddedDecodeKVCache(caches),
         )
-    
-    def reset_stats(self) -> None:
-        self.forward_count = 0
-        self.decode_forward_count = 0
-        self.decode_request_count = 0
 
 
     def _prepare_paged_decode_batch(
@@ -322,4 +366,83 @@ class ModelRunner:
             ).unsqueeze(-1),
             kv_cache=None,
             paged_context=context,
+        )
+
+    def _prepare_packed_prefill_batch(
+        self,
+        requests: list[Request],
+    ) -> ForwardBatch:
+
+        caches = [
+            req.kv_cache
+            for req in requests
+        ]
+
+        if not all(
+            isinstance(cache, PagedKVCache)
+            for cache in caches
+        ):
+            raise ValueError(
+                "Packed prefill requires paged KV cache"
+            )
+
+        memory_pool = caches[0].memory_pool
+
+        if any(
+            cache.memory_pool is not memory_pool
+            for cache in caches
+        ):
+            raise ValueError("Expected shared memory pool")
+
+        # M6 only supports initial prefill.
+        if any(
+            cache.get_seq_length() != 0
+            for cache in caches
+        ):
+            raise ValueError("Expected empty KV cache")
+
+        input_ids, positions = pack_prefill_inputs(
+            [req.prompt_ids for req in requests],
+            device=self.device,
+        )
+
+        slot_lists = []
+
+        for req, cache in zip(requests, caches):
+
+            cache.reserve_append(
+                len(req.prompt_ids)
+            )
+
+            slots = cache.request_pool.mapping[
+                req.request_id
+            ]
+
+            slot_lists.append(list(slots))
+
+        metadata = (
+            PackedPrefillMetadata.from_slot_lists(
+                slot_lists,
+                device=self.device,
+            )
+        )
+
+        self.packed_prefill_backend.prepare(metadata)
+
+        context = PackedPrefillContext(
+            caches=caches,
+            memory_pool=memory_pool,
+            backend=self.packed_prefill_backend,
+            metadata=metadata,
+        )
+
+        return ForwardBatch(
+            mode=ForwardMode.PREFILL,
+            requests=requests,
+            input_ids=input_ids,
+            positions=positions,
+            attention_mask=None,
+            kv_cache=None,
+            paged_context=context,
+            last_token_indices=metadata.last_token_indices,
         )

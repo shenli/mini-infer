@@ -1,0 +1,63 @@
+uv run --extra cuda python -m benchmarks.benchmark_serving \
+	--device cuda --dtype float32         --max-running-requests 4         --cache-type paged         --decode-mode padded         --attention-backend paged_reference         --prefill-backend packed_reference         --variable-prompt         --warmup 1         --repeats 3
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 435.82it/s]
+Model: Qwen/Qwen3-0.6B | Device: cuda | Dtype: float32 | GPU: NVIDIA GeForce RTX 4070 Ti SUPER
+Backend: paged_reference | Cache: paged | Decode: padded
+Workload: 528ab1745c98b1cd | Requests: 8 | Max running: 4
+Prompt length: 32..256 | Output length: 8..64
+Warmup: 1 | Repeats: 3 | Arrival interval: 20.0 ms
+Warmup 1/1: wave
+Warmup 1/1: continuous
+Run 1/3: wave: 117.21 tokens/s
+Run 1/3: continuous: 157.34 tokens/s
+Run 2/3: continuous: 158.07 tokens/s
+Run 2/3: wave: 117.45 tokens/s
+Run 3/3: wave: 117.67 tokens/s
+Run 3/3: continuous: 158.62 tokens/s
+
+Metric (median [min, max] of measured runs)
+Metric                                              Wave                  Continuous
+------------------------------------------------------------------------------------
+elapsed_s                              1.91 [1.90, 1.91]           1.42 [1.41, 1.42]
+output_throughput                117.45 [117.21, 117.67]     158.07 [157.34, 158.62]
+request_throughput                     4.19 [4.19, 4.20]           5.65 [5.62, 5.67]
+input_tokens                     960.00 [960.00, 960.00]     960.00 [960.00, 960.00]
+output_tokens                    224.00 [224.00, 224.00]     224.00 [224.00, 224.00]
+input_throughput                 503.37 [502.34, 504.31]     677.46 [674.31, 679.81]
+mean_ttft_ms                     527.24 [525.46, 531.09]     229.16 [228.68, 231.73]
+ttft_p50_ms                      398.17 [396.09, 401.65]     107.56 [107.55, 108.27]
+ttft_p95_ms                   1291.69 [1288.80, 1300.18]     611.21 [610.12, 619.32]
+ttft_p99_ms                   1291.69 [1288.80, 1300.18]     660.26 [659.18, 668.59]
+max_ttft_ms                   1291.69 [1288.80, 1300.18]     672.53 [671.45, 680.90]
+mean_tpot_ms                        15.56 [15.53, 15.63]        19.96 [19.96, 20.16]
+tpot_p50_ms                         14.48 [14.46, 14.58]        20.47 [20.44, 20.63]
+tpot_p95_ms                         20.20 [20.08, 20.25]        22.76 [22.76, 22.95]
+tpot_p99_ms                         20.20 [20.08, 20.25]        23.17 [23.15, 23.30]
+max_tpot_ms                         20.20 [20.08, 20.25]        23.27 [23.25, 23.39]
+mean_e2e_ms                      922.31 [920.15, 927.61]     738.72 [738.42, 746.17]
+e2e_p50_ms                       817.64 [813.30, 822.10]     668.40 [667.31, 676.76]
+e2e_p95_ms                    1687.18 [1685.95, 1694.04]  1311.90 [1307.28, 1318.97]
+e2e_p99_ms                    1815.15 [1812.06, 1819.64]  1348.03 [1343.18, 1354.73]
+max_e2e_ms                    1847.14 [1843.59, 1851.03]  1357.06 [1352.16, 1363.67]
+model_forward_count              144.00 [144.00, 144.00]        85.00 [85.00, 85.00]
+decode_forward_count             141.00 [141.00, 141.00]        79.00 [79.00, 79.00]
+avg_decode_batch_size                  1.53 [1.53, 1.53]           2.73 [2.73, 2.73]
+decode_request_count             216.00 [216.00, 216.00]     216.00 [216.00, 216.00]
+baseline_allocated_mib        3170.26 [3170.26, 3170.26]  3170.26 [3170.26, 3170.26]
+peak_allocated_mib            3203.91 [3203.91, 3203.91]  3203.11 [3203.11, 3203.11]
+extra_peak_allocated_mib            33.65 [33.65, 33.65]        32.85 [32.85, 32.85]
+peak_reserved_mib             3222.00 [3222.00, 3222.00]  3222.00 [3222.00, 3222.00]
+prefill_forward_count                  3.00 [3.00, 3.00]           6.00 [6.00, 6.00]
+prefill_request_count                  8.00 [8.00, 8.00]           8.00 [8.00, 8.00]
+prefill_token_count              960.00 [960.00, 960.00]     960.00 [960.00, 960.00]
+avg_prefill_batch_size                 2.67 [2.67, 2.67]           1.33 [1.33, 1.33]
+
+Continuous/Wave throughput: 1.35x
+wave repeat output consistency vs run 1: 3/3
+continuous repeat output consistency vs run 1: 3/3
+
+Run 1: Generated token IDs match: True (0/8 differing requests)
+
+Run 2: Generated token IDs match: True (0/8 differing requests)
+
+Run 3: Generated token IDs match: True (0/8 differing requests)

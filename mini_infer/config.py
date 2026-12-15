@@ -98,6 +98,12 @@ class EngineConfig:
         "flashinfer",
     ] = "naive"
 
+    prefill_backend: Literal[
+        "grouped",
+        "packed_reference",
+        "flashinfer",
+    ] = "grouped"
+
     def __post_init__(self):
         if self.device == "auto":
             self.device = detect_device()

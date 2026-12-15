@@ -5,7 +5,7 @@ from mini_infer.attention.context import PagedDecodeContext
 from mini_infer.models.layers import RotaryEmbedding, RMSNorm, SwiGLU, apply_rope
 from mini_infer.config import ModelConfig
 from mini_infer.attention.naive_backend import scaled_dot_product_attention
-from mini_infer.attention.context import PagedDecodeContext
+from mini_infer.attention.base import AttentionContext
 from mini_infer.kv_cache import KVCache
 
 logger = logging.getLogger(__name__)
@@ -240,7 +240,7 @@ class Qwen3Model(nn.Module):
         input_ids, 
         positions=None, 
         kv_cache: KVCache | None = None,
-        paged_context: PagedDecodeContext | None = None,
+        paged_context: AttentionContext | None = None,
         mask: torch.Tensor | None = None,
     ):
         b, t = input_ids.shape
@@ -310,14 +310,28 @@ class Qwen3ForCausalLM(nn.Module):
         *,
         last_token_only: bool = False,
         kv_cache: KVCache | None = None,
-        paged_context: PagedDecodeContext | None = None,
+        paged_context: AttentionContext | None = None,
         mask: torch.Tensor | None = None,
+        last_token_indices: torch.Tensor | None = None,
     ):
         hidden_states = self.model(
             input_ids, positions, kv_cache=kv_cache, paged_context = paged_context, mask=mask
         )
 
-        if last_token_only:
+        if last_token_indices is not None:
+
+            if hidden_states.size(0) != 1:
+                raise ValueError(
+                    "Expected packed hidden states"
+                )
+
+            hidden_states = (
+                hidden_states[0]
+                .index_select(0, last_token_indices)
+                .unsqueeze(1)
+            )
+
+        elif last_token_only:
             hidden_states = hidden_states[:, -1:, :]
 
         return self.lm_head(hidden_states)
