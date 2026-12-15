@@ -211,6 +211,9 @@ def benchmark(engine, workloads, mode):
         "input_tokens": sum(w.prompt_len for w in workloads),
         "output_tokens": total_tokens,
     }
+    metrics["input_throughput"] = (
+        metrics["input_tokens"] / elapsed
+    )
     latency_stats(metrics, "ttft", ttfts)
     latency_stats(metrics, "tpot", tpots)
     latency_stats(metrics, "e2e", latencies)
@@ -220,6 +223,21 @@ def benchmark(engine, workloads, mode):
         "avg_decode_batch_size": runner.decode_request_count / max(1, runner.decode_forward_count),
         "decode_request_count": runner.decode_request_count,
         **memory,
+    })
+    metrics.update({
+        "prefill_forward_count":
+            runner.prefill_forward_count,
+
+        "prefill_request_count":
+            runner.prefill_request_count,
+
+        "prefill_token_count":
+            runner.prefill_token_count,
+
+        "avg_prefill_batch_size": (
+            runner.prefill_request_count
+            / max(1, runner.prefill_forward_count)
+        ),
     })
     assert_idle(engine)
     return {"metrics": metrics, "outputs": outputs, "requests": per_request}
@@ -337,6 +355,7 @@ def parse_args():
     p.add_argument("--json", type=Path, help="Save raw runs, per-request metrics, token IDs and summary")
     p.add_argument("--diagnose-mismatch", action="store_true", help="Untimed no-cache logit replay for first mismatching measured pair")
     p.add_argument("--strict-match", action="store_true", help="Exit nonzero if any wave/continuous pair differs")
+    p.add_argument("--prefill-backend",choices=["grouped", "packed_reference", "flashinfer"], default="grouped",)
     args = p.parse_args()
     for name in ("num_requests", "max_running_requests", "kv_cache_capacity", "arrival_burst_size", "repeats"):
         if getattr(args, name) <= 0:
@@ -368,6 +387,7 @@ def main():
         kv_cache_capacity=args.kv_cache_capacity,
         enable_padded_decode=args.decode_mode == "padded",
         attention_backend=args.attention_backend,
+        prefill_backend=args.prefill_backend,
     ))
     workloads = make_workloads(args, engine.tokenizer)
     lengths = [w.prompt_len + w.output_len for w in workloads]
