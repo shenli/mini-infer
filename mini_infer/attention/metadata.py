@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from itertools import accumulate
+from collections.abc import Sequence
 
 import torch
 
@@ -72,32 +73,57 @@ class PackedPrefillMetadata:
     @classmethod
     def from_slot_lists(
         cls,
-        slot_lists: list[list[int]],
+        slot_lists: Sequence[Sequence[int]],
         device: torch.device | str,
+        *,
+        query_lengths: Sequence[int] | None = None,
     ) -> "PackedPrefillMetadata":
 
-        if not slot_lists:
-            raise ValueError("Empty prefill batch")
-
-        lengths = [
+        kv_lengths = [
             len(slots)
             for slots in slot_lists
         ]
 
-        if any(length == 0 for length in lengths):
-            raise ValueError("Empty prefill request")
+        # Backward compatibility with M6.
+        if query_lengths is None:
+            query_lengths = kv_lengths
 
-        # the index of the end tokens in a ragged tensor layout
-        offsets = (0, *accumulate(lengths))
+        if not slot_lists:
+            raise ValueError("Empty prefill batch")
+
+        if len(query_lengths) != len(kv_lengths):
+            raise ValueError(
+                "Query and KV batch sizes must match"
+            )
+
+        for q_len, kv_len in zip(
+            query_lengths,
+            kv_lengths,
+        ):
+            if not 0 < q_len <= kv_len:
+                raise ValueError(
+                    "Invalid query length"
+                )
+
+        query_offsets = [0]
+
+        for length in query_lengths:
+
+            query_offsets.append(
+                query_offsets[-1] + length
+            )
 
         qo_indptr = torch.tensor(
-            offsets,
+            query_offsets,
             dtype=torch.int32,
             device=device,
         )
 
         last_token_indices = torch.tensor(
-            [end - 1 for end in offsets[1:]],
+            [
+                offset - 1
+                for offset in query_offsets[1:]
+            ],
             dtype=torch.long,
             device=device,
         )
@@ -111,7 +137,7 @@ class PackedPrefillMetadata:
 
         return cls(
             qo_indptr=qo_indptr,
-            query_offsets=offsets,
+            query_offsets=tuple(query_offsets),
             last_token_indices=last_token_indices,
             kv_metadata=kv_metadata,
         )

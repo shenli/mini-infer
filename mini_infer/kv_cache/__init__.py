@@ -8,6 +8,7 @@ from .padded import PaddedDecodeKVCache
 from .allocator import KVCacheAllocator
 from .memory_pool import TokenToKVPool
 from .request_pool import ReqToTokenPool
+from .manager import PagedKVCacheManager
 
 __all__ = [
     "KVCache",
@@ -19,4 +20,5 @@ __all__ = [
     "TokenToKVPool",
     "ReqToTokenPool"
     "PaddedDecodeKVCache"
+    "PagedKVCacheManager"
 ]
