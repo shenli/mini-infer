@@ -3,6 +3,7 @@ from collections import defaultdict
 import torch
 
 from mini_infer.scheduler import Request
+from mini_infer.scheduler.prefill import PrefillChunk
 from mini_infer.forward_batch import (
     ForwardBatch,
     ForwardMode,
@@ -20,12 +21,10 @@ from mini_infer.attention.context import (
     PagedDecodeContext,
     PackedPrefillContext,
 )
-
 from mini_infer.attention.metadata import (
     PagedAttentionMetadata,
     PackedPrefillMetadata,
 )
-
 
 class ModelRunner:
 
@@ -135,6 +134,41 @@ class ModelRunner:
             batch = self._prepare_batch(group, mode)
             self._forward(batch)
 
+
+    @torch.inference_mode()
+    def run_prefill_chunks(
+        self,
+        chunks: list[PrefillChunk],
+    ) -> None:
+
+        if not chunks:
+            return
+
+        if self.packed_prefill_backend is None:
+            raise ValueError(
+                "Chunked prefill requires a packed prefill backend"
+            )
+
+        requests = [
+            chunk.request
+            for chunk in chunks
+        ]
+
+        if len({
+            req.request_id
+            for req in requests
+        }) != len(requests):
+            raise ValueError(
+                "A request may have only one chunk per batch"
+            )
+
+        batch = self._prepare_packed_prefill_batch(
+            requests,
+            chunks=chunks,
+        )
+
+        self._forward(batch)
+
     def _prepare_batch(
         self,
         requests: list[Request],
@@ -201,7 +235,15 @@ class ModelRunner:
             last_token_indices=batch.last_token_indices,
         )[:, -1, :]
 
+        if batch.prefill_chunks is not None:
+            # for chunked prefill
+            for chunk in batch.prefill_chunks:
+                chunk.request.advance_prefill(
+                    chunk.num_tokens
+                )
+
         # Each request has its own sampling parameters.
+        """
         tokens = [
             sample(
                 logits[i:i + 1],
@@ -209,11 +251,37 @@ class ModelRunner:
             )
             for i, req in enumerate(batch.requests)
         ]
+        """
 
+        tokens = []
+        sampled_requests = []
+
+        for i, req in enumerate(batch.requests):
+
+            if batch.prefill_chunks is not None:
+                chunk = batch.prefill_chunks[i]
+
+                if not chunk.is_last:
+                    continue
+
+            sp = sample(
+                logits[i:i + 1],
+                req.sampling_params,
+            )
+
+            tokens.append(sp)
+            sampled_requests.append(req)
+
+        # Intermediate chunks do not produce output tokens.
+        if not tokens:
+            return
+            
         next_tokens = torch.cat(tokens).tolist()
 
         for req, token_id in zip(
-            batch.requests, next_tokens
+            sampled_requests,
+            next_tokens,
+            strict=True,
         ):
             req.append_token(
                 token_id,
@@ -379,6 +447,8 @@ class ModelRunner:
     def _prepare_packed_prefill_batch(
         self,
         requests: list[Request],
+         *,
+        chunks: list[PrefillChunk] | None = None,
     ) -> ForwardBatch:
 
         if not requests:
@@ -423,27 +493,55 @@ class ModelRunner:
             for cache in caches
         ]
 
-        token_chunks = []
+        if chunks is None:
+            # Existing full/partial prefill.
+            token_chunks = [
+                req.prompt_ids[prefix_len:]
+                for req, prefix_len in zip(
+                    requests,
+                    prefix_lens,
+                )
+            ]
 
-        for req, prefix_len in zip(
-            requests,
-            prefix_lens,
-        ):
-
-            if not 0 <= prefix_len < len(req.prompt_ids):
-                raise RuntimeError(
-                    "Invalid cached prefix length"
+        else:
+            # chunked prefill
+            if len(chunks) != len(requests):
+                raise ValueError(
+                    "Chunk and request counts must match"
                 )
 
-            # Only compute the unmatched tokens.
-            token_chunks.append(
-                req.prompt_ids[prefix_len:]
-            )
+            for req, chunk, prefix_len in zip(
+                requests,
+                chunks,
+                prefix_lens,
+            ):
+                if chunk.request is not req:
+                    raise ValueError(
+                        "Chunk request mismatch"
+                    )
+
+                if chunk.start != req.prefill_cursor:
+                    raise ValueError(
+                        "Chunk does not match prefill cursor"
+                    )
+
+                if chunk.start != prefix_len:
+                    raise ValueError(
+                        "Chunk does not match KV cache length"
+                    )
+
+            token_chunks = [
+                chunk.token_ids
+                for chunk in chunks
+            ]
 
         query_lengths = [
             len(ids)
             for ids in token_chunks
         ]
+
+        if any(length == 0 for length in query_lengths):
+            raise ValueError("Empty prefill chunk")
 
         # 3. Pack input IDs and absolute positions.
         input_ids, positions = pack_prefill_inputs(
@@ -501,6 +599,7 @@ class ModelRunner:
             kv_cache=None,
             paged_context=context,
             last_token_indices=metadata.last_token_indices,
+            prefill_chunks=chunks,
         )
     
     def _reserve_kv_slots(

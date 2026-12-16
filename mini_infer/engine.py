@@ -87,9 +87,32 @@ class Engine:
             )
             else None
         )
+
+        if self.config.max_num_batched_tokens is not None:
+
+            if (
+                not self.config.enable_kv_cache
+                or self.config.kv_cache_type != "paged"
+            ):
+                raise ValueError(
+                    "Chunked prefill requires paged KV cache"
+                )
+
+            if self.config.prefill_backend not in (
+                "packed_reference",
+                "flashinfer",
+            ):
+                raise ValueError(
+                    "Chunked prefill requires "
+                    "a packed prefill backend"
+                )
+
         self.scheduler = Scheduler(
             self.config.max_running_requests,
             max_cache_tokens,
+            max_num_batched_tokens=(
+                self.config.max_num_batched_tokens
+            ),
         )
 
         paged_backend = None
@@ -413,9 +436,14 @@ class Engine:
 
         batch = self.scheduler.schedule()
 
+        chunked_prefill = (
+            self.config.max_num_batched_tokens
+            is not None
+        )
+
         # 1. Admit newly scheduled requests.
         #    Match, pin and attach cached prefixes.
-        for req in batch.prefill_requests:
+        for req in batch.admitted_requests:
 
             req.kv_cache = self._create_kv_cache(
                 batch_size=1,
@@ -423,16 +451,39 @@ class Engine:
                 request_id=req.request_id,
                 prompt_ids=req.prompt_ids,
             )
+
+            if chunked_prefill:
+                req.prefill_cursor = (
+                    req.kv_cache.get_seq_length()
+                )
         
-        # 2. Check memory capacity.
+        # 2. Plan prefill chunks.
+        chunks = None
+
+        if chunked_prefill:
+
+            chunks = self.scheduler.plan_prefill(
+                batch
+            )
+        
+        # 3. Check memory capacity.
         #    All reused prefixes are already pinned.
         if self.kv_cache_manager is not None:
 
-            prefill_tokens = sum(
-                req.prompt_len
-                - req.kv_cache.get_seq_length()
-                for req in batch.prefill_requests
-            )
+            if chunks is not None:
+
+                prefill_tokens = sum(
+                    chunk.num_tokens
+                    for chunk in chunks
+                )
+
+            else:
+
+                prefill_tokens = sum(
+                    req.prompt_len
+                    - req.kv_cache.get_seq_length()
+                    for req in batch.prefill_requests
+                )
 
             decode_tokens = len(
                 batch.decode_requests
@@ -441,21 +492,30 @@ class Engine:
             self.kv_cache_manager.ensure_capacity(
                 prefill_tokens + decode_tokens
             )
+
         
         
-        # 3. Decode existing requests first.
+        # 4. Decode existing requests first.
         self.model_runner.run(
             batch.decode_requests,
             ForwardMode.DECODE,
         )
 
-        # 4. Prefill newly admitted requests.
-        self.model_runner.run(
-            batch.prefill_requests,
-            ForwardMode.PREFILL,
-        )
+        # 5. Execute prefill.
+        if chunks is not None:
 
-        # Remove completed requests.
+            self.model_runner.run_prefill_chunks(
+                chunks
+            )
+
+        else:
+
+            self.model_runner.run(
+                batch.prefill_requests,
+                ForwardMode.PREFILL,
+            )
+
+        # 6. Remove completed requests.
         finished = self.scheduler.remove_finished()
 
         # Release KV cache references.

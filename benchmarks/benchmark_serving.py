@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import random
 import statistics
 import time
@@ -27,12 +28,28 @@ from mini_infer.engine import Engine
 from mini_infer.sampling import SamplingParams
 
 
+def percentile(values, p):
+
+    if not values:
+        return None
+
+    xs = sorted(values)
+
+    rank = math.ceil(
+        len(xs) * p / 100
+    )
+
+    index = max(0, rank - 1)
+
+    return xs[index]
+
 @dataclass(frozen=True)
 class Workload:
     prompt: str
     prompt_len: int
     output_len: int
     arrival_ms: float = 0
+    kind: str = "default"
 
 
 def make_workloads(args, tokenizer):
@@ -67,6 +84,50 @@ def make_workloads(args, tokenizer):
             prompt=prompt, prompt_len=actual, output_len=o,
             arrival_ms=(i // args.arrival_burst_size) * args.arrival_interval_ms,
         ))
+    return workloads
+
+def make_mixed_prefill_decode_workloads(
+    tokenizer,
+) -> list[Workload]:
+
+    workloads = []
+
+    def make_prompt(length: int) -> str:
+
+        prompt = " hello" * length
+
+        actual_ids = tokenizer(prompt).input_ids
+
+        assert len(actual_ids) == length
+
+        return prompt
+
+    # Short prompts with long outputs.
+    for _ in range(4):
+
+        workloads.append(
+            Workload(
+                prompt=make_prompt(128),
+                prompt_len=128,
+                output_len=128,
+                arrival_ms=0,
+                kind="short",
+            )
+        )
+
+    # Long prompts arrive during decode.
+    for i in range(8):
+
+        workloads.append(
+            Workload(
+                prompt=make_prompt(1920),
+                prompt_len=1920,
+                output_len=1,
+                arrival_ms=50 + (i // 2) * 100,
+                kind="long",
+            )
+        )
+
     return workloads
 
 def make_shared_prefix_workloads(
@@ -207,6 +268,7 @@ def latency_stats(metrics, name, values):
 def benchmark(engine, workloads, mode):
     """One drained run. Timing includes queuing, tokenization and scheduling."""
     reset_benchmark_state(engine)
+    token_times: dict[int, list[float]] = {}
     assert_idle(engine)
     runner = engine.model_runner
 
@@ -243,6 +305,7 @@ def benchmark(engine, workloads, mode):
                     SamplingParams(temperature=0, max_new_tokens=workload.output_len, ignore_eos=True),
                 )
                 requests[idx] = req
+                token_times[idx] = []
                 request_index[id(req)] = idx
                 unseen_first.add(idx)
                 admitted += 1
@@ -259,6 +322,22 @@ def benchmark(engine, workloads, mode):
         # synchronous step-based engine, not an overlapped production server.
         synchronize(device)
         now = time.perf_counter() - start
+
+        for idx, req in requests.items():
+
+            timestamps = token_times[idx]
+
+            new_tokens = (
+                len(req.output_ids)
+                - len(timestamps)
+            )
+
+            # One request produces at most one output token
+            # per scheduler iteration.
+            assert new_tokens in (0, 1)
+
+            if new_tokens == 1:
+                timestamps.append(now)
 
         for idx in tuple(unseen_first):
             if requests[idx].output_ids:
@@ -373,6 +452,89 @@ def benchmark(engine, workloads, mode):
             manager.available_size
         )
 
+
+    short_itls = []
+    short_tpots = []
+    long_ttfts = []
+
+    for idx, req in requests.items():
+
+        workload = workloads[idx]
+        timestamps = token_times[idx]
+
+        assert len(timestamps) == len(req.output_ids)
+
+        if workload.kind == "short":
+
+            itls = [
+                (current - previous) * 1000
+                for previous, current in zip(
+                    timestamps,
+                    timestamps[1:],
+                )
+            ]
+
+            short_itls.extend(itls)
+
+            if itls:
+                short_tpots.append(
+                    statistics.mean(itls)
+                )
+
+        elif workload.kind == "long":
+
+            arrival = workload.arrival_ms / 1000
+
+            ttft = (
+                timestamps[0] - arrival
+            ) * 1000
+
+            long_ttfts.append(ttft)
+
+    if short_itls:
+
+        metrics["short_itl_mean_ms"] = (
+            statistics.mean(short_itls)
+        )
+
+        metrics["short_itl_p50_ms"] = percentile(
+            short_itls, 50
+        )
+
+        metrics["short_itl_p95_ms"] = percentile(
+            short_itls, 95
+        )
+
+        metrics["short_itl_p99_ms"] = percentile(
+            short_itls, 99
+        )
+
+        metrics["short_itl_max_ms"] = max(
+            short_itls
+        )
+
+        metrics["short_mean_tpot_ms"] = (
+            statistics.mean(short_tpots)
+        )
+
+    if long_ttfts:
+
+        metrics["long_mean_ttft_ms"] = (
+            statistics.mean(long_ttfts)
+        )
+
+        metrics["long_ttft_p95_ms"] = percentile(
+            long_ttfts, 95
+        )
+
+        metrics["long_ttft_max_ms"] = max(
+            long_ttfts
+        )
+    
+    metrics["avg_prefill_tokens_per_forward"] = (
+        runner.prefill_token_count
+        / max(1, runner.prefill_forward_count)
+    )
     assert_idle(engine)
     return {"metrics": metrics, "outputs": outputs, "requests": per_request}
 
@@ -509,6 +671,16 @@ def parse_args():
     p.add_argument("--prefill-backend",choices=["grouped", "packed_reference", "flashinfer"], default="grouped")
     p.add_argument("--enable-prefix-cache", action="store_true")
     p.add_argument("--shared-prefix-len", type=int, default=None)
+    p.add_argument(
+        "--max-num-batched-tokens",
+        type=int,
+        default=None,
+    )
+
+    p.add_argument(
+        "--mixed-prefill-decode",
+        action="store_true",
+    )
     args = p.parse_args()
     for name in ("num_requests", "max_running_requests", "kv_cache_capacity", "arrival_burst_size", "repeats"):
         if getattr(args, name) <= 0:
@@ -542,9 +714,15 @@ def main():
         attention_backend=args.attention_backend,
         prefill_backend=args.prefill_backend,
         enable_prefix_cache=args.enable_prefix_cache,
+        max_num_batched_tokens=args.max_num_batched_tokens,
     ))
 
-    if args.shared_prefix_len is not None:
+    if args.mixed_prefill_decode:
+
+        workloads = make_mixed_prefill_decode_workloads(
+            engine.tokenizer
+        )
+    elif args.shared_prefix_len is not None:
         workloads = make_shared_prefix_workloads(
             tokenizer=engine.tokenizer,
             num_requests=args.num_requests,

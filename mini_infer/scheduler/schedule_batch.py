@@ -13,6 +13,10 @@ class ScheduleBatch:
         default_factory=list
     )
 
+    admitted_requests: list[Request] = field(
+        default_factory=list
+    )
+
     @property
     def batch_size(self) -> int:
         return (
