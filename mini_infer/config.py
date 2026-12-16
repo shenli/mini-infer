@@ -90,6 +90,10 @@ class EngineConfig:
         "paged",
     ] = "contiguous"
     kv_cache_capacity: int = 1024
+    
+    # for radixcache
+    enable_prefix_cache: bool = False
+
     enable_padded_decode: bool = True
     
     attention_backend: Literal[

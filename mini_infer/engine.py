@@ -2,6 +2,7 @@ import torch
 from transformers import AutoTokenizer, GenerationConfig
 from collections.abc import Callable
 from itertools import count
+from collections.abc import Sequence
 
 
 from mini_infer.sampling import sample, SamplingParams
@@ -14,6 +15,10 @@ from mini_infer.attention.packed_reference import ReferencePackedPrefillAttentio
 from mini_infer.attention.flashinfer_backend import FlashInferAttentionBackend, FlashInferPackedPrefillBackend
 from mini_infer.model_runner import ModelRunner
 from mini_infer.forward_batch import ForwardMode
+from mini_infer.kv_cache.radix_cache import RadixCache
+from mini_infer.kv_cache.manager import (
+    PagedKVCacheManager,
+)
 
 class Engine:
     def __init__(self, config: EngineConfig):
@@ -42,12 +47,36 @@ class Engine:
         else:
             self.eos_token_ids = set(eos)
 
-        self._init_scheduler()
+        self.kv_cache_manager = None
+        self.radix_cache = None
+
         if (
             config.enable_kv_cache
             and config.kv_cache_type == "paged"
         ):
             self._init_kv_pool()
+        
+        self._init_scheduler()
+
+        
+        if config.enable_prefix_cache:
+            if (
+                not config.enable_kv_cache
+                or config.kv_cache_type != "paged"
+            ):
+                raise ValueError(
+                    "Prefix cache requires paged KV cache"
+                )
+
+            if config.prefill_backend not in (
+                "packed_reference",
+                "flashinfer",
+            ):
+                raise ValueError(
+                    "Prefix cache requires packed prefill"
+                )
+            self._init_radix_cache()
+        
 
     def _init_scheduler(self):
         max_cache_tokens = (
@@ -117,34 +146,58 @@ class Engine:
             enable_padded_decode=self.config.enable_padded_decode,
             paged_backend=paged_backend,
             packed_prefill_backend=packed_prefill_backend,
+            kv_cache_manager=self.kv_cache_manager,
         )
 
         self.request_ids = count()
     
     def _init_kv_pool(self):
+
         config = self.model.config
+
         param = next(self.model.parameters())
 
-        capacity = self.config.kv_cache_capacity
-
-        self.request_pool = ReqToTokenPool()
-
-        self.allocator = KVCacheAllocator(capacity)
-
-        self.memory_pool = TokenToKVPool(
+        self.kv_cache_manager = PagedKVCacheManager(
             num_layers=config.num_hidden_layers,
-            capacity=capacity,
+            capacity=self.config.kv_cache_capacity,
             num_kv_heads=config.num_key_value_heads,
             head_dim=config.head_dim,
             dtype=param.dtype,
             device=param.device,
+            enable_prefix_cache=(
+                self.config.enable_prefix_cache
+            ),
         )
+
+        # Temporary compatibility aliases.
+        manager = self.kv_cache_manager
+
+        self.allocator = manager.allocator
+        self.request_pool = manager.request_pool
+        self.memory_pool = manager.memory_pool
+        self.radix_cache = manager.radix_cache
+    
+    def _init_radix_cache(self):
+        config = self.config
+        if not config.enable_kv_cache:
+            raise ValueError(
+                "Prefix cache requires KV cache"
+            )
+
+        if config.kv_cache_type != "paged":
+            raise ValueError(
+                "Prefix cache requires paged KV cache"
+            )
+
+        self.radix_cache = RadixCache()
+
 
     def _create_kv_cache(
         self,
         batch_size: int,
         max_seq_length: int,
         request_id: int | None = None,
+        prompt_ids: Sequence[int] = (),
     ) -> KVCache | None:
 
         if not self.config.enable_kv_cache:
@@ -169,7 +222,9 @@ class Engine:
                 dtype=param.dtype,
                 device=param.device,
             )
+
         if self.config.kv_cache_type == "paged":
+
             if request_id is None:
                 raise ValueError(
                     "PagedKVCache requires a request ID"
@@ -180,12 +235,12 @@ class Engine:
                     "PagedKVCache requires batch_size=1"
                 )
 
-            return PagedKVCache(
+            assert self.kv_cache_manager is not None
+
+            return self.kv_cache_manager.admit(
                 request_id=request_id,
-                num_layers=config.num_hidden_layers,
-                allocator=self.allocator,
-                memory_pool=self.memory_pool,
-                request_pool=self.request_pool,
+                prompt_ids=prompt_ids,
+                reuse_prefix=self.config.enable_prefix_cache,
             )
 
         raise ValueError(
@@ -358,22 +413,43 @@ class Engine:
 
         batch = self.scheduler.schedule()
 
-        # Allocate KV cache for newly admitted requests.
+        # 1. Admit newly scheduled requests.
+        #    Match, pin and attach cached prefixes.
         for req in batch.prefill_requests:
 
             req.kv_cache = self._create_kv_cache(
                 batch_size=1,
                 max_seq_length=req.required_cache_tokens,
                 request_id=req.request_id,
+                prompt_ids=req.prompt_ids,
+            )
+        
+        # 2. Check memory capacity.
+        #    All reused prefixes are already pinned.
+        if self.kv_cache_manager is not None:
+
+            prefill_tokens = sum(
+                req.prompt_len
+                - req.kv_cache.get_seq_length()
+                for req in batch.prefill_requests
             )
 
-        # Decode existing requests first.
+            decode_tokens = len(
+                batch.decode_requests
+            )
+
+            self.kv_cache_manager.ensure_capacity(
+                prefill_tokens + decode_tokens
+            )
+        
+        
+        # 3. Decode existing requests first.
         self.model_runner.run(
             batch.decode_requests,
             ForwardMode.DECODE,
         )
 
-        # Prefill newly admitted requests.
+        # 4. Prefill newly admitted requests.
         self.model_runner.run(
             batch.prefill_requests,
             ForwardMode.PREFILL,
@@ -384,10 +460,31 @@ class Engine:
 
         # Release KV cache references.
         for req in finished:
-            req.kv_cache.release()
-            req.kv_cache = None
+            self._finish_request(req)
 
         return finished
     
     def has_pending_requests(self) -> bool:
         return self.scheduler.has_pending_requests()
+
+    def _finish_request(
+        self,
+        req: Request,
+    ) -> None:
+
+        cache = req.kv_cache
+
+        if cache is None:
+            return
+
+        if isinstance(cache, PagedKVCache):
+
+            self.kv_cache_manager.finish(
+                cache,
+                req.prompt_ids + req.output_ids,
+            )
+
+        else:
+            cache.release()
+
+        req.kv_cache = None

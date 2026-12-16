@@ -1,4 +1,5 @@
 import torch
+from collections.abc import Sequence
 
 from .base import KVCache
 from .allocator import KVCacheAllocator
@@ -27,6 +28,9 @@ class PagedKVCache(KVCache):
         self.seq_lengths = [0] * num_layers
 
         self.request_pool.register(request_id)
+        
+        # [Borrowed Slots, Owned Slots]
+        self.borrowed_prefix_len = 0
 
     def get_seq_length(
         self,
@@ -49,12 +53,49 @@ class PagedKVCache(KVCache):
         return self.read(layer_id)
 
     def release(self) -> None:
-        slots = self.request_pool.remove(
+        self._release()
+
+
+    def _release(
+        self,
+        *,
+        retain_slots: Sequence[int] = (),
+    ) -> None:
+
+        slots = self.request_pool.get(
             self.request_id
         )
 
-        self.allocator.free(slots)
+        owned_slots = slots[
+            self.borrowed_prefix_len:
+        ]
 
+        retained = set(retain_slots)
+
+        if not retained.issubset(owned_slots):
+            raise ValueError(
+                "Retained slots must be owned by the request"
+            )
+
+        slots_to_free = [
+            slot
+            for slot in owned_slots
+            if slot not in retained
+        ]
+
+        self.request_pool.remove(
+            self.request_id
+        )
+
+        if slots_to_free:
+            self.allocator.free(slots_to_free)
+
+        self.borrowed_prefix_len = 0
+
+        self.seq_lengths = [
+            0 for _ in self.seq_lengths
+        ]
+        
     """
     The following new APIs are for milestone 5, write/read/update.
     * write only save the new KVs, do not return the historical key/value.
@@ -166,3 +207,43 @@ class PagedKVCache(KVCache):
         )
 
         return new_slots
+
+
+    def attach_prefix(
+        self,
+        slot_ids: Sequence[int],
+    ) -> None:
+        """
+        Attach an existing cached prefix.
+
+        The prefix slots are borrowed, not owned
+        by this request.
+
+        The caller must keep the prefix pinned.
+        """
+
+        if any(self.seq_lengths):
+            raise RuntimeError(
+                "Prefix must be attached to an empty cache"
+            )
+
+        if self.request_pool.get_seq_length(
+            self.request_id
+        ) != 0:
+            raise RuntimeError(
+                "Request already has allocated slots"
+            )
+
+        slots = list(slot_ids)
+
+        self.request_pool.append(
+            self.request_id,
+            slots,
+        )
+
+        self.borrowed_prefix_len = len(slots)
+
+        self.seq_lengths = [
+            len(slots)
+            for _ in self.seq_lengths
+        ]

@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum, auto
+from collections.abc import Sequence
 
 import torch
 
@@ -33,33 +34,46 @@ class ForwardBatch:
     # for Packed Prefill
     last_token_indices: torch.Tensor | None = None 
 
-
 def pack_prefill_inputs(
-    prompts: list[list[int]],
+    token_chunks: Sequence[Sequence[int]],
     device: torch.device | str,
+    *,
+    start_positions: Sequence[int] | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
 
-    if not prompts or any(not ids for ids in prompts):
-        raise ValueError("Empty prefill input")
+    if start_positions is None:
+        start_positions = [0] * len(token_chunks)
 
-    token_ids = []
-    position_ids = []
+    if len(start_positions) != len(token_chunks):
+        raise ValueError(
+            "Token chunk and position counts must match"
+        )
 
-    for ids in prompts:
-        token_ids.extend(ids)
+    packed_ids = []
+    packed_positions = []
 
-        position_ids.extend(
-            range(len(ids))
+    for ids, start in zip(
+        token_chunks,
+        start_positions,
+    ):
+
+        if not ids or start < 0:
+            raise ValueError("Invalid prefill input")
+
+        packed_ids.extend(ids)
+
+        packed_positions.extend(
+            range(start, start + len(ids))
         )
 
     input_ids = torch.tensor(
-        [token_ids],
+        [packed_ids],
         dtype=torch.long,
         device=device,
     )
 
     positions = torch.tensor(
-        [position_ids],
+        [packed_positions],
         dtype=torch.long,
         device=device,
     )

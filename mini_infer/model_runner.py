@@ -9,7 +9,7 @@ from mini_infer.forward_batch import (
     pack_prefill_inputs,
 )
 from mini_infer.kv_cache import (
-    BatchedKVCache, PaddedDecodeKVCache, PagedKVCache
+    BatchedKVCache, PaddedDecodeKVCache, PagedKVCache, PagedKVCacheManager
 )
 from mini_infer.sampling import sample
 from mini_infer.attention.base import (
@@ -40,6 +40,7 @@ class ModelRunner:
         packed_prefill_backend: (
             PackedPrefillAttentionBackend | None
         ) = None,
+        kv_cache_manager: PagedKVCacheManager | None = None,
     ):
         self.model = model
         self.device = device
@@ -49,6 +50,8 @@ class ModelRunner:
         self.paged_backend = paged_backend
         self.packed_prefill_backend = packed_prefill_backend
 
+        self.kv_cache_manager = kv_cache_manager
+
         # for benchmark
         self.forward_count = 0
         self.decode_forward_count = 0
@@ -56,6 +59,7 @@ class ModelRunner:
         self.prefill_forward_count = 0
         self.prefill_request_count = 0
         self.prefill_token_count = 0
+        
 
         
     def reset_stats(self) -> None:
@@ -330,7 +334,11 @@ class ModelRunner:
 
         # Allocate slots for the incoming tokens.
         for cache in caches:
-            cache.reserve_append(1)
+            # for decode, the len of input is 1
+            self._reserve_kv_slots(
+                cache,
+                1,
+            )
 
         # Include both historical and newly reserved slots.
         slot_lists = [
@@ -373,69 +381,117 @@ class ModelRunner:
         requests: list[Request],
     ) -> ForwardBatch:
 
-        caches = [
-            req.kv_cache
-            for req in requests
-        ]
+        if not requests:
+            raise ValueError("Empty prefill batch")
 
-        if not all(
-            isinstance(cache, PagedKVCache)
-            for cache in caches
-        ):
-            raise ValueError(
-                "Packed prefill requires paged KV cache"
+        backend = self.packed_prefill_backend
+
+        if backend is None:
+            raise RuntimeError(
+                "Packed prefill backend is not configured"
             )
 
+        # 1. Collect KV caches.
+        caches: list[PagedKVCache] = []
+
+        for req in requests:
+
+            cache = req.kv_cache
+
+            if not isinstance(cache, PagedKVCache):
+                raise ValueError(
+                    "Packed prefill requires paged KV cache"
+                )
+
+            caches.append(cache)
+
+        # All requests must share the same memory pool.
         memory_pool = caches[0].memory_pool
 
         if any(
             cache.memory_pool is not memory_pool
             for cache in caches
         ):
-            raise ValueError("Expected shared memory pool")
-
-        # M6 only supports initial prefill.
-        if any(
-            cache.get_seq_length() != 0
-            for cache in caches
-        ):
-            raise ValueError("Expected empty KV cache")
-
-        input_ids, positions = pack_prefill_inputs(
-            [req.prompt_ids for req in requests],
-            device=self.device,
-        )
-
-        slot_lists = []
-
-        for req, cache in zip(requests, caches):
-
-            cache.reserve_append(
-                len(req.prompt_ids)
+            raise RuntimeError(
+                "Requests must share the same KV memory pool"
             )
 
-            slots = cache.request_pool.mapping[
-                req.request_id
-            ]
+        # 2. Find the cached prefix length
+        #    of each request.
+        prefix_lens = [
+            cache.get_seq_length()
+            for cache in caches
+        ]
 
-            slot_lists.append(list(slots))
+        token_chunks = []
 
+        for req, prefix_len in zip(
+            requests,
+            prefix_lens,
+        ):
+
+            if not 0 <= prefix_len < len(req.prompt_ids):
+                raise RuntimeError(
+                    "Invalid cached prefix length"
+                )
+
+            # Only compute the unmatched tokens.
+            token_chunks.append(
+                req.prompt_ids[prefix_len:]
+            )
+
+        query_lengths = [
+            len(ids)
+            for ids in token_chunks
+        ]
+
+        # 3. Pack input IDs and absolute positions.
+        input_ids, positions = pack_prefill_inputs(
+            token_chunks,
+            device=self.device,
+            start_positions=prefix_lens,
+        )
+
+        # 4. Reserve slots only for new tokens.
+        for cache, query_len in zip(
+            caches,
+            query_lengths,
+        ):
+
+            self._reserve_kv_slots(
+                cache,
+                query_len,
+            )
+
+        # 5. Collect complete KV mappings,
+        #    including borrowed and newly reserved slots.
+        slot_lists = [
+            cache.request_pool.get(
+                cache.request_id
+            )
+            for cache in caches
+        ]
+
+        # 6. Prepare attention metadata.
         metadata = (
             PackedPrefillMetadata.from_slot_lists(
                 slot_lists,
                 device=self.device,
+                query_lengths=query_lengths,
             )
         )
 
-        self.packed_prefill_backend.prepare(metadata)
+        backend.prepare(metadata)
 
+        # 7. Create attention context.
         context = PackedPrefillContext(
             caches=caches,
             memory_pool=memory_pool,
-            backend=self.packed_prefill_backend,
+            backend=backend,
             metadata=metadata,
         )
 
+        # 8. Return forward batch.
         return ForwardBatch(
             mode=ForwardMode.PREFILL,
             requests=requests,
@@ -446,3 +502,18 @@ class ModelRunner:
             paged_context=context,
             last_token_indices=metadata.last_token_indices,
         )
+    
+    def _reserve_kv_slots(
+        self,
+        cache: PagedKVCache,
+        num_tokens: int,
+    ) -> list[int]:
+
+        if self.kv_cache_manager is not None:
+
+            return self.kv_cache_manager.reserve(
+                cache,
+                num_tokens,
+            )
+
+        return cache.reserve_append(num_tokens)

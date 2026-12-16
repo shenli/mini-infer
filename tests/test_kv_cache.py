@@ -4,6 +4,9 @@ import pytest
 from mini_infer.config import ModelConfig
 from mini_infer.models.qwen3 import Qwen3ForCausalLM
 from mini_infer.kv_cache import ContiguousKVCache, KVCacheAllocator, ReqToTokenPool, TokenToKVPool, PagedKVCache, PaddedDecodeKVCache
+from mini_infer.kv_cache.manager import (
+    PagedKVCacheManager,
+)
 
 from mini_infer.model_runner import ModelRunner
 from mini_infer.forward_batch import ForwardMode 
@@ -378,3 +381,163 @@ def test_padded_decode_cache():
 
     a.release()
     b.release()
+
+
+@pytest.mark.parametrize(
+    "retain_suffix",
+    [False, True],
+)
+@torch.inference_mode()
+def test_borrowed_prefix_cache(retain_suffix):
+
+    torch.manual_seed(42)
+
+    config = tiny_config()
+    model = Qwen3ForCausalLM(config).eval()
+
+    capacity = 32
+
+    manager = PagedKVCacheManager(
+        num_layers=config.num_hidden_layers,
+        capacity=capacity,
+        num_kv_heads=config.num_key_value_heads,
+        head_dim=config.head_dim,
+        dtype=torch.float32,
+        device="cpu",
+        enable_prefix_cache=True,
+    )
+
+    prefix_ids = [1, 2, 3]
+    suffix_ids = [4, 5]
+    all_ids = prefix_ids + suffix_ids
+
+    # 1. Reference: full forward.
+    expected = model(
+        torch.tensor([all_ids]),
+        last_token_only=True,
+    )
+
+    # 2. Request A computes the prefix.
+    cache_a = manager.admit(
+        request_id=0,
+        prompt_ids=prefix_ids,
+    )
+
+    manager.reserve(
+        cache_a,
+        len(prefix_ids),
+    )
+
+    model(
+        torch.tensor([prefix_ids]),
+        kv_cache=cache_a,
+    )
+
+    prefix_slots = list(
+        manager.request_pool.get(0)
+    )
+
+    assert len(prefix_slots) == 3
+    assert manager.available_size == capacity - 3
+
+    # 3. Request A finishes.
+    # Transfer ownership to Radix Cache.
+    manager.finish(
+        cache_a,
+        prefix_ids,
+    )
+
+    assert manager.request_pool.mapping == {}
+    assert manager.cached_size == 3
+    assert manager.evictable_size == 3
+    assert manager.available_size == capacity - 3
+
+    # 4. Request B reuses the cached prefix.
+    cache_b = manager.admit(
+        request_id=1,
+        prompt_ids=all_ids,
+        reuse_prefix=True,
+    )
+
+    assert cache_b.borrowed_prefix_len == 3
+    assert cache_b.get_seq_length() == 3
+
+    # Borrowing does not allocate new slots.
+    assert manager.available_size == capacity - 3
+
+    # The borrowed prefix must be pinned.
+    assert manager.evictable_size == 0
+
+    # 5. Reserve and compute only the suffix.
+    manager.reserve(
+        cache_b,
+        len(suffix_ids),
+    )
+
+    actual = model(
+        torch.tensor([suffix_ids]),
+        kv_cache=cache_b,
+        last_token_only=True,
+    )
+
+    torch.testing.assert_close(
+        actual,
+        expected,
+        atol=1e-5,
+        rtol=1e-4,
+    )
+
+    # 6. Verify all layers and memory allocation.
+    for layer_id in range(config.num_hidden_layers):
+        assert cache_b.get_seq_length(layer_id) == 5
+
+    all_slots = list(
+        manager.request_pool.get(1)
+    )
+
+    assert all_slots[:3] == prefix_slots
+
+    assert manager.available_size == capacity - 5
+
+    # 7. Request B finishes.
+    tokens_to_cache = (
+        all_ids
+        if retain_suffix
+        else prefix_ids
+    )
+
+    manager.finish(
+        cache_b,
+        tokens_to_cache,
+    )
+
+    expected_cached_size = (
+        5 if retain_suffix else 3
+    )
+
+    assert manager.request_pool.mapping == {}
+
+    assert manager.cached_size == expected_cached_size
+
+    assert manager.available_size == (
+        capacity - expected_cached_size
+    )
+
+    # All cached slots must now be unpinned.
+    assert manager.evictable_size == expected_cached_size
+
+    # Verify the actual cached prefix.
+    match = manager.radix_cache.match_prefix(
+        all_ids
+    )
+
+    assert match.matched_len == expected_cached_size
+
+    assert list(match.slot_ids[:3]) == prefix_slots
+
+    # 8. Evict all cached KV.
+    manager.ensure_capacity(capacity)
+
+    assert manager.cached_size == 0
+    assert manager.available_size == capacity
+    assert manager.request_pool.mapping == {}

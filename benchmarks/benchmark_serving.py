@@ -69,6 +69,98 @@ def make_workloads(args, tokenizer):
         ))
     return workloads
 
+def make_shared_prefix_workloads(
+    tokenizer,
+    num_requests: int,
+    prompt_len: int,
+    shared_prefix_len: int,
+    output_len: int,
+    arrival_interval_ms: float,
+    arrival_burst_size: int,
+):
+
+    if not 0 <= shared_prefix_len < prompt_len:
+        raise ValueError("Invalid shared prefix length")
+
+    prefix_ids = tokenizer.encode(
+        " hello",
+        add_special_tokens=False,
+    )
+
+    suffix_ids = tokenizer.encode(
+        " world",
+        add_special_tokens=False,
+    )
+
+    if len(prefix_ids) != 1 or len(suffix_ids) != 1:
+        raise ValueError(
+            "Expected single-token text fragments"
+        )
+
+    prefix = prefix_ids * shared_prefix_len
+
+    filler = suffix_ids * (
+        prompt_len - shared_prefix_len - 1
+    )
+
+    workloads = []
+
+    # Find distinct single-token suffix markers.
+    for token_id in sorted(
+        set(tokenizer.get_vocab().values())
+    ):
+
+        if token_id in prefix_ids + suffix_ids:
+            continue
+
+        piece = tokenizer.decode(
+            [token_id],
+            clean_up_tokenization_spaces=False,
+        )
+
+        if not (
+            piece.startswith(" ")
+            and piece[1:].isascii()
+            and piece[1:].isalpha()
+        ):
+            continue
+
+        token_ids = prefix + [token_id] + filler
+
+        prompt = tokenizer.decode(
+            token_ids,
+            clean_up_tokenization_spaces=False,
+        )
+
+        # Verify tokenizer round-trip.
+        actual_ids = tokenizer(prompt).input_ids
+
+        if actual_ids != token_ids:
+            continue
+
+        i = len(workloads)
+
+        workloads.append(
+            Workload(
+                prompt=prompt,
+                prompt_len=len(actual_ids),
+                output_len=output_len,
+                arrival_ms=(
+                    i // arrival_burst_size
+                ) * arrival_interval_ms,
+            )
+        )
+
+        if len(workloads) == num_requests:
+            break
+
+    if len(workloads) != num_requests:
+        raise RuntimeError(
+            "Cannot construct exact token workloads"
+        )
+
+    return workloads
+
 
 def synchronize(device):
     if torch.device(device).type == "cuda":
@@ -80,10 +172,18 @@ def is_cuda(device):
 
 
 def assert_idle(engine):
-    assert not engine.has_pending_requests(), "Unexpected pending requests"
+    assert not engine.has_pending_requests()
+
     if engine.config.kv_cache_type == "paged":
-        assert engine.allocator.available_size == engine.config.kv_cache_capacity, "KV slots leaked"
-        assert engine.request_pool.mapping == {}, "Request mappings leaked"
+        manager = engine.kv_cache_manager
+
+        assert engine.request_pool.mapping == {}
+
+        assert manager.available_size + manager.cached_size == (
+            engine.config.kv_cache_capacity
+        )
+
+        assert manager.evictable_size == manager.cached_size
 
 
 def percentile(values, p):
@@ -106,9 +206,9 @@ def latency_stats(metrics, name, values):
 
 def benchmark(engine, workloads, mode):
     """One drained run. Timing includes queuing, tokenization and scheduling."""
+    reset_benchmark_state(engine)
     assert_idle(engine)
     runner = engine.model_runner
-    runner.reset_stats()
 
     pending = deque(enumerate(workloads))
     requests = {}
@@ -239,9 +339,60 @@ def benchmark(engine, workloads, mode):
             / max(1, runner.prefill_forward_count)
         ),
     })
+
+    # for radixcache, prefix reuse and kv_cache manager
+    input_tokens = metrics["input_tokens"]
+
+    computed_tokens = (
+        engine.model_runner.prefill_token_count
+    )
+
+    cached_tokens = (
+        input_tokens - computed_tokens
+    )
+
+    assert 0 <= cached_tokens <= input_tokens
+
+    metrics["cached_prefix_tokens"] = cached_tokens
+
+    metrics["computed_prefill_tokens"] = computed_tokens
+
+    metrics["prefix_cache_hit_rate_pct"] = (
+        cached_tokens / max(1, input_tokens) * 100
+    )
+
+    manager = engine.kv_cache_manager
+
+    if manager is not None:
+
+        metrics["cached_tokens_end"] = (
+            manager.cached_size
+        )
+
+        metrics["free_kv_slots_end"] = (
+            manager.available_size
+        )
+
     assert_idle(engine)
     return {"metrics": metrics, "outputs": outputs, "requests": per_request}
 
+
+def reset_benchmark_state(engine):
+    assert_idle(engine)
+
+    if engine.config.kv_cache_type == "paged":
+        manager = engine.kv_cache_manager
+
+        manager.ensure_capacity(
+            engine.config.kv_cache_capacity
+        )
+
+        assert manager.cached_size == 0
+        assert manager.available_size == (
+            engine.config.kv_cache_capacity
+        )
+
+    engine.model_runner.reset_stats()
 
 def compare_outputs(wave, continuous, tokenizer):
     """Report the first differing token for each request, not all downstream differences."""
@@ -355,7 +506,9 @@ def parse_args():
     p.add_argument("--json", type=Path, help="Save raw runs, per-request metrics, token IDs and summary")
     p.add_argument("--diagnose-mismatch", action="store_true", help="Untimed no-cache logit replay for first mismatching measured pair")
     p.add_argument("--strict-match", action="store_true", help="Exit nonzero if any wave/continuous pair differs")
-    p.add_argument("--prefill-backend",choices=["grouped", "packed_reference", "flashinfer"], default="grouped",)
+    p.add_argument("--prefill-backend",choices=["grouped", "packed_reference", "flashinfer"], default="grouped")
+    p.add_argument("--enable-prefix-cache", action="store_true")
+    p.add_argument("--shared-prefix-len", type=int, default=None)
     args = p.parse_args()
     for name in ("num_requests", "max_running_requests", "kv_cache_capacity", "arrival_burst_size", "repeats"):
         if getattr(args, name) <= 0:
@@ -388,8 +541,21 @@ def main():
         enable_padded_decode=args.decode_mode == "padded",
         attention_backend=args.attention_backend,
         prefill_backend=args.prefill_backend,
+        enable_prefix_cache=args.enable_prefix_cache,
     ))
-    workloads = make_workloads(args, engine.tokenizer)
+
+    if args.shared_prefix_len is not None:
+        workloads = make_shared_prefix_workloads(
+            tokenizer=engine.tokenizer,
+            num_requests=args.num_requests,
+            prompt_len=args.prompt_len,
+            shared_prefix_len=args.shared_prefix_len,
+            output_len=args.output_len,
+            arrival_interval_ms=args.arrival_interval_ms,
+            arrival_burst_size=args.arrival_burst_size,
+        )
+    else:
+        workloads = make_workloads(args, engine.tokenizer)
     lengths = [w.prompt_len + w.output_len for w in workloads]
     limit = min(engine.config.max_seq_len, engine.model.config.max_position_embeddings)
     if max(lengths) > limit:
