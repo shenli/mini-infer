@@ -23,6 +23,9 @@ class Request:
     status: RequestStatus = RequestStatus.WAITING
     kv_cache: KVCache | None = None
 
+    # for chunked prefill
+    prefill_cursor: int = 0
+
     @property
     def prompt_len(self) -> int:
         return len(self.prompt_ids)
@@ -38,6 +41,20 @@ class Request:
     @property
     def required_cache_tokens(self) -> int:
         return self.prompt_len + self.max_new_tokens
+
+    @property
+    def remaining_prefill_tokens(self) -> int:
+        return self.prompt_len - self.prefill_cursor
+
+    @property
+    def prefill_complete(self) -> bool:
+        return self.prefill_cursor == self.prompt_len
+
+    def advance_prefill(self, num_tokens: int) -> None:
+        if not 0 < num_tokens <= self.remaining_prefill_tokens:
+            raise ValueError("Invalid prefill progress")
+
+        self.prefill_cursor += num_tokens
 
     def is_finished(self) -> bool:
         return self.status == RequestStatus.FINISHED

@@ -5,6 +5,8 @@ from collections.abc import Sequence
 import torch
 
 from mini_infer.scheduler import Request
+from mini_infer.scheduler.prefill import PrefillChunk
+
 from mini_infer.kv_cache import KVCache
 from mini_infer.attention.base import AttentionContext
 
@@ -33,6 +35,9 @@ class ForwardBatch:
 
     # for Packed Prefill
     last_token_indices: torch.Tensor | None = None 
+
+    # for Chunked Prefill
+    prefill_chunks: list[PrefillChunk] | None = None
 
 def pack_prefill_inputs(
     token_chunks: Sequence[Sequence[int]],

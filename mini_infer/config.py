@@ -95,6 +95,9 @@ class EngineConfig:
     enable_prefix_cache: bool = False
 
     enable_padded_decode: bool = True
+
+    max_num_batched_tokens: int | None = None
+
     
     attention_backend: Literal[
         "naive",

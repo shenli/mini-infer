@@ -4,21 +4,47 @@ from dataclasses import dataclass
 from .request import Request, RequestStatus
 from .schedule_batch import ScheduleBatch
 
+from mini_infer.scheduler.prefill import (
+    PrefillChunk,
+    plan_prefill_chunks,
+)
+
 class Scheduler:
 
     def __init__(
         self, 
         max_running_requests: int,
-        max_cache_tokens: int | None = None
+        max_cache_tokens: int | None = None,
+        max_num_batched_tokens: int | None = None
     ):
         if max_running_requests <= 0:
             raise ValueError("Invalid max_running_requests")
+
+        if max_num_batched_tokens is not None:
+            if max_num_batched_tokens < max_running_requests:
+                raise ValueError(
+                    "Token budget must be >= max_running_requests"
+                )
 
         self.max_running_requests = max_running_requests
         self.max_cache_tokens = max_cache_tokens
 
         self.waiting: deque[Request] = deque()
         self.running: dict[int, Request] = {}
+
+        self.max_num_batched_tokens = max_num_batched_tokens
+    
+    @property
+    def reserved_tokens(self) -> int:
+        return sum(
+            req.required_cache_tokens
+            for req in self.running.values()
+        )
+    
+    @property
+    def enable_chunked_prefill(self) -> bool:
+        return self.max_num_batched_tokens is not None
+    
 
     def add_request(self, request: Request) -> None:
         # Validate the request
@@ -47,13 +73,6 @@ class Scheduler:
                 "Request exceeds KV cache capacity"
             )
         self.waiting.append(request)
-    
-    @property
-    def reserved_tokens(self) -> int:
-        return sum(
-            req.required_cache_tokens
-            for req in self.running.values()
-        )
 
     def schedule(self) -> ScheduleBatch:
 
@@ -88,9 +107,31 @@ class Scheduler:
 
             reserved += required
 
+        admitted_requests = list(prefill_requests)
+
+        if self.enable_chunked_prefill:
+
+            # Previously running requests plus newly admitted requests.
+            running_requests = (
+                decode_requests + admitted_requests
+            )
+
+            prefill_requests = [
+                req
+                for req in running_requests
+                if not req.prefill_complete
+            ]
+
+            decode_requests = [
+                req
+                for req in running_requests
+                if req.prefill_complete
+            ]
+
         return ScheduleBatch(
             prefill_requests=prefill_requests,
             decode_requests=decode_requests,
+            admitted_requests=admitted_requests,
         )
 
     def remove_finished(self) -> list[Request]:
@@ -107,3 +148,32 @@ class Scheduler:
 
     def has_pending_requests(self) -> bool:
         return bool(self.waiting or self.running)
+    
+    def plan_prefill(
+        self,
+        batch: ScheduleBatch,
+    ) -> list[PrefillChunk]:
+
+        if self.max_num_batched_tokens is None:
+            raise RuntimeError(
+                "Chunked prefill is disabled"
+            )
+
+        decode_tokens = len(
+            batch.decode_requests
+        )
+
+        prefill_budget = (
+            self.max_num_batched_tokens
+            - decode_tokens
+        )
+
+        if prefill_budget < 0:
+            raise RuntimeError(
+                "Decode exceeds token budget"
+            )
+
+        return plan_prefill_chunks(
+            batch.prefill_requests,
+            token_budget=prefill_budget,
+        )

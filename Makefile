@@ -28,7 +28,10 @@ test-all:
 	$(UV_RUN) pytest -vx
 
 test-gpu:
-	$(UV_RUN) pytest -vxs tests/test_flashinfer_backend.py
+	$(UV_RUN) pytest -vxs \
+		tests/test_flashinfer_backend.py \
+		tests/test_chunked_prefill.py \
+		-m integration
 
 lint:
 	$(UV_RUN) ruff check .
