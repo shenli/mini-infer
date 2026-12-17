@@ -1,0 +1,70 @@
+uv run --extra cuda python -m benchmarks.benchmark_serving \
+	--device cuda --dtype float32         --mixed-prefill-decode         --max-running-requests 8         --kv-cache-capacity 16384         --cache-type paged         --decode-mode padded         --attention-backend paged_reference         --prefill-backend packed_reference         --max-num-batched-tokens 512         --mode continuous         --warmup 1         --repeats 2         --seed 42         --enable-mixed-batch         --json benchmarks/results/m9/fp32-mixed-budget-512.json
+Mixed batching: True
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 470.00it/s]
+Model: Qwen/Qwen3-0.6B | Device: cuda | Dtype: float32 | GPU: NVIDIA GeForce RTX 4070 Ti SUPER
+Backend: paged_reference | Cache: paged | Decode: padded
+Workload: 1187fd4c989e1c41 | Requests: 12 | Max running: 8
+Prompt length: 128..1920 | Output length: 1..128
+Warmup: 1 | Repeats: 2 | Arrival interval: 20.0 ms
+Warmup 1/1: continuous
+Run 1/2: continuous: 136.07 tokens/s
+Run 2/2: continuous: 134.39 tokens/s
+
+Metric (median [min, max] of measured runs)
+Metric                                        Continuous
+--------------------------------------------------------
+elapsed_s                              3.85 [3.82, 3.87]
+output_throughput                135.23 [134.39, 136.07]
+request_throughput                     3.12 [3.10, 3.14]
+input_tokens                15872.00 [15872.00, 15872.00]
+output_tokens                    520.00 [520.00, 520.00]
+input_throughput              4127.61 [4102.04, 4153.17]
+mean_ttft_ms                     624.82 [624.44, 625.20]
+ttft_p50_ms                      565.10 [564.36, 565.83]
+ttft_p95_ms                   1440.77 [1440.11, 1441.43]
+ttft_p99_ms                   1537.21 [1536.57, 1537.85]
+max_ttft_ms                   1561.32 [1560.69, 1561.96]
+mean_tpot_ms                        29.97 [29.78, 30.16]
+tpot_p50_ms                         29.97 [29.78, 30.16]
+tpot_p95_ms                         29.97 [29.78, 30.16]
+tpot_p99_ms                         29.97 [29.78, 30.16]
+max_tpot_ms                         29.97 [29.78, 30.16]
+mean_e2e_ms                   1893.53 [1886.01, 1901.05]
+e2e_p50_ms                    1274.23 [1273.57, 1274.90]
+e2e_p95_ms                    3845.47 [3821.65, 3869.29]
+e2e_p99_ms                    3845.47 [3821.65, 3869.29]
+max_e2e_ms                    3845.47 [3821.65, 3869.29]
+model_forward_count              128.00 [128.00, 128.00]
+decode_forward_count             127.00 [127.00, 127.00]
+avg_decode_batch_size                  4.00 [4.00, 4.00]
+decode_request_count             508.00 [508.00, 508.00]
+baseline_allocated_mib        5858.29 [5858.29, 5858.29]
+peak_allocated_mib            6028.66 [6028.66, 6028.66]
+extra_peak_allocated_mib         170.37 [170.37, 170.37]
+peak_reserved_mib             6440.00 [6440.00, 6440.00]
+prefill_forward_count               32.00 [32.00, 32.00]
+prefill_request_count               42.00 [42.00, 42.00]
+prefill_token_count         15872.00 [15872.00, 15872.00]
+avg_prefill_batch_size                 1.31 [1.31, 1.31]
+cached_prefix_tokens                   0.00 [0.00, 0.00]
+computed_prefill_tokens     15872.00 [15872.00, 15872.00]
+prefix_cache_hit_rate_pct              0.00 [0.00, 0.00]
+cached_tokens_end                      0.00 [0.00, 0.00]
+free_kv_slots_end           16384.00 [16384.00, 16384.00]
+short_itl_mean_ms                   29.97 [29.78, 30.16]
+short_itl_p50_ms                    20.36 [20.11, 20.61]
+short_itl_p95_ms                    71.11 [70.94, 71.27]
+short_itl_p99_ms                    74.65 [74.62, 74.67]
+short_itl_max_ms                    74.79 [74.75, 74.82]
+short_mean_tpot_ms                  29.97 [29.78, 30.16]
+long_mean_ttft_ms                917.56 [916.93, 918.20]
+long_ttft_p95_ms              1484.61 [1483.96, 1485.26]
+long_ttft_max_ms              1561.32 [1560.69, 1561.96]
+avg_prefill_tokens_per_forward     496.00 [496.00, 496.00]
+mixed_forward_count                 31.00 [31.00, 31.00]
+mixed_forward_pct                   24.22 [24.22, 24.22]
+pure_decode_forward_count           96.00 [96.00, 96.00]
+pure_prefill_forward_count             1.00 [1.00, 1.00]
+continuous repeat output consistency vs run 1: 2/2
+Results saved to benchmarks/results/m9/fp32-mixed-budget-512.json

@@ -98,6 +98,8 @@ class EngineConfig:
 
     max_num_batched_tokens: int | None = None
 
+    # M9: Mixed prefill and decode execution.
+    enable_mixed_batch: bool = False
     
     attention_backend: Literal[
         "naive",

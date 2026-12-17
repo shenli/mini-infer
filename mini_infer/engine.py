@@ -19,6 +19,7 @@ from mini_infer.kv_cache.radix_cache import RadixCache
 from mini_infer.kv_cache.manager import (
     PagedKVCacheManager,
 )
+from mini_infer.scheduler.prefill import PrefillChunk
 
 class Engine:
     def __init__(self, config: EngineConfig):
@@ -58,6 +59,21 @@ class Engine:
         
         self._init_scheduler()
 
+        if self.config.enable_mixed_batch:
+
+            if (
+                not self.config.enable_kv_cache
+                or self.config.kv_cache_type != "paged"
+            ):
+                raise ValueError(
+                    "Mixed batching requires paged KV cache"
+                )
+
+            if self.model_runner.packed_prefill_backend is None:
+                raise ValueError(
+                    "Mixed batching requires a packed prefill backend"
+                )
+
         
         if config.enable_prefix_cache:
             if (
@@ -75,7 +91,7 @@ class Engine:
                 raise ValueError(
                     "Prefix cache requires packed prefill"
                 )
-            self._init_radix_cache()
+            # self._init_radix_cache()
         
 
     def _init_scheduler(self):
@@ -441,6 +457,11 @@ class Engine:
             is not None
         )
 
+        use_prefill_chunks = (
+            chunked_prefill
+            or self.config.enable_mixed_batch
+        )
+
         # 1. Admit newly scheduled requests.
         #    Match, pin and attach cached prefixes.
         for req in batch.admitted_requests:
@@ -452,20 +473,36 @@ class Engine:
                 prompt_ids=req.prompt_ids,
             )
 
-            if chunked_prefill:
+            if use_prefill_chunks:
+
                 req.prefill_cursor = (
                     req.kv_cache.get_seq_length()
                 )
-        
+
         # 2. Plan prefill chunks.
         chunks = None
 
         if chunked_prefill:
 
+            # M8: bounded prefill.
             chunks = self.scheduler.plan_prefill(
                 batch
             )
-        
+
+        elif self.config.enable_mixed_batch:
+
+            # M9: unbounded prefill.
+            # Each request's remaining prompt is
+            # represented as a single chunk.
+            chunks = [
+                PrefillChunk(
+                    req,
+                    req.prefill_cursor,
+                    req.prompt_len,
+                )
+                for req in batch.prefill_requests
+            ]
+
         # 3. Check memory capacity.
         #    All reused prefixes are already pinned.
         if self.kv_cache_manager is not None:
@@ -493,33 +530,33 @@ class Engine:
                 prefill_tokens + decode_tokens
             )
 
-        
-        
-        # 4. Decode existing requests first.
-        self.model_runner.run(
-            batch.decode_requests,
-            ForwardMode.DECODE,
-        )
-
-        # 5. Execute prefill.
+        # 4. Execute scheduled requests.
         if chunks is not None:
 
-            self.model_runner.run_prefill_chunks(
-                chunks
+            self._execute_scheduled_batch(
+                decode_requests=batch.decode_requests,
+                prefill_chunks=chunks,
             )
 
         else:
+
+            # Legacy execution path.
+            self.model_runner.run(
+                batch.decode_requests,
+                ForwardMode.DECODE,
+            )
 
             self.model_runner.run(
                 batch.prefill_requests,
                 ForwardMode.PREFILL,
             )
 
-        # 6. Remove completed requests.
+        # 5. Remove completed requests.
         finished = self.scheduler.remove_finished()
 
-        # Release KV cache references.
+        # 6. Release or cache request KV slots.
         for req in finished:
+
             self._finish_request(req)
 
         return finished
@@ -548,3 +585,36 @@ class Engine:
             cache.release()
 
         req.kv_cache = None
+    
+    def _execute_scheduled_batch(
+        self,
+        decode_requests: list[Request],
+        prefill_chunks: list[PrefillChunk],
+    ) -> None:
+
+        if (
+            self.config.enable_mixed_batch
+            and decode_requests
+            and prefill_chunks
+        ):
+
+            self.model_runner.run_mixed(
+                decode_requests=decode_requests,
+                prefill_chunks=prefill_chunks,
+            )
+
+            return
+
+        # Existing separate execution.
+        if decode_requests:
+
+            self.model_runner.run(
+                decode_requests,
+                ForwardMode.DECODE,
+            )
+
+        if prefill_chunks:
+
+            self.model_runner.run_prefill_chunks(
+                prefill_chunks,
+            )

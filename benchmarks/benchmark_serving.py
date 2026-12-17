@@ -535,6 +535,32 @@ def benchmark(engine, workloads, mode):
         runner.prefill_token_count
         / max(1, runner.prefill_forward_count)
     )
+
+    metrics["mixed_forward_count"] = (
+        runner.mixed_forward_count
+    )
+
+    metrics["mixed_forward_pct"] = (
+        runner.mixed_forward_count
+        / max(1, runner.forward_count)
+        * 100
+    )
+
+    metrics["pure_decode_forward_count"] = (
+        runner.decode_forward_count
+        - runner.mixed_forward_count
+    )
+
+    metrics["pure_prefill_forward_count"] = (
+        runner.prefill_forward_count
+        - runner.mixed_forward_count
+    )
+    
+    assert runner.forward_count == (
+        runner.decode_forward_count
+        + runner.prefill_forward_count
+        - runner.mixed_forward_count
+    )
     assert_idle(engine)
     return {"metrics": metrics, "outputs": outputs, "requests": per_request}
 
@@ -681,6 +707,11 @@ def parse_args():
         "--mixed-prefill-decode",
         action="store_true",
     )
+    p.add_argument(
+        "--enable-mixed-batch",
+        action="store_true",
+        help="Execute prefill and decode in a single forward",
+    )
     args = p.parse_args()
     for name in ("num_requests", "max_running_requests", "kv_cache_capacity", "arrival_burst_size", "repeats"):
         if getattr(args, name) <= 0:
@@ -702,6 +733,10 @@ def parse_args():
 
 def main():
     args = parse_args()
+    print(
+        "Mixed batching:",
+        args.enable_mixed_batch,
+    )
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     dtype = {"float32": torch.float32, "bfloat16": torch.bfloat16}[args.dtype]
@@ -715,6 +750,7 @@ def main():
         prefill_backend=args.prefill_backend,
         enable_prefix_cache=args.enable_prefix_cache,
         max_num_batched_tokens=args.max_num_batched_tokens,
+        enable_mixed_batch=args.enable_mixed_batch,
     ))
 
     if args.mixed_prefill_decode:

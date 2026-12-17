@@ -1,0 +1,52 @@
+
+Token Budget: none
+Metric                              Separate       Mixed      Change
+--------------------------------------------------------------------
+output_throughput                     286.75      287.20       +0.2%
+model_forward_count                   132.00      128.00       -3.0%
+mixed_forward_count                     0.00        4.00         N/A
+mixed_forward_pct                       0.00        3.12         N/A
+short_mean_tpot_ms                     14.15       14.12       -0.2%
+short_itl_p99_ms                      106.67      100.62       -5.7%
+long_mean_ttft_ms                     116.73      102.23      -12.4%
+peak_allocated_mib                   3309.50     3309.73       +0.0%
+Generated token IDs match: 0/5 runs
+
+Token Budget: 1024
+Metric                              Separate       Mixed      Change
+--------------------------------------------------------------------
+output_throughput                     283.47      304.51       +7.4%
+model_forward_count                   144.00      128.00      -11.1%
+mixed_forward_count                     0.00       16.00         N/A
+mixed_forward_pct                       0.00       12.50         N/A
+short_mean_tpot_ms                     14.31       13.31       -7.0%
+short_itl_p99_ms                       41.43       34.00      -17.9%
+long_mean_ttft_ms                     202.77      135.17      -33.3%
+peak_allocated_mib                   3235.39     3235.42       +0.0%
+Generated token IDs match: 0/5 runs
+
+Token Budget: 512
+Metric                              Separate       Mixed      Change
+--------------------------------------------------------------------
+output_throughput                     257.46      300.36      +16.7%
+model_forward_count                   159.00      128.00      -19.5%
+mixed_forward_count                     0.00       31.00         N/A
+mixed_forward_pct                       0.00       24.22         N/A
+short_mean_tpot_ms                     15.77       13.50      -14.4%
+short_itl_p99_ms                       32.64       23.78      -27.1%
+long_mean_ttft_ms                     372.34      219.20      -41.1%
+peak_allocated_mib                   3223.28     3223.29       +0.0%
+Generated token IDs match: 0/5 runs
+
+Token Budget: 256
+Metric                              Separate       Mixed      Change
+--------------------------------------------------------------------
+output_throughput                     237.98      311.07      +30.7%
+model_forward_count                   193.00      130.00      -32.6%
+mixed_forward_count                     0.00       63.00         N/A
+mixed_forward_pct                       0.00       48.46         N/A
+short_mean_tpot_ms                     16.89       12.90      -23.6%
+short_itl_p99_ms                       25.78       18.16      -29.6%
+long_mean_ttft_ms                     654.58      378.01      -42.3%
+peak_allocated_mib                   3217.21     3217.22       +0.0%
+Generated token IDs match: 0/5 runs
