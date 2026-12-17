@@ -32,6 +32,8 @@ test-gpu:
 		tests/test_flashinfer_backend.py \
 		tests/test_chunked_prefill.py \
 		tests/test_mixed_batch.py \
+		tests/test_cuda_graph_runner.py \
+		tests/test_cuda_graph_integration.py \
 		-m integration
 
 lint:

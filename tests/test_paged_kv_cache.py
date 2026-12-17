@@ -210,3 +210,142 @@ def test_paged_cache_shared_pool():
 
         assert allocator.available_size == 8
         assert request_pool.mapping == {}
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA required",
+)
+@torch.inference_mode()
+def test_paged_kv_write_cuda_graph():
+
+    torch.manual_seed(42)
+
+    device = "cuda"
+    dtype = torch.bfloat16
+
+    capacity = 16
+    batch_size = 3
+    num_heads = 2
+    head_dim = 128
+
+    pool = TokenToKVPool(
+        num_layers=1,
+        capacity=capacity,
+        num_kv_heads=num_heads,
+        head_dim=head_dim,
+        dtype=dtype,
+        device=device,
+    )
+
+    pool_k, pool_v = pool.get_paged_kv(0)
+
+    pool_k.zero_()
+    pool_v.zero_()
+
+    # 1. Static input buffers.
+    static_slots = torch.tensor(
+        [0, 1, 2],
+        dtype=torch.long,
+        device=device,
+    )
+
+    static_k = torch.randn(
+        batch_size,
+        num_heads,
+        1,
+        head_dim,
+        dtype=dtype,
+        device=device,
+    )
+
+    static_v = torch.randn_like(static_k)
+
+    def write_forward():
+
+        pool.write_decode(
+            0,
+            static_slots,
+            static_k,
+            static_v,
+        )
+
+    # 2. Warmup.
+    stream = torch.cuda.Stream()
+
+    stream.wait_stream(
+        torch.cuda.current_stream()
+    )
+
+    with torch.cuda.stream(stream):
+
+        for _ in range(3):
+            write_forward()
+
+    torch.cuda.current_stream().wait_stream(
+        stream
+    )
+
+    # 3. Capture.
+    graph = torch.cuda.CUDAGraph()
+
+    with torch.cuda.graph(graph):
+        write_forward()
+
+    # 4. Replay with different write locations.
+    for slots in [
+        [3, 7, 12],
+        [5, 9, 15],
+        [4, 8, 13],
+    ]:
+
+        new_k = torch.randn_like(static_k)
+        new_v = torch.randn_like(static_v)
+
+        # Independent expected result.
+        expected_k = pool_k.clone()
+        expected_v = pool_v.clone()
+
+        for i, slot in enumerate(slots):
+
+            expected_k[slot].copy_(
+                new_k[i].transpose(0, 1)
+            )
+
+            expected_v[slot].copy_(
+                new_v[i].transpose(0, 1)
+            )
+
+        # Update static buffers.
+        static_slots.copy_(
+            torch.tensor(
+                slots,
+                dtype=torch.long,
+                device=device,
+            )
+        )
+
+        static_k.copy_(new_k)
+        static_v.copy_(new_v)
+
+        graph.replay()
+
+        torch.cuda.synchronize()
+
+        # Verify the entire memory pool.
+        torch.testing.assert_close(
+            pool_k,
+            expected_k,
+            atol=0,
+            rtol=0,
+        )
+
+        torch.testing.assert_close(
+            pool_v,
+            expected_v,
+            atol=0,
+            rtol=0,
+        )
+
+        print("Replay passed:", slots)

@@ -10,6 +10,9 @@ from mini_infer.scheduler.prefill import PrefillChunk
 
 from mini_infer.kv_cache import KVCache
 from mini_infer.attention.base import AttentionContext
+from mini_infer.attention.metadata import (
+    PagedAttentionMetadata,
+)
 
 
 class ForwardMode(Enum):
@@ -136,6 +139,8 @@ class ForwardBatch:
     # for mixed prefill/decode
     tasks: list[ForwardTask] | None = None
 
+    cuda_graph_inputs: DecodeGraphInputs | None = None
+
 def pack_prefill_inputs(
     token_chunks: Sequence[Sequence[int]],
     device: torch.device | str,
@@ -181,3 +186,20 @@ def pack_prefill_inputs(
     )
 
     return input_ids, positions
+
+
+@dataclass(frozen=True)
+class DecodeGraphInputs:
+    """
+    Dynamic inputs for a captured decode graph.
+
+    The model runner prepares these inputs for each
+    scheduler iteration. The CUDA graph runner copies
+    them into its persistent static buffers.
+    """
+
+    write_slots: torch.Tensor
+
+    metadata: PagedAttentionMetadata
+
+    max_kv_len: int

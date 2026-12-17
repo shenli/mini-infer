@@ -289,3 +289,260 @@ def test_flashinfer_prefill_decode_lifecycle():
     )
 
     assert engine.request_pool.mapping == {}
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA required",
+)
+@torch.inference_mode()
+def test_flashinfer_cuda_graph():
+
+    pytest.importorskip("flashinfer")
+
+    torch.manual_seed(42)
+
+    device = "cuda"
+    dtype = torch.bfloat16
+
+    batch_size = 3
+    max_seq_len = 512
+    capacity = 2048
+
+    config = replace(
+        tiny_config(),
+        num_hidden_layers=2,
+        num_attention_heads=16,
+        num_key_value_heads=8,
+        head_dim=128,
+        hidden_size=2048,
+    )
+
+    # 1. Prepare shared KV memory pool.
+    memory_pool = TokenToKVPool(
+        num_layers=config.num_hidden_layers,
+        capacity=capacity,
+        num_kv_heads=config.num_key_value_heads,
+        head_dim=config.head_dim,
+        dtype=dtype,
+        device=device,
+    )
+
+    for layer_id in range(config.num_hidden_layers):
+
+        k, v = memory_pool.get_paged_kv(layer_id)
+
+        k.normal_()
+        v.normal_()
+
+    # 2. Create two independent backends.
+    eager_backend = FlashInferAttentionBackend(
+        config=config,
+        device=device,
+        dtype=dtype,
+    )
+
+    graph_backend = FlashInferAttentionBackend(
+        config=config,
+        device=device,
+        dtype=dtype,
+        use_cuda_graph=True,
+        batch_size=batch_size,
+        max_seq_len=max_seq_len,
+    )
+
+    # 3. Prepare capture metadata.
+    # Use the maximum supported sequence length.
+    capture_slots = [
+        list(range(
+            i * max_seq_len,
+            (i + 1) * max_seq_len,
+        ))
+        for i in range(batch_size)
+    ]
+
+    metadata = PagedAttentionMetadata.from_slot_lists(
+        capture_slots,
+        device=device,
+    )
+
+    graph_backend.prepare(metadata)
+
+    # 4. Allocate persistent query buffers.
+    # Separate queries for each model layer.
+    static_q = torch.randn(
+        config.num_hidden_layers,
+        batch_size,
+        config.num_attention_heads,
+        1,
+        config.head_dim,
+        dtype=dtype,
+        device=device,
+    )
+
+    def graph_forward():
+
+        return tuple(
+            graph_backend.forward(
+                static_q[layer_id],
+                memory_pool,
+                layer_id,
+            )
+            for layer_id in range(
+                config.num_hidden_layers
+            )
+        )
+
+    # 5. Warmup on a side stream.
+    stream = torch.cuda.Stream()
+
+    stream.wait_stream(torch.cuda.current_stream())
+
+    with torch.cuda.stream(stream):
+        for _ in range(3):
+            graph_forward()
+
+    torch.cuda.current_stream().wait_stream(stream)
+
+    # 6. Capture once.
+    graph = torch.cuda.CUDAGraph()
+
+    with torch.cuda.graph(graph):
+
+        static_outputs = graph_forward()
+
+    metadata_buffers = [
+        graph_backend.kv_indptr_buffer,
+        graph_backend.kv_indices_buffer,
+        graph_backend.kv_last_page_len_buffer,
+    ]
+
+    metadata_ptrs = [
+        buf.data_ptr()
+        for buf in metadata_buffers
+    ]
+
+    query_ptr = static_q.data_ptr()
+
+    output_ptrs = [
+        out.data_ptr()
+        for out in static_outputs
+    ]
+
+    # 7. Different replay workloads.
+    workloads = [
+
+        # Same lengths, different physical slots.
+        [
+            [
+                (slot + 257) % capacity
+                for slot in slots
+            ]
+            for slots in capture_slots
+        ],
+
+        # Shorter, variable-length sequences.
+        [
+            list(range(1, 35, 2)),
+            list(range(500, 628)),
+            [700, 701, 702],
+        ],
+
+        # Sequences grow again, with shared prefixes.
+        [
+            list(range(2, 513)),
+            list(range(2, 259)),
+            list(range(1000, 1512)),
+        ],
+
+        # New short requests replace old requests.
+        [
+            [31, 72, 101],
+            [719],
+            [6, 8, 10, 12, 14, 16, 18],
+        ],
+    ]
+
+    for slot_lists in workloads:
+
+        metadata = (
+            PagedAttentionMetadata.from_slot_lists(
+                slot_lists,
+                device=device,
+            )
+        )
+
+        new_q = torch.randn_like(static_q)
+
+        # 8. Compute eager reference.
+        eager_backend.prepare(metadata)
+
+        expected = [
+            eager_backend.forward(
+                new_q[layer_id],
+                memory_pool,
+                layer_id,
+            )
+            for layer_id in range(
+                config.num_hidden_layers
+            )
+        ]
+
+        # 9. Update buffers and re-plan.
+        static_q.copy_(new_q)
+
+        graph_backend.prepare(metadata)
+
+        # 10. Replay the SAME graph.
+        graph.replay()
+
+        torch.cuda.synchronize()
+
+        # 11. Verify output correctness.
+        for actual, reference in zip(
+            static_outputs,
+            expected,
+        ):
+            torch.testing.assert_close(
+                actual,
+                reference,
+                atol=2e-2,
+                rtol=2e-2,
+            )
+
+        # 12. Verify updated metadata contents.
+        torch.testing.assert_close(
+            graph_backend.kv_indptr_buffer,
+            metadata.kv_indptr,
+        )
+
+        torch.testing.assert_close(
+            graph_backend.kv_indices_buffer[
+                :metadata.num_page_indices
+            ],
+            metadata.kv_indices,
+        )
+
+        torch.testing.assert_close(
+            graph_backend.kv_last_page_len_buffer,
+            metadata.kv_last_page_len,
+        )
+
+        # 13. Verify stable GPU memory addresses.
+        assert static_q.data_ptr() == query_ptr
+
+        assert [
+            buf.data_ptr()
+            for buf in metadata_buffers
+        ] == metadata_ptrs
+
+        assert [
+            out.data_ptr()
+            for out in static_outputs
+        ] == output_ptrs
+
+        print(
+            "Replay passed:",
+            [len(slots) for slots in slot_lists],
+        )

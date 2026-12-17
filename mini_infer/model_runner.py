@@ -27,6 +27,16 @@ from mini_infer.attention.metadata import (
     PackedPrefillMetadata,
 )
 
+from mini_infer.cuda_graph_runner import (
+    CUDAGraphManager,
+)
+from mini_infer.forward_batch import (
+    DecodeGraphInputs,
+)
+from mini_infer.attention.context import (
+    StaticPagedDecodeContext,
+)
+
 class ModelRunner:
     """
     ModeRunner is like a execution framework, convert the scheduled batch tasks into the format which model can run, 
@@ -48,6 +58,8 @@ class ModelRunner:
             PackedPrefillAttentionBackend | None
         ) = None,
         kv_cache_manager: PagedKVCacheManager | None = None,
+        cuda_graph_manager: CUDAGraphManager | None = None,
+        enable_batched_kv_write: bool = False,
     ):
         self.model = model
         self.device = device
@@ -58,6 +70,19 @@ class ModelRunner:
         self.packed_prefill_backend = packed_prefill_backend
 
         self.kv_cache_manager = kv_cache_manager
+
+        self.cuda_graph_manager = cuda_graph_manager
+        if (
+            cuda_graph_manager is not None
+            and paged_backend is None
+        ):
+            raise ValueError(
+                "CUDA Graph requires a paged decode backend"
+            )
+
+        self.enable_batched_kv_write = (
+            enable_batched_kv_write
+        )
 
         # for benchmark
         self.reset_stats()
@@ -74,6 +99,9 @@ class ModelRunner:
         self.prefill_token_count = 0
 
         self.mixed_forward_count = 0
+
+        self.cuda_graph_forward_count = 0
+        self.eager_forward_count = 0
         
     @torch.inference_mode()
     def run(
@@ -228,12 +256,69 @@ class ModelRunner:
             kv_cache=kv_cache,
         )
 
-    def _forward(
+    def _execute_model(
         self,
         batch: ForwardBatch,
-    ) -> None:
+    ) -> torch.Tensor:
+        """
+        Execute a prepared forward batch using either
+        CUDA Graph or eager execution.
 
-        # 1. Execute model forward.
+        CUDA Graph execution writes KV data on the GPU
+        without updating per-request CPU-side cache state.
+        The reserved slots are committed after replay.
+        """
+
+        graph_inputs = batch.cuda_graph_inputs
+
+        if graph_inputs is not None:
+
+            if batch.mode != ForwardMode.DECODE:
+                raise RuntimeError(
+                    "CUDA Graph only supports decode"
+                )
+
+            manager = self.cuda_graph_manager
+
+            if manager is None:
+                raise RuntimeError(
+                    "CUDA Graph manager not configured"
+                )
+
+            # 1. Execute the captured model forward.
+            logits = manager.run(
+                input_ids=batch.input_ids,
+                positions=batch.positions,
+                write_slots=graph_inputs.write_slots,
+                metadata=graph_inputs.metadata,
+                max_kv_len=graph_inputs.max_kv_len,
+            )
+
+            if logits.shape[:2] != (
+                len(batch.requests),
+                1,
+            ):
+                raise RuntimeError(
+                    "Unexpected CUDA Graph output shape"
+                )
+
+            # 2. Commit CPU-side KV cache state.
+            for req in batch.requests:
+
+                cache = req.kv_cache
+
+                if not isinstance(cache, PagedKVCache):
+                    raise RuntimeError(
+                        "Expected PagedKVCache"
+                    )
+
+                cache.commit_append(1)
+
+            self.cuda_graph_forward_count += 1
+
+            return logits
+
+        # Eager execution.
         logits = self.model(
             batch.input_ids,
             positions=batch.positions,
@@ -242,7 +327,36 @@ class ModelRunner:
             paged_context=batch.paged_context,
             last_token_only=True,
             last_token_indices=batch.last_token_indices,
-        )[:, -1, :]
+        )
+
+        if isinstance(
+            batch.paged_context,
+            StaticPagedDecodeContext,
+        ):
+
+            for req in batch.requests:
+
+                cache = req.kv_cache
+
+                if not isinstance(cache, PagedKVCache):
+                    raise RuntimeError(
+                        "Expected PagedKVCache"
+                    )
+
+                cache.commit_append(1)
+
+        self.eager_forward_count += 1
+
+        return logits
+
+
+    def _forward(
+        self,
+        batch: ForwardBatch,
+    ) -> None:
+
+        # 1. Execute model forward.
+        logits = self._execute_model(batch)[:, -1, :]
 
         if logits.size(0) != len(batch.requests):
             raise RuntimeError(
@@ -410,10 +524,14 @@ class ModelRunner:
         requests: list[Request],
     ) -> ForwardBatch:
 
+        if not requests:
+            raise ValueError("Empty decode batch")
+
         caches = []
         input_ids = []
         past_lengths = []
 
+        # 1. Collect and validate requests.
         for req in requests:
 
             cache = req.kv_cache
@@ -421,6 +539,11 @@ class ModelRunner:
             if not isinstance(cache, PagedKVCache):
                 raise ValueError(
                     "Paged attention requires PagedKVCache"
+                )
+
+            if not req.output_ids:
+                raise ValueError(
+                    "Request has not completed prefill"
                 )
 
             caches.append(cache)
@@ -443,15 +566,41 @@ class ModelRunner:
                 "Requests must share the same memory pool"
             )
 
-        # Allocate slots for the incoming tokens.
+        # 2. Select the execution path before allocation.
+        batch_size = len(requests)
+        max_kv_len = max(past_lengths) + 1
+
+        use_cuda_graph = (
+            self.cuda_graph_manager is not None
+            and self.cuda_graph_manager.can_run(
+                batch_size,
+                max_kv_len,
+            )
+        )
+
+        if use_cuda_graph:
+
+            if (
+                self.cuda_graph_manager.memory_pool
+                is not memory_pool
+            ):
+                raise RuntimeError(
+                    "CUDA Graph KV pool mismatch"
+                )
+
+        # 3. Reserve one KV slot for each decode request.
+        write_slots = []
+
         for cache in caches:
-            # for decode, the len of input is 1
-            self._reserve_kv_slots(
+
+            slots = self._reserve_kv_slots(
                 cache,
                 1,
             )
 
-        # Include both historical and newly reserved slots.
+            write_slots.append(slots[0])
+
+        # 4. Collect historical and newly reserved slots.
         slot_lists = [
             cache.request_pool.get(cache.request_id)
             for cache in caches
@@ -462,29 +611,68 @@ class ModelRunner:
             device=self.device,
         )
 
-        self.paged_backend.prepare(metadata)
-
-        context = PagedDecodeContext(
-            caches=caches,
-            memory_pool=memory_pool,
-            backend=self.paged_backend,
+        # 5. Prepare model inputs.
+        input_ids = torch.tensor(
+            input_ids,
+            dtype=torch.long,
+            device=self.device,
         )
 
+        positions = torch.tensor(
+            past_lengths,
+            dtype=torch.long,
+            device=self.device,
+        ).unsqueeze(-1)
+
+        # 6. Prepare execution-specific inputs.
+        context = None
+        cuda_graph_inputs = None
+
+        if use_cuda_graph:
+
+            cuda_graph_inputs = DecodeGraphInputs(
+                write_slots=torch.tensor(
+                    write_slots,
+                    dtype=torch.long,
+                    device=self.device,
+                ),
+                metadata=metadata,
+                max_kv_len=max_kv_len,
+            )
+
+        else:
+
+            self.paged_backend.prepare(metadata)
+
+            if self.enable_batched_kv_write:
+
+                context = StaticPagedDecodeContext(
+                    memory_pool=memory_pool,
+                    backend=self.paged_backend,
+                    write_slots=torch.tensor(
+                        write_slots,
+                        dtype=torch.long,
+                        device=self.device,
+                    ),
+                )
+
+            else:
+
+                context = PagedDecodeContext(
+                    caches=caches,
+                    memory_pool=memory_pool,
+                    backend=self.paged_backend,
+                )
+
+        # 7. Build forward batch.
         return ForwardBatch(
             mode=ForwardMode.DECODE,
             requests=requests,
-            input_ids=torch.tensor(
-                input_ids,
-                dtype=torch.long,
-                device=self.device,
-            ),
-            positions=torch.tensor(
-                past_lengths,
-                dtype=torch.long,
-                device=self.device,
-            ).unsqueeze(-1),
+            input_ids=input_ids,
+            positions=positions,
             kv_cache=None,
             paged_context=context,
+            cuda_graph_inputs=cuda_graph_inputs,
         )
 
     def _prepare_packed_prefill_batch(

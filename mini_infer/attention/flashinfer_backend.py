@@ -17,6 +17,10 @@ class FlashInferAttentionBackend:
         config: ModelConfig,
         device: torch.device | str,
         dtype: torch.dtype,
+        *,
+        use_cuda_graph: bool = False, # if enable Graph-compatible model
+        batch_size: int | None = None, # fixed batch size
+        max_seq_len: int | None = None, # for calculating Metadata Buffer size
     ):
         device = torch.device(device)
 
@@ -46,23 +50,96 @@ class FlashInferAttentionBackend:
         self.dtype = dtype
         self.device = device
 
+        self.use_cuda_graph = use_cuda_graph
+        self.batch_size = batch_size
+        self.max_seq_len = max_seq_len
+
         self.workspace = torch.zeros(
             128 * 1024 * 1024,
             dtype=torch.uint8,
             device=device,
         )
 
-        self.wrapper = (
-            flashinfer.BatchDecodeWithPagedKVCacheWrapper(
-                self.workspace,
-                "NHD",
+        if use_cuda_graph:
+
+            if batch_size is None or batch_size <= 0:
+                raise ValueError(
+                    "CUDA Graph requires a positive batch_size"
+                )
+
+            if max_seq_len is None or max_seq_len <= 0:
+                raise ValueError(
+                    "CUDA Graph requires a positive max_seq_len"
+                )
+
+            self.max_num_page_indices = (
+                batch_size * max_seq_len
             )
-        )
+
+            # Static metadata buffers.
+            self.kv_indptr_buffer = torch.zeros(
+                batch_size + 1,
+                dtype=torch.int32,
+                device=device,
+            )
+
+            self.kv_indices_buffer = torch.zeros(
+                self.max_num_page_indices,
+                dtype=torch.int32,
+                device=device,
+            )
+
+            self.kv_last_page_len_buffer = torch.ones(
+                batch_size,
+                dtype=torch.int32,
+                device=device,
+            )
+
+            self.wrapper = (
+                flashinfer.BatchDecodeWithPagedKVCacheWrapper(
+                    self.workspace,
+                    kv_layout="NHD",
+                    use_cuda_graph=True,
+                    paged_kv_indptr_buffer=(
+                        self.kv_indptr_buffer
+                    ),
+                    paged_kv_indices_buffer=(
+                        self.kv_indices_buffer
+                    ),
+                    paged_kv_last_page_len_buffer=(
+                        self.kv_last_page_len_buffer
+                    ),
+                )
+            )
+
+        else:
+
+            self.wrapper = (
+                flashinfer.BatchDecodeWithPagedKVCacheWrapper(
+                    self.workspace,
+                    kv_layout="NHD",
+                )
+            )
 
     def prepare(
         self,
         metadata: PagedAttentionMetadata,
     ) -> None:
+
+        if self.use_cuda_graph:
+
+            if metadata.batch_size != self.batch_size:
+                raise ValueError(
+                    "CUDA Graph batch size mismatch"
+                )
+
+            if (
+                metadata.num_page_indices
+                > self.max_num_page_indices
+            ):
+                raise ValueError(
+                    "CUDA Graph metadata capacity exceeded"
+                )
 
         self.wrapper.plan(
             metadata.kv_indptr,
@@ -87,9 +164,7 @@ class FlashInferAttentionBackend:
         if q.size(2) != 1:
             raise ValueError("Only supports decode")
 
-        k, v = memory_pool.get_paged_kv(
-            layer_id
-        )
+        k, v = memory_pool.get_paged_kv(layer_id)
 
         # [B, H_q, 1, D] -> [B, H_q, D]
         q = q.squeeze(2).contiguous()

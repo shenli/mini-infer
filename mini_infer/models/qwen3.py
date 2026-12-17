@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import logging
-from mini_infer.attention.context import PagedDecodeContext
+
 from mini_infer.models.layers import RotaryEmbedding, RMSNorm, SwiGLU, apply_rope
 from mini_infer.config import ModelConfig
 from mini_infer.attention.naive_backend import scaled_dot_product_attention
@@ -70,7 +70,7 @@ class Qwen3Attention(nn.Module):
         sin,
         mask,
         kv_cache: KVCache | None = None,
-        paged_context: PagedDecodeContext | None = None,
+        paged_context: AttentionContext | None = None,
     ):
         b, t, _ = x.shape
 
@@ -172,7 +172,7 @@ class Qwen3DecoderLayer(nn.Module):
         sin, 
         mask, 
         kv_cache: KVCache | None = None,
-        paged_context: PagedDecodeContext | None = None,
+        paged_context: AttentionContext | None = None,
     ):
         x = x + self.self_attn(
             self.input_layernorm(x),
