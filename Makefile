@@ -31,6 +31,7 @@ test-gpu:
 	$(UV_RUN) pytest -vxs \
 		tests/test_flashinfer_backend.py \
 		tests/test_chunked_prefill.py \
+		tests/test_mixed_batch.py \
 		-m integration
 
 lint:

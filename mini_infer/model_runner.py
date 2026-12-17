@@ -7,6 +7,7 @@ from mini_infer.scheduler.prefill import PrefillChunk
 from mini_infer.forward_batch import (
     ForwardBatch,
     ForwardMode,
+    ForwardTask,
     pack_prefill_inputs,
 )
 from mini_infer.kv_cache import (
@@ -27,7 +28,14 @@ from mini_infer.attention.metadata import (
 )
 
 class ModelRunner:
-
+    """
+    ModeRunner is like a execution framework, convert the scheduled batch tasks into the format which model can run, 
+    then drive the model/gpu to run the forward tasks. Now it support the three APIs:
+    
+    * runner.run(requests, mode): for vanila prefill/decode tasks, the tasks will be run in this order: all decode tasks -> all prefill tasks
+    * runner.run_prefill_chunks(chunks): for chunked prefill tasks
+    * runner.run_mixed(decode_requests, prefill_chunks): for mixed decode/prefill tasks
+    """
     def __init__(
         self, 
         model, 
@@ -52,23 +60,21 @@ class ModelRunner:
         self.kv_cache_manager = kv_cache_manager
 
         # for benchmark
-        self.forward_count = 0
-        self.decode_forward_count = 0
-        self.decode_request_count = 0
-        self.prefill_forward_count = 0
-        self.prefill_request_count = 0
-        self.prefill_token_count = 0
-        
-
+        self.reset_stats()
         
     def reset_stats(self) -> None:
+
         self.forward_count = 0
+
         self.decode_forward_count = 0
         self.decode_request_count = 0
+
         self.prefill_forward_count = 0
         self.prefill_request_count = 0
         self.prefill_token_count = 0
-    
+
+        self.mixed_forward_count = 0
+        
     @torch.inference_mode()
     def run(
         self,
@@ -168,6 +174,21 @@ class ModelRunner:
         )
 
         self._forward(batch)
+    
+    @torch.inference_mode()
+    def run_mixed(
+        self,
+        decode_requests: list[Request],
+        prefill_chunks: list[PrefillChunk],
+    ) -> None:
+
+        batch = self._prepare_mixed_batch(
+            decode_requests=decode_requests,
+            prefill_chunks=prefill_chunks,
+        )
+
+        self._forward(batch)
+
 
     def _prepare_batch(
         self,
@@ -207,24 +228,12 @@ class ModelRunner:
             kv_cache=kv_cache,
         )
 
-    def _forward(self, batch: ForwardBatch) -> None:
+    def _forward(
+        self,
+        batch: ForwardBatch,
+    ) -> None:
 
-        # statistics for benchmark
-        self.forward_count += 1
-        if batch.mode == ForwardMode.DECODE:
-            self.decode_forward_count += 1
-            self.decode_request_count += len(batch.requests)
-        elif batch.mode == ForwardMode.PREFILL:
-            self.prefill_forward_count += 1
-
-            self.prefill_request_count += len(
-                batch.requests
-            )
-
-            self.prefill_token_count += (
-                batch.input_ids.numel()
-            )
-            
+        # 1. Execute model forward.
         logits = self.model(
             batch.input_ids,
             positions=batch.positions,
@@ -235,54 +244,88 @@ class ModelRunner:
             last_token_indices=batch.last_token_indices,
         )[:, -1, :]
 
-        if batch.prefill_chunks is not None:
-            # for chunked prefill
-            for chunk in batch.prefill_chunks:
-                chunk.request.advance_prefill(
-                    chunk.num_tokens
-                )
-
-        # Each request has its own sampling parameters.
-        """
-        tokens = [
-            sample(
-                logits[i:i + 1],
-                req.sampling_params,
+        if logits.size(0) != len(batch.requests):
+            raise RuntimeError(
+                "Logits and request counts must match"
             )
-            for i, req in enumerate(batch.requests)
-        ]
-        """
 
+        # 2. Record statistics.
+        self._record_forward_stats(batch)
+
+        # 3. Determine which requests should sample.
         tokens = []
         sampled_requests = []
 
-        for i, req in enumerate(batch.requests):
+        if batch.tasks is not None:
 
-            if batch.prefill_chunks is not None:
-                chunk = batch.prefill_chunks[i]
+            for i, task in enumerate(batch.tasks):
 
-                if not chunk.is_last:
+                req = task.request
+
+                # Advance prefill progress for chunked
+                # and mixed execution.
+                if task.is_prefill and (
+                    batch.mode == ForwardMode.MIXED
+                    or batch.prefill_chunks is not None
+                ):
+
+                    req.advance_prefill(
+                        task.query_len
+                    )
+
+                if not task.should_sample:
                     continue
 
-            sp = sample(
-                logits[i:i + 1],
-                req.sampling_params,
-            )
+                token = sample(
+                    logits[i:i + 1],
+                    req.sampling_params,
+                )
 
-            tokens.append(sp)
-            sampled_requests.append(req)
+                tokens.append(token)
+                sampled_requests.append(req)
 
-        # Intermediate chunks do not produce output tokens.
+        else:
+
+            # Legacy execution paths.
+            if batch.prefill_chunks is not None:
+
+                for chunk in batch.prefill_chunks:
+
+                    chunk.request.advance_prefill(
+                        chunk.num_tokens
+                    )
+
+            for i, req in enumerate(batch.requests):
+
+                if batch.prefill_chunks is not None:
+
+                    chunk = batch.prefill_chunks[i]
+
+                    if not chunk.is_last:
+                        continue
+
+                token = sample(
+                    logits[i:i + 1],
+                    req.sampling_params,
+                )
+
+                tokens.append(token)
+                sampled_requests.append(req)
+
+        # 4. Intermediate-only chunks produce no tokens.
         if not tokens:
             return
-            
+
+        # 5. Transfer sampled token IDs to CPU.
         next_tokens = torch.cat(tokens).tolist()
 
+        # 6. Update request states.
         for req, token_id in zip(
             sampled_requests,
             next_tokens,
             strict=True,
         ):
+
             req.append_token(
                 token_id,
                 self.eos_token_ids,
@@ -447,12 +490,114 @@ class ModelRunner:
     def _prepare_packed_prefill_batch(
         self,
         requests: list[Request],
-         *,
+        *,
         chunks: list[PrefillChunk] | None = None,
     ) -> ForwardBatch:
 
         if not requests:
             raise ValueError("Empty prefill batch")
+
+        if chunks is not None:
+
+            if len(chunks) != len(requests):
+                raise ValueError(
+                    "Chunk and request counts must match"
+                )
+
+            for req, chunk in zip(
+                requests,
+                chunks,
+                strict=True,
+            ):
+                if chunk.request is not req:
+                    raise ValueError(
+                        "Chunk request mismatch"
+                    )
+
+            tasks = self._make_chunk_tasks(chunks)
+
+        else:
+
+            tasks = []
+
+            for req in requests:
+
+                cache = req.kv_cache
+
+                if not isinstance(cache, PagedKVCache):
+                    raise ValueError(
+                        "Packed prefill requires PagedKVCache"
+                    )
+
+                task = ForwardTask(
+                    request=req,
+                    start=cache.get_seq_length(),
+                    end=req.prompt_len,
+                )
+
+                tasks.append(task)
+
+        return self._prepare_packed_batch(
+            tasks,
+            prefill_chunks=chunks,
+        )
+    
+    def _reserve_kv_slots(
+        self,
+        cache: PagedKVCache,
+        num_tokens: int,
+    ) -> list[int]:
+
+        if self.kv_cache_manager is not None:
+
+            return self.kv_cache_manager.reserve(
+                cache,
+                num_tokens,
+            )
+
+        return cache.reserve_append(num_tokens)
+    
+    def _make_chunk_tasks(
+        self,
+        chunks: list[PrefillChunk],
+    ) -> list[ForwardTask]:
+        """
+        Convert from prefill chunks to ForwardTasks. This is used by mixed batch.
+        """
+        tasks = []
+
+        for chunk in chunks:
+
+            req = chunk.request
+
+            if chunk.start != req.prefill_cursor:
+                raise ValueError(
+                    "Chunk does not match prefill cursor"
+                )
+
+            task = ForwardTask(
+                request=req,
+                start=chunk.start,
+                end=chunk.end,
+            )
+
+            if not task.is_prefill:
+                raise ValueError("Expected a prefill task")
+
+            tasks.append(task)
+
+        return tasks
+    
+
+    def _prepare_packed_batch(
+        self,
+        tasks: list[ForwardTask],
+        *,
+        prefill_chunks: list[PrefillChunk] | None = None,
+    ) -> ForwardBatch:
+
+        if not tasks:
+            raise ValueError("Empty packed batch")
 
         backend = self.packed_prefill_backend
 
@@ -461,21 +606,62 @@ class ModelRunner:
                 "Packed prefill backend is not configured"
             )
 
-        # 1. Collect KV caches.
+        requests = [
+            task.request
+            for task in tasks
+        ]
+
+        # A request must appear at most once.
+        if len({
+            req.request_id
+            for req in requests
+        }) != len(requests):
+
+            raise ValueError(
+                "Duplicate requests in packed batch"
+            )
+
+        # 1. Determine batch mode.
+        has_prefill = any(
+            task.is_prefill
+            for task in tasks
+        )
+
+        has_decode = any(
+            task.is_decode
+            for task in tasks
+        )
+
+        if not has_prefill:
+            raise ValueError(
+                "Pure decode should use the decode path"
+            )
+
+        mode = (
+            ForwardMode.MIXED
+            if has_decode
+            else ForwardMode.PREFILL
+        )
+
+        # 2. Collect and validate KV caches.
         caches: list[PagedKVCache] = []
 
-        for req in requests:
+        for task in tasks:
 
-            cache = req.kv_cache
+            cache = task.request.kv_cache
 
             if not isinstance(cache, PagedKVCache):
                 raise ValueError(
-                    "Packed prefill requires paged KV cache"
+                    "Packed attention requires PagedKVCache"
+                )
+
+            if cache.get_seq_length() != task.start:
+                raise ValueError(
+                    "Task start does not match KV cache length"
                 )
 
             caches.append(cache)
 
-        # All requests must share the same memory pool.
         memory_pool = caches[0].memory_pool
 
         if any(
@@ -486,74 +672,43 @@ class ModelRunner:
                 "Requests must share the same KV memory pool"
             )
 
-        # 2. Find the cached prefix length
-        #    of each request.
-        prefix_lens = [
-            cache.get_seq_length()
-            for cache in caches
+        # 3. Pack input tokens and absolute positions.
+        token_chunks = [
+            task.input_ids
+            for task in tasks
         ]
-
-        if chunks is None:
-            # Existing full/partial prefill.
-            token_chunks = [
-                req.prompt_ids[prefix_len:]
-                for req, prefix_len in zip(
-                    requests,
-                    prefix_lens,
-                )
-            ]
-
-        else:
-            # chunked prefill
-            if len(chunks) != len(requests):
-                raise ValueError(
-                    "Chunk and request counts must match"
-                )
-
-            for req, chunk, prefix_len in zip(
-                requests,
-                chunks,
-                prefix_lens,
-            ):
-                if chunk.request is not req:
-                    raise ValueError(
-                        "Chunk request mismatch"
-                    )
-
-                if chunk.start != req.prefill_cursor:
-                    raise ValueError(
-                        "Chunk does not match prefill cursor"
-                    )
-
-                if chunk.start != prefix_len:
-                    raise ValueError(
-                        "Chunk does not match KV cache length"
-                    )
-
-            token_chunks = [
-                chunk.token_ids
-                for chunk in chunks
-            ]
 
         query_lengths = [
-            len(ids)
-            for ids in token_chunks
+            task.query_len
+            for task in tasks
         ]
 
-        if any(length == 0 for length in query_lengths):
-            raise ValueError("Empty prefill chunk")
+        if any(
+            len(ids) != query_len
+            for ids, query_len in zip(
+                token_chunks,
+                query_lengths,
+                strict=True,
+            )
+        ):
+            raise RuntimeError(
+                "Token count does not match task range"
+            )
 
-        # 3. Pack input IDs and absolute positions.
         input_ids, positions = pack_prefill_inputs(
             token_chunks,
             device=self.device,
-            start_positions=prefix_lens,
+            start_positions=[
+                task.start
+                for task in tasks
+            ],
         )
 
-        # 4. Reserve slots only for new tokens.
+        # 4. Reserve physical slots for new tokens.
         for cache, query_len in zip(
             caches,
             query_lengths,
+            strict=True,
         ):
 
             self._reserve_kv_slots(
@@ -561,8 +716,7 @@ class ModelRunner:
                 query_len,
             )
 
-        # 5. Collect complete KV mappings,
-        #    including borrowed and newly reserved slots.
+        # 5. Collect full KV mappings.
         slot_lists = [
             cache.request_pool.get(
                 cache.request_id
@@ -581,7 +735,7 @@ class ModelRunner:
 
         backend.prepare(metadata)
 
-        # 7. Create attention context.
+        # 7. Build attention context.
         context = PackedPrefillContext(
             caches=caches,
             memory_pool=memory_pool,
@@ -589,9 +743,9 @@ class ModelRunner:
             metadata=metadata,
         )
 
-        # 8. Return forward batch.
+        # 8. Build forward batch.
         return ForwardBatch(
-            mode=ForwardMode.PREFILL,
+            mode=mode,
             requests=requests,
             input_ids=input_ids,
             positions=positions,
@@ -599,20 +753,100 @@ class ModelRunner:
             kv_cache=None,
             paged_context=context,
             last_token_indices=metadata.last_token_indices,
-            prefill_chunks=chunks,
+            prefill_chunks=prefill_chunks,
+            tasks=tasks,
         )
     
-    def _reserve_kv_slots(
+    def _prepare_mixed_batch(
         self,
-        cache: PagedKVCache,
-        num_tokens: int,
-    ) -> list[int]:
+        decode_requests: list[Request],
+        prefill_chunks: list[PrefillChunk],
+    ) -> ForwardBatch:
 
-        if self.kv_cache_manager is not None:
-
-            return self.kv_cache_manager.reserve(
-                cache,
-                num_tokens,
+        if not decode_requests or not prefill_chunks:
+            raise ValueError(
+                "Mixed batch requires both prefill and decode"
             )
 
-        return cache.reserve_append(num_tokens)
+        decode_tasks = [
+            ForwardTask.from_decode(req)
+            for req in decode_requests
+        ]
+
+        prefill_tasks = self._make_chunk_tasks(
+            prefill_chunks
+        )
+
+        tasks = decode_tasks + prefill_tasks
+
+        return self._prepare_packed_batch(tasks)
+
+
+    def _record_forward_stats(
+        self,
+        batch: ForwardBatch,
+    ) -> None:
+
+        self.forward_count += 1
+
+        if batch.tasks is not None:
+
+            decode_tasks = [
+                task
+                for task in batch.tasks
+                if task.is_decode
+            ]
+
+            prefill_tasks = [
+                task
+                for task in batch.tasks
+                if task.is_prefill
+            ]
+
+            if decode_tasks:
+
+                self.decode_forward_count += 1
+
+                self.decode_request_count += len(
+                    decode_tasks
+                )
+
+            if prefill_tasks:
+
+                self.prefill_forward_count += 1
+
+                self.prefill_request_count += len(
+                    prefill_tasks
+                )
+
+                self.prefill_token_count += sum(
+                    task.query_len
+                    for task in prefill_tasks
+                )
+
+            if decode_tasks and prefill_tasks:
+
+                self.mixed_forward_count += 1
+
+            return
+
+        # Legacy execution paths.
+        if batch.mode == ForwardMode.DECODE:
+
+            self.decode_forward_count += 1
+
+            self.decode_request_count += len(
+                batch.requests
+            )
+
+        elif batch.mode == ForwardMode.PREFILL:
+
+            self.prefill_forward_count += 1
+
+            self.prefill_request_count += len(
+                batch.requests
+            )
+
+            self.prefill_token_count += (
+                batch.input_ids.numel()
+            )

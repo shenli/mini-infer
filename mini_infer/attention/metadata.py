@@ -84,7 +84,7 @@ class PackedPrefillMetadata:
             for slots in slot_lists
         ]
 
-        # Backward compatibility with M6.
+        # Backward compatibility with Milestone6.
         if query_lengths is None:
             query_lengths = kv_lengths
 
