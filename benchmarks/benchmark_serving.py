@@ -269,8 +269,17 @@ def benchmark(engine, workloads, mode):
     """One drained run. Timing includes queuing, tokenization and scheduling."""
     reset_benchmark_state(engine)
     token_times: dict[int, list[float]] = {}
+    pure_decode_step_times = []
+    pure_decode_tokens = 0
     assert_idle(engine)
     runner = engine.model_runner
+    graph_manager = engine.cuda_graph_manager
+
+    graph_count_before = (
+        len(graph_manager.captured_batch_sizes)
+        if graph_manager is not None
+        else 0
+    )
 
     pending = deque(enumerate(workloads))
     requests = {}
@@ -317,7 +326,35 @@ def benchmark(engine, workloads, mode):
                     time.sleep(remaining)
             continue
 
+        prefill_before = runner.prefill_forward_count
+        decode_before = runner.decode_forward_count
+        decode_requests_before = runner.decode_request_count
+
+        step_start = time.perf_counter()
+
         finished = engine.step()
+
+        step_elapsed = time.perf_counter() - step_start
+
+        prefill_delta = (
+            runner.prefill_forward_count - prefill_before
+        )
+
+        decode_delta = (
+            runner.decode_forward_count - decode_before
+        )
+
+        decode_requests_delta = (
+            runner.decode_request_count
+            - decode_requests_before
+        )
+
+        # Record scheduler steps containing decode only.
+        if prefill_delta == 0 and decode_delta > 0:
+
+            pure_decode_step_times.append(step_elapsed)
+
+            pure_decode_tokens += decode_requests_delta
         # Observe tokens after GPU completion. This measures the current
         # synchronous step-based engine, not an overlapped production server.
         synchronize(device)
@@ -561,6 +598,63 @@ def benchmark(engine, workloads, mode):
         + runner.prefill_forward_count
         - runner.mixed_forward_count
     )
+
+    # Metrics for CUDA Graph
+    metrics["cuda_graph_forward_count"] = (
+        runner.cuda_graph_forward_count
+    )
+
+    metrics["eager_forward_count"] = (
+        runner.eager_forward_count
+    )
+
+    metrics["cuda_graph_hit_rate_pct"] = (
+        100.0
+        * runner.cuda_graph_forward_count
+        / max(1, runner.forward_count)
+    )
+
+    metrics["decode_graph_hit_rate_pct"] = (
+        100.0
+        * runner.cuda_graph_forward_count
+        / max(1, runner.decode_forward_count)
+    )
+
+    graph_count_after = (
+        len(graph_manager.captured_batch_sizes)
+        if graph_manager is not None
+        else 0
+    )
+
+    metrics["captured_graph_count"] = graph_count_after
+
+    metrics["new_graph_captures"] = (
+        graph_count_after - graph_count_before
+    )
+
+    pure_decode_elapsed = sum(
+        pure_decode_step_times
+    )
+
+    metrics["pure_decode_step_count"] = len(
+        pure_decode_step_times
+    )
+
+    metrics["pure_decode_elapsed_s"] = (
+        pure_decode_elapsed
+    )
+
+    metrics["pure_decode_throughput"] = (
+        pure_decode_tokens / pure_decode_elapsed
+        if pure_decode_elapsed > 0
+        else 0
+    )
+
+    metrics["mean_decode_step_ms"] = (
+        statistics.mean(pure_decode_step_times) * 1000
+        if pure_decode_step_times
+        else 0
+    )
     assert_idle(engine)
     return {"metrics": metrics, "outputs": outputs, "requests": per_request}
 
@@ -581,6 +675,13 @@ def reset_benchmark_state(engine):
         )
 
     engine.model_runner.reset_stats()
+    graph_manager = engine.cuda_graph_manager
+
+    graph_count_before = (
+        len(graph_manager.captured_batch_sizes)
+        if graph_manager is not None
+        else 0
+    )
 
 def compare_outputs(wave, continuous, tokenizer):
     """Report the first differing token for each request, not all downstream differences."""
@@ -712,6 +813,21 @@ def parse_args():
         action="store_true",
         help="Execute prefill and decode in a single forward",
     )
+    p.add_argument(
+        "--enable-cuda-graph",
+        action="store_true",
+    )
+
+    p.add_argument(
+        "--cuda-graph-batch-sizes",
+        type=int,
+        nargs="+",
+        default=[1, 2, 4, 8, 16, 32],
+    )
+    p.add_argument(
+        "--enable-batched-kv-write",
+        action="store_true",
+    )
     args = p.parse_args()
     for name in ("num_requests", "max_running_requests", "kv_cache_capacity", "arrival_burst_size", "repeats"):
         if getattr(args, name) <= 0:
@@ -751,6 +867,11 @@ def main():
         enable_prefix_cache=args.enable_prefix_cache,
         max_num_batched_tokens=args.max_num_batched_tokens,
         enable_mixed_batch=args.enable_mixed_batch,
+        enable_cuda_graph=args.enable_cuda_graph,
+        cuda_graph_batch_sizes=tuple(
+            args.cuda_graph_batch_sizes
+        ),
+        enable_batched_kv_write=args.enable_batched_kv_write,
     ))
 
     if args.mixed_prefill_decode:
@@ -794,6 +915,9 @@ def main():
     print(f"Workload: {workload_id} | Requests: {len(workloads)} | Max running: {args.max_running_requests}")
     print(f"Prompt length: {min(p_lens)}..{max(p_lens)} | Output length: {min(o_lens)}..{max(o_lens)}")
     print(f"Warmup: {args.warmup} | Repeats: {args.repeats} | Arrival interval: {args.arrival_interval_ms} ms")
+    print(f"CUDA Graph: {args.enable_cuda_graph} | "
+        f"Batch sizes: {args.cuda_graph_batch_sizes}"
+    )
     modes = ["wave", "continuous"] if args.mode == "both" else [args.mode]
     runs = {mode: [] for mode in modes}
 

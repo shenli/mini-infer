@@ -1,0 +1,118 @@
+uv run --extra cuda python -m benchmarks.benchmark_serving \
+	--device cuda --dtype bfloat16             --mixed-prefill-decode             --max-running-requests 8             --kv-cache-capacity 16384             --cache-type paged             --decode-mode padded             --attention-backend flashinfer             --prefill-backend flashinfer             --max-num-batched-tokens 256             --mode continuous             --warmup 3             --repeats 5             --seed 42              --enable-mixed-batch --enable-cuda-graph --cuda-graph-batch-sizes 1 2 3 4 5 6 7 8             --json benchmarks/results/m10/mixed-graph-budget-256.json
+Mixed batching: True
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 386.82it/s]
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/media/54943193-d308-4802-b135-7293aec29a1b/mini-infer/.venv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+Model: Qwen/Qwen3-0.6B | Device: cuda | Dtype: bfloat16 | GPU: NVIDIA GeForce RTX 4070 Ti SUPER
+Backend: flashinfer | Cache: paged | Decode: padded
+Workload: 1187fd4c989e1c41 | Requests: 12 | Max running: 8
+Prompt length: 128..1920 | Output length: 1..128
+Warmup: 3 | Repeats: 5 | Arrival interval: 20.0 ms
+CUDA Graph: True | Batch sizes: [1, 2, 3, 4, 5, 6, 7, 8]
+Warmup 1/3: continuous
+Warmup 2/3: continuous
+Warmup 3/3: continuous
+Run 1/5: continuous: 411.82 tokens/s
+Run 2/5: continuous: 411.16 tokens/s
+Run 3/5: continuous: 408.14 tokens/s
+Run 4/5: continuous: 407.64 tokens/s
+Run 5/5: continuous: 407.30 tokens/s
+
+Metric (median [min, max] of measured runs)
+Metric                                        Continuous
+--------------------------------------------------------
+elapsed_s                              1.27 [1.26, 1.28]
+output_throughput                408.14 [407.30, 411.82]
+request_throughput                     9.42 [9.40, 9.50]
+input_tokens                15872.00 [15872.00, 15872.00]
+output_tokens                    520.00 [520.00, 520.00]
+input_throughput            12457.78 [12431.91, 12570.16]
+mean_ttft_ms                     260.82 [255.94, 261.45]
+ttft_p50_ms                      251.74 [246.87, 252.54]
+ttft_p95_ms                      564.20 [554.80, 567.05]
+ttft_p99_ms                      610.03 [600.14, 612.79]
+max_ttft_ms                      621.48 [611.48, 624.22]
+mean_tpot_ms                           9.80 [9.73, 9.83]
+tpot_p50_ms                            9.82 [9.74, 9.85]
+tpot_p95_ms                            9.86 [9.78, 9.88]
+tpot_p99_ms                            9.86 [9.78, 9.88]
+max_tpot_ms                            9.86 [9.78, 9.88]
+mean_e2e_ms                      675.88 [667.70, 677.66]
+e2e_p50_ms                       507.82 [499.50, 510.21]
+e2e_p95_ms                    1271.78 [1260.39, 1274.44]
+e2e_p99_ms                    1273.60 [1262.21, 1276.25]
+max_e2e_ms                    1274.06 [1262.67, 1276.71]
+model_forward_count              130.00 [130.00, 130.00]
+decode_forward_count             129.00 [129.00, 129.00]
+avg_decode_batch_size                  3.94 [3.94, 3.94]
+decode_request_count             508.00 [508.00, 508.00]
+baseline_allocated_mib        3611.12 [3611.12, 3611.12]
+peak_allocated_mib            3627.31 [3627.31, 3627.31]
+extra_peak_allocated_mib            16.19 [16.19, 16.19]
+peak_reserved_mib             3724.00 [3724.00, 3724.00]
+prefill_forward_count               64.00 [64.00, 64.00]
+prefill_request_count               73.00 [73.00, 73.00]
+prefill_token_count         15872.00 [15872.00, 15872.00]
+avg_prefill_batch_size                 1.14 [1.14, 1.14]
+cached_prefix_tokens                   0.00 [0.00, 0.00]
+computed_prefill_tokens     15872.00 [15872.00, 15872.00]
+prefix_cache_hit_rate_pct              0.00 [0.00, 0.00]
+cached_tokens_end                      0.00 [0.00, 0.00]
+free_kv_slots_end           16384.00 [16384.00, 16384.00]
+short_itl_mean_ms                      9.80 [9.73, 9.83]
+short_itl_p50_ms                       4.85 [4.85, 4.87]
+short_itl_p95_ms                    15.82 [15.71, 15.94]
+short_itl_p99_ms                    18.35 [18.27, 18.62]
+short_itl_max_ms                    18.87 [18.69, 19.14]
+short_mean_tpot_ms                     9.80 [9.73, 9.83]
+long_mean_ttft_ms                379.55 [372.96, 380.88]
+long_ttft_p95_ms                 585.03 [575.41, 587.84]
+long_ttft_max_ms                 621.48 [611.48, 624.22]
+avg_prefill_tokens_per_forward     248.00 [248.00, 248.00]
+mixed_forward_count                 63.00 [63.00, 63.00]
+mixed_forward_pct                   48.46 [48.46, 48.46]
+pure_decode_forward_count           66.00 [66.00, 66.00]
+pure_prefill_forward_count             1.00 [1.00, 1.00]
+cuda_graph_forward_count            66.00 [66.00, 66.00]
+eager_forward_count                 64.00 [64.00, 64.00]
+cuda_graph_hit_rate_pct             50.77 [50.77, 50.77]
+decode_graph_hit_rate_pct           51.16 [51.16, 51.16]
+captured_graph_count                   3.00 [3.00, 3.00]
+new_graph_captures                     0.00 [0.00, 0.00]
+pure_decode_step_count              66.00 [66.00, 66.00]
+pure_decode_elapsed_s                  0.32 [0.31, 0.32]
+pure_decode_throughput           819.97 [819.41, 823.32]
+mean_decode_step_ms                    4.79 [4.77, 4.79]
+continuous repeat output consistency vs run 1: 5/5
+Results saved to benchmarks/results/m10/mixed-graph-budget-256.json

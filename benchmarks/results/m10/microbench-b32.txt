@@ -1,0 +1,20 @@
+uv run --extra cuda -m examples.cuda_graph         --batch-size 32         --iterations 1000         --repeats 5
+CUDA Graph correctness test passed!
+Input address:  0x7d330be48000
+Output address: 0x7d32f5c08000
+Run 1: eager: 0.0853 ms
+Run 1: graph: 0.0435 ms
+Run 2: graph: 0.0435 ms
+Run 2: eager: 0.0849 ms
+Run 3: eager: 0.0849 ms
+Run 3: graph: 0.0435 ms
+Run 4: graph: 0.0435 ms
+Run 4: eager: 0.0856 ms
+Run 5: eager: 0.0865 ms
+Run 5: graph: 0.0435 ms
+
+Batch size:    32
+Hidden size:   256
+Eager:         0.0853 ms
+CUDA Graph:    0.0435 ms
+Speedup:       1.96x

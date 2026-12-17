@@ -74,3 +74,36 @@ class TokenToKVPool:
             self.keys[layer_id].unsqueeze(1),
             self.values[layer_id].unsqueeze(1),
         )
+    
+    def write_decode(
+        self,
+        layer_id: int,
+        slot_ids: torch.Tensor,
+        key: torch.Tensor,
+        value: torch.Tensor,
+    ) -> None:
+
+        # slot_ids: [B]
+        # key:      [B, H_kv, 1, D]
+        # value:    [B, H_kv, 1, D]
+
+        pool_k, pool_v = self.get_paged_kv(
+            layer_id
+        )
+
+        # [B, H_kv, 1, D] -> [B, 1, H_kv, D]
+        key = key.transpose(1, 2)
+        value = value.transpose(1, 2)
+
+        # pool_k: [C, 1, H_kv, D]
+        pool_k.index_copy_(
+            0,
+            slot_ids,
+            key,
+        )
+
+        pool_v.index_copy_(
+            0,
+            slot_ids,
+            value,
+        )

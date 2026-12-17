@@ -100,7 +100,12 @@ class EngineConfig:
 
     # M9: Mixed prefill and decode execution.
     enable_mixed_batch: bool = False
+
+    # M10: cuda graph
+    enable_cuda_graph: bool = False
     
+    enable_batched_kv_write: bool = False
+
     attention_backend: Literal[
         "naive",
         "paged_reference",
@@ -112,6 +117,10 @@ class EngineConfig:
         "packed_reference",
         "flashinfer",
     ] = "grouped"
+
+    cuda_graph_batch_sizes: tuple[int, ...] = (
+        1, 2, 4, 8, 16, 32
+    )
 
     def __post_init__(self):
         if self.device == "auto":

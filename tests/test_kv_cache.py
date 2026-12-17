@@ -7,6 +7,9 @@ from mini_infer.kv_cache import ContiguousKVCache, KVCacheAllocator, ReqToTokenP
 from mini_infer.kv_cache.manager import (
     PagedKVCacheManager,
 )
+from mini_infer.attention.context import (
+    StaticPagedDecodeContext,
+)
 
 from mini_infer.model_runner import ModelRunner
 from mini_infer.forward_batch import ForwardMode 
@@ -14,6 +17,7 @@ from mini_infer.scheduler import Request, RequestStatus
 from mini_infer.sampling import SamplingParams
 
 from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
+from mini_infer.attention.metadata import PagedAttentionMetadata
 
 def tiny_config():
     return ModelConfig(
@@ -541,3 +545,169 @@ def test_borrowed_prefix_cache(retain_suffix):
     assert manager.cached_size == 0
     assert manager.available_size == capacity
     assert manager.request_pool.mapping == {}
+
+
+@torch.inference_mode()
+def test_static_paged_decode_context():
+
+    torch.manual_seed(42)
+
+    config = tiny_config()
+
+    model = Qwen3ForCausalLM(config).eval()
+
+    capacity = 32
+
+    allocator = KVCacheAllocator(capacity)
+    request_pool = ReqToTokenPool()
+
+    memory_pool = TokenToKVPool(
+        num_layers=config.num_hidden_layers,
+        capacity=capacity,
+        num_kv_heads=config.num_key_value_heads,
+        head_dim=config.head_dim,
+        dtype=torch.float32,
+        device="cpu",
+    )
+
+    sequences = [
+        [1, 2, 3, 4, 5, 6],
+        [7, 8, 9, 10],
+        [11, 12, 13, 14, 15],
+    ]
+
+    caches = []
+    expected_logits = []
+
+    # 1. Populate historical KV cache.
+    for i, ids in enumerate(sequences):
+
+        cache = PagedKVCache(
+            request_id=i,
+            num_layers=config.num_hidden_layers,
+            allocator=allocator,
+            memory_pool=memory_pool,
+            request_pool=request_pool,
+        )
+
+        # Independent full forward.
+        expected = model(
+            torch.tensor([ids]),
+            last_token_only=True,
+        )
+
+        expected_logits.append(expected)
+
+        # Cache all tokens except the last one.
+        model(
+            torch.tensor([ids[:-1]]),
+            kv_cache=cache,
+        )
+
+        caches.append(cache)
+
+    expected = torch.cat(
+        expected_logits,
+        dim=0,
+    )
+
+    # 2. Reserve slots for incoming tokens.
+    write_slots = []
+
+    for cache in caches:
+
+        slots = cache.reserve_append(1)
+
+        write_slots.extend(slots)
+
+    assert allocator.available_size == capacity - 15
+
+    # 3. Prepare attention metadata.
+    slot_lists = [
+        request_pool.get(cache.request_id)
+        for cache in caches
+    ]
+
+    metadata = PagedAttentionMetadata.from_slot_lists(
+        slot_lists,
+        device="cpu",
+    )
+
+    backend = ReferencePagedAttentionBackend()
+
+    backend.prepare(metadata)
+
+    # 4. Construct static decode context.
+    context = StaticPagedDecodeContext(
+        memory_pool=memory_pool,
+        backend=backend,
+        write_slots=torch.tensor(
+            write_slots,
+            dtype=torch.long,
+        ),
+    )
+
+    input_ids = torch.tensor([
+        [ids[-1]]
+        for ids in sequences
+    ])
+
+    positions = torch.tensor([
+        [cache.get_seq_length()]
+        for cache in caches
+    ])
+
+    # 5. Model forward using the new context.
+    actual = model(
+        input_ids,
+        positions=positions,
+        paged_context=context,
+        last_token_only=True,
+    )
+
+    torch.testing.assert_close(
+        actual,
+        expected,
+        atol=1e-5,
+        rtol=1e-4,
+    )
+
+    # 6. Forward must not mutate CPU cache lengths.
+    for layer_id in range(
+        config.num_hidden_layers
+    ):
+
+        assert [
+            cache.get_seq_length(layer_id)
+            for cache in caches
+        ] == [5, 3, 4]
+
+    # 7. Commit reserved slots.
+    for cache in caches:
+
+        cache.commit_append(1)
+
+    for layer_id in range(
+        config.num_hidden_layers
+    ):
+
+        assert [
+            cache.get_seq_length(layer_id)
+            for cache in caches
+        ] == [6, 4, 5]
+
+    # 8. Double commit must fail.
+    with pytest.raises(RuntimeError):
+
+        caches[0].commit_append(1)
+
+    # Commit does not allocate any slots.
+    assert allocator.available_size == capacity - 15
+
+    # 9. Release memory.
+    for cache in caches:
+
+        cache.release()
+
+    assert allocator.available_size == capacity
+    assert request_pool.mapping == {}

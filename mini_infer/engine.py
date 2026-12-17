@@ -20,10 +20,15 @@ from mini_infer.kv_cache.manager import (
     PagedKVCacheManager,
 )
 from mini_infer.scheduler.prefill import PrefillChunk
+from mini_infer.cuda_graph_runner import (
+    CUDAGraphManager,
+)
 
 class Engine:
     def __init__(self, config: EngineConfig):
         self.config = config
+
+        self._validate_cuda_graph_config()
 
         self.model = load_model(
             config.model_name,
@@ -50,13 +55,17 @@ class Engine:
 
         self.kv_cache_manager = None
         self.radix_cache = None
+        self.cuda_graph_manager = None
 
         if (
             config.enable_kv_cache
             and config.kv_cache_type == "paged"
         ):
             self._init_kv_pool()
-        
+
+        # Initialize graph manager after model and KV pool.
+        self._init_cuda_graph_manager()
+
         self._init_scheduler()
 
         if self.config.enable_mixed_batch:
@@ -186,6 +195,7 @@ class Engine:
             paged_backend=paged_backend,
             packed_prefill_backend=packed_prefill_backend,
             kv_cache_manager=self.kv_cache_manager,
+            cuda_graph_manager=self.cuda_graph_manager,
         )
 
         self.request_ids = count()
@@ -216,19 +226,39 @@ class Engine:
         self.memory_pool = manager.memory_pool
         self.radix_cache = manager.radix_cache
     
-    def _init_radix_cache(self):
-        config = self.config
-        if not config.enable_kv_cache:
-            raise ValueError(
-                "Prefix cache requires KV cache"
+
+    def _init_cuda_graph_manager(self) -> None:
+        self.cuda_graph_manager = None
+
+        if not self.config.enable_cuda_graph:
+            return
+
+        if self.kv_cache_manager is None:
+            raise RuntimeError(
+                "CUDA Graph requires a KV cache manager"
             )
 
-        if config.kv_cache_type != "paged":
-            raise ValueError(
-                "Prefix cache requires paged KV cache"
-            )
+        # Respect both engine and model sequence limits.
+        max_seq_len = min(
+            self.config.max_seq_len,
+            self.model.config.max_position_embeddings,
+            self.config.kv_cache_capacity,
+        )
 
-        self.radix_cache = RadixCache()
+        # Ignore graph batch sizes that the scheduler
+        # can never produce.
+        batch_sizes = tuple(
+            size
+            for size in self.config.cuda_graph_batch_sizes
+            if size <= self.config.max_running_requests
+        )
+
+        self.cuda_graph_manager = CUDAGraphManager(
+            model=self.model,
+            memory_pool=self.kv_cache_manager.memory_pool,
+            max_seq_len=max_seq_len,
+            batch_sizes=batch_sizes,
+        )
 
 
     def _create_kv_cache(
@@ -617,4 +647,58 @@ class Engine:
 
             self.model_runner.run_prefill_chunks(
                 prefill_chunks,
+            )
+    
+    def _validate_cuda_graph_config(self) -> None:
+
+        config = self.config
+
+        if not config.enable_cuda_graph:
+            return
+
+        if torch.device(config.device).type != "cuda":
+            raise ValueError(
+                "CUDA Graph requires CUDA"
+            )
+
+        if not torch.cuda.is_available():
+            raise ValueError(
+                "CUDA is not available"
+            )
+
+        if (
+            not config.enable_kv_cache
+            or config.kv_cache_type != "paged"
+        ):
+            raise ValueError(
+                "CUDA Graph requires paged KV cache"
+            )
+
+        if config.attention_backend != "flashinfer":
+            raise ValueError(
+                "CUDA Graph requires FlashInfer decode backend"
+            )
+
+        if config.dtype not in (
+            torch.float16,
+            torch.bfloat16,
+        ):
+            raise ValueError(
+                "CUDA Graph requires FP16 or BF16"
+            )
+
+        if not config.cuda_graph_batch_sizes or any(
+            size <= 0
+            for size in config.cuda_graph_batch_sizes
+        ):
+            raise ValueError(
+                "Invalid CUDA Graph batch sizes"
+            )
+
+        if not any(
+            size <= config.max_running_requests
+            for size in config.cuda_graph_batch_sizes
+        ):
+            raise ValueError(
+                "No usable CUDA Graph batch sizes"
             )

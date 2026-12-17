@@ -183,7 +183,7 @@ def make_chunked_engine(enable_prefix_cache=True):
 
     engine.tokenizer = FakeTokenizer()
     engine.eos_token_ids = set()
-
+    engine.cuda_graph_manager = None
     engine._init_kv_pool()
     engine._init_scheduler()
 

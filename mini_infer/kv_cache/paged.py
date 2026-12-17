@@ -207,6 +207,49 @@ class PagedKVCache(KVCache):
         )
 
         return new_slots
+    
+    
+    def commit_append(
+        self,
+        num_tokens: int,
+    ) -> None:
+        """
+        Commit reserved KV slots after all model
+        layers have written their KV data.
+
+        This method only updates CPU-side state.
+        """
+
+        if num_tokens <= 0:
+            raise ValueError("Invalid token count")
+
+        current_len = self.get_seq_length()
+
+        if any(
+            length != current_len
+            for length in self.seq_lengths
+        ):
+            raise RuntimeError(
+                "Incomplete KV cache update"
+            )
+
+        end = current_len + num_tokens
+
+        mapping_len = (
+            self.request_pool.get_seq_length(
+                self.request_id
+            )
+        )
+
+        if mapping_len != end:
+            raise RuntimeError(
+                "Reserved slots do not match commit length"
+            )
+
+        self.seq_lengths[:] = [
+            end
+            for _ in self.seq_lengths
+        ]
 
 
     def attach_prefix(

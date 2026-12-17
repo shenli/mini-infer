@@ -53,6 +53,7 @@ def make_prefix_engine(capacity):
 
     engine.kv_cache_manager = None
     engine.radix_cache = None
+    engine.cuda_graph_manager = None
 
     engine._init_kv_pool()
     engine._init_scheduler()
