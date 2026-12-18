@@ -1,6 +1,6 @@
 # Reading limits and corrections
 
-The [course](README.md) follows the code at d0f6e7e. Its 25 chapter numbers are independent of milestone tags and the [twelve original lab IDs](exercises.md). Older bookmarks open short guides to the current chapters. The numbered labs now run directly from this edition.
+The [course](README.md) follows the code at d0f6e7e. Its 25 chapter numbers are independent of milestone tags and the [twelve original lab IDs](exercises.md). The numbered labs now run directly from this edition.
 
 - The historical M10 eager write flag was not forwarded to the runner. [Chapter 21](part-05-scheduling-and-gpu/chapter-21-batched-writes.md) uses later validation files with counters.
 - The historical pure-decode timer stopped before explicit step synchronization. Compare [timing boundaries](../rewrite/evidence.md) before comparing old and new runs.
