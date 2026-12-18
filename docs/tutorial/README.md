@@ -69,6 +69,6 @@ Allow roughly 10–20 minutes per chapter, longer for the two worked studies in 
 
 Run `python3 scripts/book.py --markdown` for a single Markdown manuscript with repository-relative images, `make book` for self-contained HTML with Pandoc 3.9 or `make pdf` to print it with Chrome. The resulting files are under `build/mini-infer.*`. Set `CHROME` if the executable is outside the default location. Diagrams, measurement notes and solutions are available offline. External source and reference links need a connection.
 
-Use `python3 scripts/book.py --samples` for just Chapters 07 and 20. The six numbered part folders follow the reading order. Older bookmarks point to the corresponding chapters and labs.
+Use `python3 scripts/book.py --samples` for just Chapters 07 and 20. The six numbered part folders follow the reading order.
 
 [Visual index](../diagrams/index.md) · [Documentation index](../index.md)

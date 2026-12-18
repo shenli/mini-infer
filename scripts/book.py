@@ -134,7 +134,15 @@ def check():
 
 def sources(edition):
     if edition == "legacy":
-        chapters = sorted(BOOK.glob("[0-9][0-9]-*.md"))
+        # Both the chapter list and the text belong to the archived revision.
+        entries = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", f"{BASE}:docs/tutorial"], text=True
+        )
+        chapters = [
+            BOOK / name
+            for name in entries.splitlines()
+            if re.fullmatch(r"[0-9]{2}-.*\.md", name)
+        ]
         assert [int(p.name[:2]) for p in chapters] == list(range(12))
         return [*chapters, BOOK / "glossary.md"]
     if edition == "samples":
@@ -146,7 +154,6 @@ def assemble(edition):
     parts = []
     for file in sources(edition):
         if edition == "legacy":
-            # Old URLs now hold navigation pages. Only this build needs Git history.
             text = subprocess.check_output(
                 ["git", "show", f"{BASE}:{file.relative_to(ROOT)}"], text=True
             )

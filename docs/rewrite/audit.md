@@ -60,22 +60,7 @@ At M2 compare [the historical implementation](https://github.com/shenli/mini-inf
 
 ## Migration ledger
 
-The [original text](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be/docs/tutorial) is archived in Git. The [frozen inventory](legacy.json) records old paths and headings. The twelve former chapters now point readers to the corresponding lessons and lab commands. Their old heading IDs are preserved for bookmarks.
-
-| Existing path | CLI Lab | Current chapters |
-|---|---|---|
-| [00-foundations](../../docs/tutorial/00-foundations.md) | 00 | 00–02 |
-| [01-model-and-generation](../../docs/tutorial/01-model-and-generation.md) | 01 | 03–06 |
-| [02-kv-cache](../../docs/tutorial/02-kv-cache.md) | 02 | 07–08 |
-| [03-continuous-batching](../../docs/tutorial/03-continuous-batching.md) | 03 | 09–10 |
-| [04-paged-kv-cache](../../docs/tutorial/04-paged-kv-cache.md) | 04 | 11–12 |
-| [05-native-paged-attention](../../docs/tutorial/05-native-paged-attention.md) | 05 | 13 |
-| [06-packed-prefill](../../docs/tutorial/06-packed-prefill.md) | 06 | 14 |
-| [07-radix-prefix-cache](../../docs/tutorial/07-radix-prefix-cache.md) | 07 | 15–16 |
-| [08-chunked-prefill](../../docs/tutorial/08-chunked-prefill.md) | 08 | 17 |
-| [09-mixed-batching](../../docs/tutorial/09-mixed-batching.md) | 09 | 18 |
-| [10-cuda-graph](../../docs/tutorial/10-cuda-graph.md) | 10 | 19–21 |
-| [11-integration-and-tradeoffs](../../docs/tutorial/11-integration-and-tradeoffs.md) | 11 | 22–24 |
+The [original text](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be/docs/tutorial) is archived in Git. The [compatibility inventory](legacy.json) tracks the remaining published paths and headings. The [lab index](../tutorial/exercises.md#original-lab-numbers) maps the twelve stable command-line IDs directly to the current chapters.
 
 The glossary, quickstart, architecture, shapes, benchmarks, testing and milestone pages keep their URLs. Preserve [the five-step trace](../../examples/trace_request.py) with its existing IDs and 32-slot pool for chapter 22. The chapter 07 token puzzle and the chapter 20 two-row replay will be independent, labeled fixtures.
 
