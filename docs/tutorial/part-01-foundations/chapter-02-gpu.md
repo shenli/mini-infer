@@ -70,4 +70,4 @@ The first version must finish the reduction and return data to the host. The sec
 
 We have priced a matrix multiply without saying what its rows mean. Next we follow one token through the actual network.
 
-[Contents](../README.md) · [← 01 · When two arrays have the same shape and different answers](01-tensors.md) · [Next → 03 · How does Qwen3 turn a token into scores?](03-qwen3.md)
+[Contents](../README.md) · [← 01 · When two arrays have the same shape and different answers](chapter-01-tensors.md) · [Next → 03 · How does Qwen3 turn a token into scores?](chapter-03-qwen3.md)

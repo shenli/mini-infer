@@ -1,6 +1,6 @@
 # Phase 0 · What can the course demonstrate?
 
-Base [d0f6e7e](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be) on 2026-12-17. The tracked tree was clean. The two untracked task briefs stay local. The superseded five-file preview was withdrawn before work on this branch. This inventory describes the [first edition](../tutorial/00-foundations.md) before the rewrite. For the finished course, see the [chapter index](../tutorial/README.md) and [final checks](course-review.md).
+Base [d0f6e7e](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be) on 2026-12-17. The tracked tree was clean. The two untracked task briefs stay local. The superseded five-file preview was withdrawn before work on this branch. This inventory describes the [first edition](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be/docs/tutorial) before the rewrite. For the finished course, see the [chapter index](../tutorial/README.md) and [final checks](course-review.md).
 
 ## Reader questions and evidence
 
@@ -60,12 +60,12 @@ At M2 compare [the historical implementation](https://github.com/shenli/mini-inf
 
 ## Migration ledger
 
-Keep all existing URLs and heading fragments in place during review. [The frozen inventory](legacy.json) records every original documentation path, its Git blob ID and Markdown headings outside code fences, plus the exact internal fragment links already in use. Preserve the original target for each fragment during migration. For a split chapter retain a short landing page with its former anchors, cross-links and stable Lab command. Change the book manifest only after review. Include a topic once in a reading edition.
+The [original text](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be/docs/tutorial) is archived in Git. The [frozen inventory](legacy.json) records old paths and headings. The twelve former chapters now point readers to the corresponding lessons and lab commands. Their old heading IDs are preserved for bookmarks.
 
-| Existing path | CLI Lab | Future destinations |
+| Existing path | CLI Lab | Current chapters |
 |---|---|---|
-| [00-foundations](../../docs/tutorial/00-foundations.md) | 00 | 01–02 |
-| [01-model-and-generation](../../docs/tutorial/01-model-and-generation.md) | 01 | 00, 03–06 |
+| [00-foundations](../../docs/tutorial/00-foundations.md) | 00 | 00–02 |
+| [01-model-and-generation](../../docs/tutorial/01-model-and-generation.md) | 01 | 03–06 |
 | [02-kv-cache](../../docs/tutorial/02-kv-cache.md) | 02 | 07–08 |
 | [03-continuous-batching](../../docs/tutorial/03-continuous-batching.md) | 03 | 09–10 |
 | [04-paged-kv-cache](../../docs/tutorial/04-paged-kv-cache.md) | 04 | 11–12 |
@@ -94,9 +94,9 @@ All 36 entries in the [existing visual inventory](../diagrams/index.md) have a c
 | 27–29 | Keep old charts and lifecycle trace with the original workloads. Recompute the graph sweep and show errors alongside timing in 20. |
 | M2, M4, M5, M6, M7, M8, M9 | Keep the seven benchmark comparisons attached to their own workloads. Never concatenate them into a cumulative performance series. |
 
-- [Lab dispatch](../../scripts/lab.py) extracts the first Python block after each numbered lab heading and uses the trace example for 11. Keep these files at the tutorial root. New samples live in subdirectories with named experiments.
+- [Lab dispatch](../../scripts/lab.py) finds the stable Lab headings in the numbered parts. Lab 11 runs the trace example.
 - [Figures](../../scripts/figures.py) and [results](../../scripts/results.py) support generation and byte checks. Use the same SVG primitives for precise, reproducible sample diagrams in a separate subdirectory. The [Archify builder](../../scripts/archify.py), [gallery](../../scripts/gallery.html) and [exporter](../../scripts/export_archify.py) remain optional for the existing interactive companions.
-- [Book assembly](../../scripts/book.py) checks links across the documentation but expects exactly 00–11 for the reading edition. Add an opt-in sample selection, preserve its normal output and reuse the [stylesheet](../../scripts/book.css). Keep generated editions under build.
+- [Book assembly](../../scripts/book.py) follows the sorted part and chapter paths. The optional `--legacy` build reads the original manuscript from Git at d0f6e7e.
 - [Reproduction](../../scripts/reproduce.py), [generation](../../scripts/compare_generation.py), [M9 diagnosis](../../scripts/diagnose_m9.py), [writes](../../scripts/diagnose_writes.py) and [CUDA validation](../../scripts/validate_cuda.sh) serve distinct experiments. Read archived JSON in place. Never regenerate it as a side effect of building the book.
 
 The sequence of optimization questions draws on Eason Huang’s [engine article](https://easonhuang.dev/blog/llm_inference_engine) and [vllm-ladder](https://github.com/GuyOnWifi/vllm-ladder). The walkthrough of responsibilities draws on Aleksa Gordić’s [Inside vLLM](https://www.aleksagordic.com/blog/vllm), an analysis of vLLM V1 at commit 42172ad, also [published by vLLM](https://vllm.ai/blog/2025-09-05-anatomy-of-vllm). Use these as teaching references for 10, 22 and 24. All timings and diagrams here originate in mini-infer.

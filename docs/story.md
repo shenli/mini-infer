@@ -62,7 +62,7 @@ There are sixteen query heads. Using sixteen in that formula would mistakenly ch
 
 Suppose sixteen requests each have 640 computed positions. Their combined history needs 1,120 MiB, without counting weights, workspaces or temporary arrays. The simplest growing cache uses concatenation. To add one position it builds a replacement holding the entire old history and the new row. During replacement the old allocation may still be live.
 
-One natural fix is to reserve the maximum size up front. The next update goes straight into a slice. A write becomes cheap, but the capacity is occupied even if the request ends early. The [same-device sweep](tutorial/basic-engine/08-kv-budgets.md) makes this trade concrete. At sixteen requests preallocation raised throughput from roughly 777 to 902 tokens/s. At one it slipped from 99.39 to 97.64. Both measurements used 512 inputs and 128 outputs per request. “Avoid a copy” is a sound explanation of one operation. It is only a hypothesis about the whole system.
+One natural fix is to reserve the maximum size up front. The next update goes straight into a slice. A write becomes cheap, but the capacity is occupied even if the request ends early. The [same-device sweep](tutorial/part-02-basic-engine/chapter-08-kv-budgets.md) makes this trade concrete. At sixteen requests preallocation raised throughput from roughly 777 to 902 tokens/s. At one it slipped from 99.39 to 97.64. Both measurements used 512 inputs and 128 outputs per request. “Avoid a copy” is a sound explanation of one operation. It is only a hypothesis about the whole system.
 
 ## The empty seat in the batch
 
@@ -110,7 +110,7 @@ mini-infer uses a readable PyTorch reference and an optional CUDA backend built 
 
 Unequal prompts introduce another set of boundaries. A has already computed two of three positions. B has two new ones. Pack the three outstanding query rows together. A owns one and B two, so their boundaries are [0,1,3]. A can still read all three keys and B both of its own, so the **key** boundaries remain [0,3,5]. Reusing one list for both jobs would silently throw away part of the past.
 
-This is the heart of packed prefill. We concatenate work while keeping the conversations separate. The [small M6 comparison](tutorial/memory-and-attention/14-packed-prefill.md) removed only two calls from a run of 87. The throughput gain was small. With many unequal prompts asking for only one output, prompt processing matters a great deal more. In that setting packing reduced 32 prefill calls to four at a running limit of eight.
+This is the heart of packed prefill. We concatenate work while keeping the conversations separate. The [small M6 comparison](tutorial/part-04-memory-and-attention/chapter-14-packed-prefill.md) removed only two calls from a run of 87. The throughput gain was small. With many unequal prompts asking for only one output, prompt processing matters a great deal more. In that setting packing reduced 32 prefill calls to four at a running limit of eight.
 
 ## The second request for the same document
 
@@ -126,7 +126,7 @@ There are two catches. First, the cache contains keys and values, but the next u
 
 A later reader borrows the saved slots and pins the path. Eviction cannot reclaim those rows until the reader is finished. The manager can remove the reader’s mapping, release the pin and let the tree retain the rows for someone else. When the pool needs space it can evict unprotected leaves.
 
-This makes one unsettling observation quite normal. In our [five-step CPU trace](tutorial/synthesis/22-request-lifecycle.md) the queue drains with 17 of 32 slots free. Five belong to one completed history and ten to another. Two of the ten were borrowed from an earlier prompt. They were counted once. Asking the manager to recover the whole pool returns all 32.
+This makes one unsettling observation quite normal. In our [five-step CPU trace](tutorial/part-06-synthesis/chapter-22-request-lifecycle.md) the queue drains with 17 of 32 slots free. Five belong to one completed history and ten to another. Two of the ten were borrowed from an earlier prompt. They were counted once. Asking the manager to recover the whole pool returns all 32.
 
 For 32 requests with 1,024-token prompts sharing 960 tokens, the [serial experiment](benchmarks/results.md) reused 31 × 960 positions. Only 3,008 prompt positions needed fresh computation. Throughput for one output per request rose from roughly 41 to 85 tokens/s. With eight requests arriving in the first group, none of those eight could see a completed sibling’s cache entry yet. Reuse fell to 24 × 960. The text was equally repetitive. The schedule changed the opportunity to share it.
 
@@ -146,7 +146,7 @@ In the recorded twelve-request workload the median worst short-request gap fell 
 
 There is another opportunity here. Instead of sending A and B through separate model calls we can pack their new queries together. The engine still needs to remember each task’s role. One task can be a decode, another an unfinished piece of prompt and a third the final piece of a different prompt. Three selected hidden rows may yield only two new IDs. Recording which requests actually sampled prevents the second ID from going to the unfinished prompt.
 
-In the [M9 experiment](tutorial/scheduling-and-gpu/18-mixed-batching.md) at budget 256, mixed execution reduced 193 forwards to 130. Throughput rose from 237.98 to 311.07 tokens/s. The BF16 answers differed. For another comparison at budget 512, the first difference for request zero came after 28 agreed predictions. Replaying their shared input with an uncached FP32 model favored the mixed result. The original batched scores are unavailable. It would be premature to blame either implementation, or to dismiss the difference as rounding.
+In the [M9 experiment](tutorial/part-05-scheduling-and-gpu/chapter-18-mixed-batching.md) at budget 256, mixed execution reduced 193 forwards to 130. Throughput rose from 237.98 to 311.07 tokens/s. The BF16 answers differed. For another comparison at budget 512, the first difference for request zero came after 28 agreed predictions. Replaying their shared input with an uncached FP32 model favored the mixed result. The original batched scores are unavailable. It would be premature to blame either implementation, or to dismiss the difference as rounding.
 
 ## The cost hiding inside a single forward
 
@@ -188,6 +188,6 @@ The endpoints are 222.45 and 2,815.03 output tokens/s, a factor of **12.65**. Th
 
 A person submitting a long prompt to a busy worker need not see either factor. The fixed batch never exercises staggered arrivals or the worst pause in a stream. To answer the question we started with, observe when each person arrived and when each token became visible. Then follow the particular iteration that made them wait. Did the scheduler give the time to a long prompt? Did the worker read a long history? Did the GPU wait for another submission?
 
-You can start with [one request and a tiny CPU model](tutorial/synthesis/22-request-lifecycle.md), then [design a controlled measurement](tutorial/synthesis/23-measurement.md). The [course](tutorial/README.md) builds the machinery in between. The [historical tags](milestones.md) preserve the steps that led there.
+You can start with [one request and a tiny CPU model](tutorial/part-06-synthesis/chapter-22-request-lifecycle.md), then [design a controlled measurement](tutorial/part-06-synthesis/chapter-23-measurement.md). The [course](tutorial/README.md) builds the machinery in between. The [historical tags](milestones.md) preserve the steps that led there.
 
 The experimental progression draws inspiration from Eason Huang’s [engine walkthrough](https://easonhuang.dev/blog/llm_inference_engine) and [vllm-ladder](https://github.com/GuyOnWifi/vllm-ladder). Aleksa Gordić’s [Inside vLLM](https://www.aleksagordic.com/blog/vllm) inspired the focus on one worker’s decisions. The diagrams and measurements here come from mini-infer.

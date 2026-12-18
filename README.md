@@ -39,11 +39,11 @@ Each row gives the start position, the exclusive end position and the cache leng
 4 5 5
 ```
 
-Read the middle row as “process position 3 and keep four positions in memory.” The [lab](docs/tutorial/02-kv-cache.md) fixes the input IDs so both paths see the same history. It checks that the next-token scores, called **logits**, match a full pass within tolerance.
+Read the middle row as “process position 3 and keep four positions in memory.” The [lab](docs/tutorial/part-02-basic-engine/chapter-07-kv-cache.md#lab-02--count-work-before-timing-it) fixes the input IDs so both paths see the same history. It checks that the next-token scores, called **logits**, match a full pass within tolerance.
 
 Without a cache, the model processes **3 + 4 + 5 = 12** positions across those passes. With a cache, it processes **3 + 1 + 1 = 5** new positions. Attention still reads older keys and values. The count alone cannot tell us the speedup.
 
-**Try a change.** Save the printed Python block as `try_cache.py` in the repository root. Replace `[(0, 3), (3, 4), (4, 5)]` with `[(0, 3), (3, 5)]` and run `uv run --frozen python try_cache.py`. Both new positions should still pass the score check. Why can’t position 3 see position 4 even when they enter the model together? [Draw the attention mask](docs/tutorial/basic-engine/07-kv-cache.md).
+**Try a change.** Save the printed Python block as `try_cache.py` in the repository root. Replace `[(0, 3), (3, 4), (4, 5)]` with `[(0, 3), (3, 5)]` and run `uv run --frozen python try_cache.py`. Both new positions should still pass the score check. Why can’t position 3 see position 4 even when they enter the model together? [Draw the attention mask](docs/tutorial/part-02-basic-engine/chapter-07-kv-cache.md).
 
 ## How the engine works
 
@@ -65,14 +65,14 @@ Compare the [historical milestones](docs/milestones.md) with the current impleme
 
 | Stage | Technology | What changes inside the engine |
 |---|---|---|
-| M0–M1 | [Qwen3 in PyTorch](docs/tutorial/foundations/03-qwen3.md) | Attention combines information from earlier tokens. Grouped-query attention lets several query heads share the same keys and values. Sampling turns the model’s scores into a token ID. |
-| M2 | [KV caching](docs/tutorial/basic-engine/07-kv-cache.md) | Save keys and values at each layer so the next step can reuse earlier work. |
-| M3 | [Continuous batching](docs/tutorial/serving/09-continuous-batching.md) | Admit a new request as soon as a place opens in a running batch. |
-| M4–M5 | [Paged KV storage](docs/tutorial/memory-and-attention/11-paged-kv.md) and [FlashInfer](docs/tutorial/memory-and-attention/13-native-attention.md) | Map each token to a free memory slot. FlashInfer’s GPU kernels read scattered slots directly through that map. |
-| M6 | [Packed prefill](docs/tutorial/memory-and-attention/14-packed-prefill.md) | Place prompts of different lengths side by side. Offsets separate requests without padding every prompt to the longest one. |
-| M7 | [Radix prefix caching](docs/tutorial/memory-and-attention/15-radix-prefix.md) | Find matching token sequences in a tree so requests with the same opening instructions can reuse their computed history. |
-| M8–M9 | [Chunked prefill](docs/tutorial/scheduling-and-gpu/17-chunked-prefill.md) and [mixed batching](docs/tutorial/scheduling-and-gpu/18-mixed-batching.md) | Divide a long prompt into smaller pieces and process them alongside ongoing decode steps. |
-| M10 | [Batched writes](docs/tutorial/scheduling-and-gpu/21-batched-writes.md) and [CUDA Graphs](docs/tutorial/scheduling-and-gpu/20-cuda-graphs.md) | Update many requests’ cache slots together. Replay a recorded sequence of GPU operations when the decode batch size matches. |
+| M0–M1 | [Qwen3 in PyTorch](docs/tutorial/part-01-foundations/chapter-03-qwen3.md) | Attention combines information from earlier tokens. Grouped-query attention lets several query heads share the same keys and values. Sampling turns the model’s scores into a token ID. |
+| M2 | [KV caching](docs/tutorial/part-02-basic-engine/chapter-07-kv-cache.md) | Save keys and values at each layer so the next step can reuse earlier work. |
+| M3 | [Continuous batching](docs/tutorial/part-03-serving/chapter-09-continuous-batching.md) | Admit a new request as soon as a place opens in a running batch. |
+| M4–M5 | [Paged KV storage](docs/tutorial/part-04-memory-and-attention/chapter-11-paged-kv.md) and [FlashInfer](docs/tutorial/part-04-memory-and-attention/chapter-13-native-attention.md) | Map each token to a free memory slot. FlashInfer’s GPU kernels read scattered slots directly through that map. |
+| M6 | [Packed prefill](docs/tutorial/part-04-memory-and-attention/chapter-14-packed-prefill.md) | Place prompts of different lengths side by side. Offsets separate requests without padding every prompt to the longest one. |
+| M7 | [Radix prefix caching](docs/tutorial/part-04-memory-and-attention/chapter-15-radix-prefix.md) | Find matching token sequences in a tree so requests with the same opening instructions can reuse their computed history. |
+| M8–M9 | [Chunked prefill](docs/tutorial/part-05-scheduling-and-gpu/chapter-17-chunked-prefill.md) and [mixed batching](docs/tutorial/part-05-scheduling-and-gpu/chapter-18-mixed-batching.md) | Divide a long prompt into smaller pieces and process them alongside ongoing decode steps. |
+| M10 | [Batched writes](docs/tutorial/part-05-scheduling-and-gpu/chapter-21-batched-writes.md) and [CUDA Graphs](docs/tutorial/part-05-scheduling-and-gpu/chapter-20-cuda-graphs.md) | Update many requests’ cache slots together. Replay a recorded sequence of GPU operations when the decode batch size matches. |
 
 ## What the benchmarks reveal
 
@@ -92,7 +92,7 @@ We sent 16 identical prompts together, each with 128 input and 128 output tokens
 
 Find the offset that mixes two requests with `uv run --frozen python -m scripts.lab 5`. Replace `5` with a lab number or omit it to run all twelve. [Read the book in order or offline](docs/tutorial/README.md).
 
-Watch a seven-token prompt join a running decoder with `uv run --frozen python -m examples.trace_request`. Why are only 17 of 32 slots free after both requests finish? [Follow the five steps](docs/tutorial/synthesis/22-request-lifecycle.md).
+Watch a seven-token prompt join a running decoder with `uv run --frozen python -m examples.trace_request`. Why are only 17 of 32 slots free after both requests finish? [Follow the five steps](docs/tutorial/part-06-synthesis/chapter-22-request-lifecycle.md).
 
 For a pretrained model or NVIDIA tests, see [setup](docs/quickstart.md). This is a single-device teaching engine. It has no network service, preemption or multi-GPU execution. See [limitations](docs/limitations.md), [test results](docs/testing.md) and [the documentation index](docs/index.md).
 

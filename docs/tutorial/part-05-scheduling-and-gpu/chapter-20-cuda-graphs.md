@@ -6,7 +6,7 @@ You record a GPU program for two requests in the middle of decoding. A moment la
 
 We will build a two-row program that gets both output numbers right while corrupting memory. Finding the error will tell us which parts of the inference engine we can safely record.
 
-A *forward* runs the model to produce scores for possible next tokens. In *decode*, the new input is the preceding prediction. Each earlier input already has keys and values stored at every layer. Read [why that works](../basic-engine/07-kv-cache.md) if the distinction between a prediction and an input is new.
+A *forward* runs the model to produce scores for possible next tokens. In *decode*, the new input is the preceding prediction. Each earlier input already has keys and values stored at every layer. Read [why that works](../part-02-basic-engine/chapter-07-kv-cache.md) if the distinction between a prediction and an input is new.
 
 ## Start with a gap on a timeline
 
@@ -258,8 +258,8 @@ The first two commands run on CPU. They recompute archived statistics and exerci
 
 </details>
 
-The next design problem is already visible in the eager result. If the model processes 16 rows together, why might a single layer still perform 16 separate cache updates? Follow [the two write paths](21-batched-writes.md).
+The next design problem is already visible in the eager result. If the model processes 16 rows together, why might a single layer still perform 16 separate cache updates? Follow [the two write paths](chapter-21-batched-writes.md).
 
 **Further reading.** [NVIDIA’s CUDA Graphs guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html) explains graph dependencies. [PyTorch’s capture walkthrough](https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/) shows the storage lifetime rules. For the original implementation compare [the M10 runner](https://github.com/shenli/mini-infer/blob/634a3307ddfcecf562d6dbe64642e183a135e807/mini_infer/cuda_graph_runner.py) with the [current engine wiring](../../../mini_infer/engine.py). The historical engine did not pass the eager batch-write switch through to the runner.
 
-[Contents](../README.md) · [← 19 · Is the GPU waiting for work or short of parallel work?](19-launch-and-split-kv.md) · [Next → 21 · Why did paged KV lose to a contiguous cache?](21-batched-writes.md)
+[Contents](../README.md) · [← 19 · Is the GPU waiting for work or short of parallel work?](chapter-19-launch-and-split-kv.md) · [Next → 21 · Why did paged KV lose to a contiguous cache?](chapter-21-batched-writes.md)

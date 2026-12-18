@@ -18,11 +18,7 @@ DOCS = ROOT / "docs"
 BOOK = DOCS / "tutorial"
 OUT = ROOT / "build"
 TITLE = "Building a Mini LLM Inference Engine"
-COURSE = tuple(sorted(BOOK.glob("*/[0-9][0-9]-*.md"), key=lambda p: p.name))
-SAMPLES = (
-    BOOK / "basic-engine/07-kv-cache.md",
-    BOOK / "scheduling-and-gpu/20-cuda-graphs.md",
-)
+COURSE = tuple(sorted(BOOK.glob("part-[0-9][0-9]-*/chapter-[0-9][0-9]-*.md")))
 EXTRAS = (
     DOCS / "rewrite/evidence.md",
     ROOT / "examples/kv_reuse.py",
@@ -71,7 +67,7 @@ def check_legacy():
 def check():
     check_legacy()
     images = set()
-    for file in [ROOT / "README.md", *DOCS.rglob("*.md")]:
+    for file in [ROOT / "README.md", ROOT / "AGENTS.md", *DOCS.rglob("*.md")]:
         for image, label, url in LINK.findall(PAIR.sub(unpack, file.read_text())):
             if url.startswith("https://"):
                 assert not image, url
@@ -88,8 +84,9 @@ def check():
     names = {p.stem for p in figures.glob("*.svg")}
     for ext in ("json", "svg"):
         assert names == {p.stem for p in (figures / "archify").glob("*." + ext)}
+    gallery = (figures / "index.md").read_text()
     for svg in figures.glob("*.svg"):
-        assert svg in images, f"Unreferenced {svg}"
+        assert f"]({svg.name})" in gallery, f"Missing gallery link for {svg}"
         assert ET.parse(svg).find("{http://www.w3.org/2000/svg}title") is not None
         companion = figures / "archify" / svg.name
         spec = json.loads(companion.with_suffix(".json").read_text())
@@ -98,12 +95,19 @@ def check():
     assert samples and samples <= images
     for svg in samples:
         assert ET.parse(svg).find("{*}title") is not None
-    assert [int(p.name[:2]) for p in COURSE] == list(range(25))
+    assert [p.name.split("-")[1] for p in COURSE] == [f"{i:02}" for i in range(25)]
+    parts = sorted({p.parent.name for p in COURSE})
+    assert [part.split("-")[1] for part in parts] == [f"{i:02}" for i in range(1, 7)]
+    labs = [
+        n for p in COURSE for n in re.findall(r"^## Lab (\d+) · ", p.read_text(), re.M)
+    ]
+    assert sorted(labs) == [f"{i:02}" for i in range(12)]
     index = (BOOK / "README.md").read_text()
     manifest = (figures / "course.md").read_text()
     placements = []
     for i, chapter in enumerate(COURSE):
         source = chapter.read_text()
+        assert source.startswith(f"# {i:02} · "), chapter
         assert f"]({chapter.relative_to(BOOK)})" in index
         assert "<summary>" in source and "![" in source, chapter
         assert "[Contents](../README.md)" in source
@@ -134,14 +138,21 @@ def sources(edition):
         assert [int(p.name[:2]) for p in chapters] == list(range(12))
         return [*chapters, BOOK / "glossary.md"]
     if edition == "samples":
-        return SAMPLES
+        return COURSE[7], COURSE[20]
     return [*COURSE, BOOK / "glossary.md"]
 
 
 def assemble(edition):
     parts = []
     for file in sources(edition):
-        text = file.read_text().split("\n[Contents]")[0].strip()
+        if edition == "legacy":
+            # Old URLs now hold navigation pages. Only this build needs Git history.
+            text = subprocess.check_output(
+                ["git", "show", f"{BASE}:{file.relative_to(ROOT)}"], text=True
+            )
+        else:
+            text = file.read_text()
+        text = text.split("\n[Contents]")[0].strip()
         move = partial(relocate, parent=file.parent, legacy=edition == "legacy")
         parts.append(LINK.sub(move, PAIR.sub(r"\1", text)))
     OUT.mkdir(exist_ok=True)
@@ -286,7 +297,7 @@ def render(manuscript, edition):
     else:
         assert count == len(PAIR.findall(manuscript.read_text())), count
     text = text.replace(
-        'href="../', 'href="https://github.com/shenli/mini-infer/blob/HEAD/'
+        'href="../', f'href="https://github.com/shenli/mini-infer/blob/{BASE}/'
     )
     assert '<img src="../' not in text
     for ref in re.findall(r'href="#([^"]+)"', text):
@@ -324,7 +335,11 @@ def print_pdf(html):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--legacy", action="store_true", help="Build the first edition")
+    mode.add_argument(
+        "--legacy",
+        action="store_true",
+        help="Build the first edition from Git history at d0f6e7e",
+    )
     mode.add_argument(
         "--samples", action="store_true", help="Build only the two review chapters"
     )

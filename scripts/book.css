@@ -53,7 +53,7 @@ th { background: #daf1eb; }
 @media print {
   .illustrated table { break-inside: avoid; }
   .illustrated table:has(+ p > em:only-child) { break-after: avoid; }
-  .illustrated section, .illustrated #take-the-design-apart { break-before: page; }
+  .illustrated section { break-before: page; }
   .illustrated section pre { break-inside: auto; font-size: 9pt; line-height: 1.21; }
   .illustrated pre code { white-space: pre-wrap; }
   .illustrated h3, .illustrated summary { break-after: avoid; }

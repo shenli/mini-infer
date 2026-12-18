@@ -117,4 +117,4 @@ With no extra position-dependent bias or masking inside the span, a simultaneous
 
 What happens when each request also brings a different number of **new queries**?
 
-[Contents](../README.md) · [← 12 · One new token each, three different histories](12-variable-length.md) · [Next → 14 · Pack work without joining conversations](14-packed-prefill.md)
+[Contents](../README.md) · [← 12 · One new token each, three different histories](chapter-12-variable-length.md) · [Next → 14 · Pack work without joining conversations](chapter-14-packed-prefill.md)

@@ -24,8 +24,8 @@ def main():
     parser.add_argument("chapter", type=int, choices=range(25), nargs="?")
     chapter = parser.parse_args().chapter
     count = 0
-    for path in COURSE:
-        if chapter is not None and int(path.name[:2]) != chapter:
+    for number, path in enumerate(COURSE):
+        if chapter is not None and number != chapter:
             continue
         for line, program in examples(path):
             print(f"{path.relative_to(ROOT)}:{line}", flush=True)

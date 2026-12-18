@@ -103,4 +103,4 @@ One row costs 70 MiB, so fourteen fit and 44 MiB remain. The remainder can hold 
 
 A single rectangular allocation now ties every row to the same lifetime. Next we will let one request leave and reuse its place while its neighbor keeps decoding.
 
-[Contents](../README.md) · [← 07 · Why a KV cache works](07-kv-cache.md) · [Next → 09 · When can the next request start?](../serving/09-continuous-batching.md)
+[Contents](../README.md) · [← 07 · Why a KV cache works](chapter-07-kv-cache.md) · [Next → 09 · When can the next request start?](../part-03-serving/chapter-09-continuous-batching.md)

@@ -6,7 +6,7 @@ You try an experiment. Give the decoder only the most recent token, with no memo
 
 In a causal Transformer, every layer can keep two vectors per earlier position and key/value head. One helps the new token decide how much attention to give that position. The other carries the information the new token can retrieve. We will derive that choice, build the cache one append at a time, and break it in two ways that pass a shape check.
 
-For this chapter a *token* is an integer representing a piece of text. A *forward* is one call through the model. It produces scores for possible next tokens, called *logits*. Choosing an ID from those scores is a separate operation. A little Python and a dot product are enough to start. The [tensor primer](../foundations/01-tensors.md) covers views and shapes.
+For this chapter a *token* is an integer representing a piece of text. A *forward* is one call through the model. It produces scores for possible next tokens, called *logits*. Choosing an ID from those scores is a separate operation. A little Python and a dot product are enough to start. The [tensor primer](../part-01-foundations/chapter-01-tensors.md) covers views and shapes.
 
 ## The first prediction costs three rows. What does the second cost?
 
@@ -147,7 +147,7 @@ Call the cached length Tpast, the number of new inputs Tquery and their combined
 
 Give every key score zero and let the five values be 1, 2, 3, 4 and 5. The first row should return the average of the first four values, 2.5. The next should return 3. A plain `tril()` allows one and two values respectively, yielding 1 and 1.5. Both versions produce two numbers. Checking only the shape would miss the bug.
 
-## Prove it on a CPU
+## Lab 02 · Count work before timing it
 
 Run these commands from the repository root after [CPU setup](../../quickstart.md). The exercise uses tiny random weights with a fixed seed and needs no model download.
 
@@ -156,6 +156,29 @@ uv run --frozen python -m scripts.lab 2
 uv run --frozen python -m examples.kv_reuse
 uv run --frozen pytest -q tests/test_kv_cache.py -k cached_decode
 ```
+
+Here is the program that `scripts.lab 2` runs. We supply the same continuation to both paths. This lets us compare the scores at every position even if a small numerical difference would change which token a sampler chose.
+
+```python
+import torch
+from examples.trace_request import tiny_engine
+from mini_infer.kv_cache import ContiguousKVCache
+
+model = tiny_engine().model
+ids = torch.tensor([[5, 8, 3, 17, 21]])
+cache = ContiguousKVCache(model.config.num_hidden_layers)
+with torch.inference_mode():
+    full = model(ids)
+    for left, right in [(0, 3), (3, 4), (4, 5)]:
+        chunk = model(ids[:, left:right], kv_cache=cache)
+        torch.testing.assert_close(chunk, full[:, left:right], atol=1e-5, rtol=1e-4)
+        print(left, right, cache.get_seq_length())
+cache.release()
+```
+
+The final column should read 3, 4, 5. Try replacing the last two intervals with `(3, 5)`. Now the first new query has to ignore a future key in the same call. A wrong diagonal can pass the single-token checks and fail this one.
+
+### Change one token in the prefix
 
 The first exercise stops at length five. The [new experiment](../../../examples/kv_reuse.py) first checks that the three saved rows agree with a fresh pass over all five inputs. That second pass matters. A broken cache could preserve its old bytes perfectly.
 
@@ -203,8 +226,8 @@ Cold prefill still has to read the whole prompt. The first-output times are clos
 
 </details>
 
-Those 30 old rows copied to append five new ones suggest the next design question. Could we reserve enough space before the first call? What happens to that memory when the request stops early? Compare [the two storage strategies](08-kv-budgets.md).
+Those 30 old rows copied to append five new ones suggest the next design question. Could we reserve enough space before the first call? What happens to that memory when the request stops early? Compare [the two storage strategies](chapter-08-kv-budgets.md).
 
 **Further reading.** [Attention Is All You Need](https://arxiv.org/abs/1706.03762) defines scaled dot-product attention. [GQA](https://arxiv.org/abs/2305.13245) explains sharing KV heads. [RoFormer](https://arxiv.org/abs/2104.09864) develops rotary position encoding.
 
-[Contents](../README.md) · [← 06 · When does a bigger batch help?](06-static-batching.md) · [Next → 08 · How much history can we afford?](08-kv-budgets.md)
+[Contents](../README.md) · [← 06 · When does a bigger batch help?](chapter-06-static-batching.md) · [Next → 08 · How much history can we afford?](chapter-08-kv-budgets.md)

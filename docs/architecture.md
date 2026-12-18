@@ -133,4 +133,4 @@ The [default configuration](../mini_infer/config.py) uses contiguous storage, gr
 2. **Can the work share one call?** With `enable_mixed_batch` and both task types present, the runner packs them together. Otherwise it processes decode first, then prefill. Packed prefill can combine different prompt lengths. Grouped execution separates incompatible lengths.
 3. **How does pure decode run?** A paged attention backend takes priority over padding. Otherwise the runner pads histories or groups equal lengths. For paged CUDA decode it checks [graph eligibility](diagrams/archify/25-buckets.svg) before reserving slots. An unsupported batch size runs eagerly.
 
-[Supported combinations and failure handling](limitations.md) · [Five-step trace](tutorial/11-integration-and-tradeoffs.md) · [Diagram index](diagrams/index.md)
+[Supported combinations and failure handling](limitations.md) · [Five-step trace](tutorial/part-06-synthesis/chapter-22-request-lifecycle.md) · [Diagram index](diagrams/index.md)

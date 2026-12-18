@@ -94,4 +94,4 @@ Ten total, five containing prefill, seven containing decode and two mixed. A hoo
 
 For a longer trace run `uv run --frozen python -m examples.trace_request`. Notice that some lists of slot numbers grow before any computed length changes. The next chapter explains why the engine needs both.
 
-[Contents](../README.md) · [← 09 · When can the next request start?](09-continuous-batching.md) · [Next → 11 · A logical position needs a physical address](../memory-and-attention/11-paged-kv.md)
+[Contents](../README.md) · [← 09 · When can the next request start?](chapter-09-continuous-batching.md) · [Next → 11 · A logical position needs a physical address](../part-04-memory-and-attention/chapter-11-paged-kv.md)

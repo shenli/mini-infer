@@ -128,4 +128,4 @@ With no past and one slot per token, each query span has the same length as its 
 
 A packed kernel can consume earlier rows regardless of their origin. How can we prove that another request’s saved prefix is safe to borrow?
 
-[Contents](../README.md) · [← 13 · Can attention read scattered keys directly?](13-native-attention.md) · [Next → 15 · When can two requests share a prefix?](15-radix-prefix.md)
+[Contents](../README.md) · [← 13 · Can attention read scattered keys directly?](chapter-13-native-attention.md) · [Next → 15 · When can two requests share a prefix?](chapter-15-radix-prefix.md)

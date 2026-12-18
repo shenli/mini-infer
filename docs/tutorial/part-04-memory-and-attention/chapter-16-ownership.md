@@ -102,4 +102,4 @@ At step 3 the difference is six. B’s eight-position mapping also refers to two
 
 We know how much work a long prompt can retain. We have yet to decide how much of that work it should perform while another request waits for its next word.
 
-[Contents](../README.md) · [← 15 · When can two requests share a prefix?](15-radix-prefix.md) · [Next → 17 · How much prompt work fits between two words?](../scheduling-and-gpu/17-chunked-prefill.md)
+[Contents](../README.md) · [← 15 · When can two requests share a prefix?](chapter-15-radix-prefix.md) · [Next → 17 · How much prompt work fits between two words?](../part-05-scheduling-and-gpu/chapter-17-chunked-prefill.md)

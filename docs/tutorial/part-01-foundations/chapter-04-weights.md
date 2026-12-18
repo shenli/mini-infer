@@ -78,4 +78,4 @@ A gap strictly greater than 2e suffices. The winner can drop by e while the runn
 
 We now have scores. We still need to decide how to turn them into a reproducible sequence of inputs.
 
-[Contents](../README.md) · [← 03 · How does Qwen3 turn a token into scores?](03-qwen3.md) · [Next → 05 · Write the loop that turns scores into text](../basic-engine/05-sampling.md)
+[Contents](../README.md) · [← 03 · How does Qwen3 turn a token into scores?](chapter-03-qwen3.md) · [Next → 05 · Write the loop that turns scores into text](../part-02-basic-engine/chapter-05-sampling.md)

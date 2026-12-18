@@ -33,4 +33,4 @@ The [five-path JSON](../../benchmarks/results/validation/end-to-end.json), [meas
 
 The timer includes tokenization, ID collection and text conversion, with synchronization at each boundary. Two warmups, then five measurements per mode. Compute the median of 2,048 divided by elapsed seconds. Each mode repeats exactly. The three paged modes agree across modes, with 127 batched eager calls or replays where requested. Uncached and paged first differ at request 0, zero-based output 50. Contiguous and paged first differ at output 58. Keep [the full comparison](../benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv) separate from the 32-request experiment.
 
-[Chapter 07](../tutorial/basic-engine/07-kv-cache.md) · [Chapter 20](../tutorial/scheduling-and-gpu/20-cuda-graphs.md)
+[Chapter 07](../tutorial/part-02-basic-engine/chapter-07-kv-cache.md) · [Chapter 20](../tutorial/part-05-scheduling-and-gpu/chapter-20-cuda-graphs.md)

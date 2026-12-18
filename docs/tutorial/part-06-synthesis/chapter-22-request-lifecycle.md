@@ -88,4 +88,4 @@ A charges one, leaving two for B. The first input becomes [2,14,15]. B moves fro
 
 The hook copies tensors into Python to make their contents visible. Timing that version of the engine would also time the act of observing it. How do we turn a useful trace into a fair performance experiment?
 
-[Contents](../README.md) · [← 21 · Why did paged KV lose to a contiguous cache?](../scheduling-and-gpu/21-batched-writes.md) · [Next → 23 · What would convince you an optimization worked?](23-measurement.md)
+[Contents](../README.md) · [← 21 · Why did paged KV lose to a contiguous cache?](../part-05-scheduling-and-gpu/chapter-21-batched-writes.md) · [Next → 23 · What would convince you an optimization worked?](chapter-23-measurement.md)

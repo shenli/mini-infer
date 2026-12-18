@@ -73,4 +73,4 @@ The call consumes [5,8,3]. The engine records 17 and stops. Decoding with specia
 
 The toy table stores one integer at each key. The real model produces thousands of scores for multiple positions and requests at once. How can one array keep those meanings apart?
 
-[Contents](../README.md) · [Next → 01 · When two arrays have the same shape and different answers](01-tensors.md)
+[Contents](../README.md) · [Next → 01 · When two arrays have the same shape and different answers](chapter-01-tensors.md)

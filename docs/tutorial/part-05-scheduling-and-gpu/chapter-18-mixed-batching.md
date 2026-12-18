@@ -117,4 +117,4 @@ With no step containing both kinds of work, zero. A second chunk can meet decode
 
 Even with a good batch, a small decode forward may leave GPU resources idle. The next question is where the idle time comes from.
 
-[Contents](../README.md) · [← 17 · How much prompt work fits between two words?](17-chunked-prefill.md) · [Next → 19 · Is the GPU waiting for work or short of parallel work?](19-launch-and-split-kv.md)
+[Contents](../README.md) · [← 17 · How much prompt work fits between two words?](chapter-17-chunked-prefill.md) · [Next → 19 · Is the GPU waiting for work or short of parallel work?](chapter-19-launch-and-split-kv.md)

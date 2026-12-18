@@ -117,4 +117,4 @@ The key projection now produces 512 features. Four query heads share each KV hea
 
 Which parts of the model come from the checkpoint, and how close must two executions be to count as the same implementation?
 
-[Contents](../README.md) · [← 02 · Where do the bytes travel?](02-gpu.md) · [Next → 04 · What loads once, and what can change by a single bit?](04-weights.md)
+[Contents](../README.md) · [← 02 · Where do the bytes travel?](chapter-02-gpu.md) · [Next → 04 · What loads once, and what can change by a single bit?](chapter-04-weights.md)

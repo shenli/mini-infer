@@ -22,24 +22,24 @@ uv run --frozen python -m scripts.lab 2
 
 | 章节 | 建议先在纸上算什么 |
 |---|---|
-| [00–04 基础](../tutorial/foundations/00-tokens.md) | 一个 token 在哪一步成为输入？交换两个轴会改变哪些地址？ |
-| [05–08 基本引擎](../tutorial/basic-engine/05-sampling.md) | 生成三个 token 时，最后一个为什么还没有对应的 KV？ |
-| [09–10 调度](../tutorial/serving/09-continuous-batching.md) | 一轮调度会产生几次模型调用？ |
-| [11–16 显存与注意力](../tutorial/memory-and-attention/11-paged-kv.md) | 借用前缀时，哪些槽位可以回收？ |
-| [17–21 执行优化](../tutorial/scheduling-and-gpu/17-chunked-prefill.md) | 写入地址为何能变？回放前要更新哪些数据？ |
-| [22–24 综合实践](../tutorial/synthesis/22-request-lifecycle.md) | 如何定位第一个不一致的输出，再核对性能结论？ |
+| [00–04 基础](../tutorial/part-01-foundations/chapter-00-tokens.md) | 一个 token 在哪一步成为输入？交换两个轴会改变哪些地址？ |
+| [05–08 基本引擎](../tutorial/part-02-basic-engine/chapter-05-sampling.md) | 生成三个 token 时，最后一个为什么还没有对应的 KV？ |
+| [09–10 调度](../tutorial/part-03-serving/chapter-09-continuous-batching.md) | 一轮调度会产生几次模型调用？ |
+| [11–16 显存与注意力](../tutorial/part-04-memory-and-attention/chapter-11-paged-kv.md) | 借用前缀时，哪些槽位可以回收？ |
+| [17–21 执行优化](../tutorial/part-05-scheduling-and-gpu/chapter-17-chunked-prefill.md) | 写入地址为何能变？回放前要更新哪些数据？ |
+| [22–24 综合实践](../tutorial/part-06-synthesis/chapter-22-request-lifecycle.md) | 如何定位第一个不一致的输出，再核对性能结论？ |
 
 ## 三条阅读路线
 
-- **先理解模型。** 从[张量与设备](../tutorial/foundations/01-tensors.md)开始，再看[模型与生成](../tutorial/foundations/03-qwen3.md)。注意 Qwen3-0.6B 的每个头有 128 个维度，不能直接用隐藏层宽度除以查询头数。
-- **从存储看推理。** 依次阅读 [KV 内存预算](../tutorial/basic-engine/07-kv-cache.md)、[分页缓存](../tutorial/memory-and-attention/11-paged-kv.md)和[前缀复用](../tutorial/memory-and-attention/15-radix-prefix.md)。请求表保存逻辑位置到物理槽位的映射。多个请求可以借用同一个前缀，但释放请求时不能把借来的槽位还给分配器。
-- **从调度看延迟。** [连续批处理](../tutorial/serving/09-continuous-batching.md)决定哪些请求可以运行，[分块预填充](../tutorial/scheduling-and-gpu/17-chunked-prefill.md)限制每轮的新查询数，[混合批处理](../tutorial/scheduling-and-gpu/18-mixed-batching.md)把不同任务放进一次前向计算。[CUDA Graph](../tutorial/scheduling-and-gpu/20-cuda-graphs.md)只回放一次纯解码前向计算。地址固定的缓冲区每轮可以写入不同的槽位编号。
+- **先理解模型。** 从[张量与设备](../tutorial/part-01-foundations/chapter-01-tensors.md)开始，再看[模型与生成](../tutorial/part-01-foundations/chapter-03-qwen3.md)。注意 Qwen3-0.6B 的每个头有 128 个维度，不能直接用隐藏层宽度除以查询头数。
+- **从存储看推理。** 依次阅读 [KV 内存预算](../tutorial/part-02-basic-engine/chapter-07-kv-cache.md)、[分页缓存](../tutorial/part-04-memory-and-attention/chapter-11-paged-kv.md)和[前缀复用](../tutorial/part-04-memory-and-attention/chapter-15-radix-prefix.md)。请求表保存逻辑位置到物理槽位的映射。多个请求可以借用同一个前缀，但释放请求时不能把借来的槽位还给分配器。
+- **从调度看延迟。** [连续批处理](../tutorial/part-03-serving/chapter-09-continuous-batching.md)决定哪些请求可以运行，[分块预填充](../tutorial/part-05-scheduling-and-gpu/chapter-17-chunked-prefill.md)限制每轮的新查询数，[混合批处理](../tutorial/part-05-scheduling-and-gpu/chapter-18-mixed-batching.md)把不同任务放进一次前向计算。[CUDA Graph](../tutorial/part-05-scheduling-and-gpu/chapter-20-cuda-graphs.md)只回放一次纯解码前向计算。地址固定的缓冲区每轮可以写入不同的槽位编号。
 
 ## 动手跟踪
 
 十二个编号实验均不需要 GPU 或预训练权重。试试 `uv run --frozen python -m scripts.lab 5`，先猜偏移量改变后哪一个请求会读到错误的数据，再看程序输出。省略编号即可运行全部十二个实验。用 `uv run --frozen python -m examples.trace_request` 观察每一轮的输入、逻辑位置、物理槽位和已计算长度。
 
-运行 `uv run pytest -q tests/test_lifecycle.py`，对照[第 22 章](../tutorial/synthesis/22-request-lifecycle.md)。请求 B 命中两个前缀位置，每轮共有四个查询名额。请求 A 解码占一个，B 第一轮就能把进度从 2 推到 5。此时 B 还没有输出。第二轮完成剩余两个位置后才能采样。
+运行 `uv run pytest -q tests/test_lifecycle.py`，对照[第 22 章](../tutorial/part-06-synthesis/chapter-22-request-lifecycle.md)。请求 B 命中两个前缀位置，每轮共有四个查询名额。请求 A 解码占一个，B 第一轮就能把进度从 2 推到 5。此时 B 还没有输出。第二轮完成剩余两个位置后才能采样。
 
 阅读[性能表](../benchmarks/results.md)时，先核对工作负载、精度和输入输出长度。Repeat 表示同一模式与第一次运行完全一致的次数。Δ 表示与表中第一行逐轮比较时出现差异的次数。即使每次运行都能复现自己的结果，两种模式也可能生成不同的 token。BF16 差异的原因仍待确认。
 

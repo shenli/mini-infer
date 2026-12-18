@@ -21,6 +21,6 @@ Read `[B,T,H,D]` from the outside in. B is the number of rows, T sequence length
 | Graph inputs | [B,1] IDs, [B,1] positions, [B] slots | Persistent int64 buffers updated in place |
 | Logits | [B,T,V] or selected [B,1,V] | The head projects selected hidden states. Sampling receives [B,V]. |
 
-The dense payload in bytes is `2 × L × B × T × Hkv × D × element_bytes`. Replace B × T by C for the pool. At BF16 each position costs 112 KiB. [The cache chapter](tutorial/02-kv-cache.md) shows why used rows, capacity and high-water marks differ.
+The dense payload in bytes is `2 × L × B × T × Hkv × D × element_bytes`. Replace B × T by C for the pool. At BF16 each position costs 112 KiB. [The cache chapter](tutorial/part-02-basic-engine/chapter-07-kv-cache.md) shows why used rows, capacity and high-water marks differ.
 
 Trace [Qwen3](../mini_infer/models/qwen3.py), [layers](../mini_infer/models/layers.py), [the numerical oracle](../mini_infer/attention/naive_backend.py) and [the FlashInfer adapter](../mini_infer/attention/flashinfer_backend.py).
