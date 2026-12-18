@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" width="960" height="365" role="img">
+<title>Where should the second sampled token go?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Where should the second sampled token go?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F18.2</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="27" y="110" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Packed input</text>
+<text x="27" y="177" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Select rows</text>
+<text x="27" y="244" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Task logits</text>
+<text x="27" y="311" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Sample ID</text>
+<rect x="211.0" y="82" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="293.5" y="110.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">A · 4</text>
+<rect x="211.0" y="149" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="293.5" y="177.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">row 0</text>
+<path d="M293 128L293 145" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(293 145) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="211.0" y="216" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="293.5" y="244.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">A · logits 0</text>
+<path d="M293 195L293 212" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(293 212) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="211.0" y="283" width="165.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="293.5" y="311.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">A gets 20</text>
+<path d="M293 262L293 279" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(293 279) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="392.0" y="82" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="474.5" y="110.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">B · 7</text>
+<text x="474" y="177" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">inside B</text>
+<rect x="573.0" y="82" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="655.5" y="110.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">B · 8</text>
+<rect x="573.0" y="149" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="655.5" y="177.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">row 2</text>
+<path d="M655 128L655 145" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(655 145) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="573.0" y="216" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="655.5" y="244.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">B · logits 1</text>
+<path d="M655 195L655 212" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(655 212) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="573.0" y="283" width="165.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="655.5" y="311.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">skip B</text>
+<path d="M655 262L655 279" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(655 279) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="754.0" y="82" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="836.5" y="110.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">C · 11</text>
+<rect x="754.0" y="149" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="836.5" y="177.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">row 3</text>
+<path d="M836 128L836 145" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(836 145) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="754.0" y="216" width="165.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="836.5" y="244.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">C · logits 2</text>
+<path d="M836 195L836 212" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(836 212) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="754.0" y="283" width="165.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="836.5" y="311.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">C gets 30</text>
+<path d="M836 262L836 279" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(836 279) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="26" y="351" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Query offsets [0, 1, 3, 4]    ·    Three head rows    ·    Two outputs in order A, C</text>
+</g>
+</svg>

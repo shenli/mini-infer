@@ -324,8 +324,166 @@ def ragged():
     f.export()
 
 
+def advanced():
+    f = plate("F18.2", "Where should the second sampled token go?", 365)
+    for i, n in enumerate(("Packed input", "Select rows", "Task logits", "Sample ID")):
+        f.text(27, 110 + 67 * i, n, 20, INK, bold=True)
+    for j, lab in enumerate(("A · 4", "B · 7", "B · 8", "C · 11")):
+        x = 211 + j * 181
+        row(f, x, 82, 169, lab)
+        if j == 1:
+            f.mid(x + 82, 177, "inside B", 18, SLATE)
+            continue
+        k = [0, 2, 3].index(j)
+        for i, s in enumerate(
+            (
+                f"row {j}",
+                f"{'ABC'[k]} · logits {k}",
+                ("A gets 20", "skip B", "C gets 30")[k],
+            )
+        ):
+            bg, fg = (
+                (GRAY, SLATE)
+                if i == 2 and j == 2
+                else ((MINT, TEAL) if i == 2 else (ICE, BLUE))
+            )
+            row(f, x, 149 + i * 67, 169, s, bg, fg)
+            f.arrow(x + 82, 128 + i * 67, x + 82, 145 + i * 67)
+    note(
+        f,
+        351,
+        "Query offsets [0, 1, 3, 4]    ·    Three head rows    · "
+        "   Two outputs in order A, C",
+    )
+    f.export()
+    f = plate("F19.2", "How do two partial sums become one attention result?", 391)
+    for i, (s, z, u, scale) in enumerate(
+        [("0, ln 2", "1.5", "9", "× 0.5"), ("ln 4", "1", "10", "× 1")]
+    ):
+        x = 36 + i * 462
+        row(f, x, 87, 428, "Scores    " + s)
+        row(f, x, 137, 428, f"m = ln {2 + 2 * i}|z = {z}|u = {u}", MINT, TEAL)
+        f.arrow(x + 211, 184, x + 211, 247)
+        f.text(x + 236, 222, scale, 21, RUST, bold=True)
+    row(f, 36, 255, 890, "z = 0.75 + 1|u = 4.5 + 10", PEACH, RUST)
+    f.mid(
+        480,
+        342,
+        "Shared maximum ln 4      ·      Answer = 14.5 / 1.75 = 58 / 7",
+        22,
+        INK,
+    )
+    f.export()
+    f = plate("F21.1", "How many times does a layer call the cache?", 322)
+    for x, title in ((338, "One request at a time"), (726, "All four rows together")):
+        f.mid(x, 98, title, 20, INK)
+    for i in range(2):
+        y = 123 + i * 52
+        f.text(26, y + 28, f"Layer {i}", 20, INK, bold=True)
+        row(f, 155, y, 367, "4|18|24|40")
+        row(f, 554, y, 367, "[ 4, 18, 24, 40 ]", MINT, TEAL)
+    f.mid(338, 260, "8 logical updates", 20, BLUE)
+    f.mid(726, 260, "2 logical updates", 20, TEAL)
+    note(f, 300, "Numbers are slot IDs. Each update writes both K and V for one layer.")
+    f.export()
+
+
+def synthesis():
+    f = plate("F22.2", "Which step completes each request?", 399)
+    for i, (label, values) in enumerate(
+        [
+            ("Observed step", "1|2|3|4|5"),
+            ("A", "decode|decode|finish|—|—"),
+            ("B", "3 prompt|2 prompt|decode|decode|finish"),
+            ("B outputs", "0|1|2|3|4"),
+            ("Free slots", "24|21|19|18|17"),
+            ("Tree slots", "2|2|7|7|15"),
+        ]
+    ):
+        y = 83 + i * 46
+        f.text(23, y + 27, label, 19, INK, bold=True)
+        bg, fg = [
+            (GRAY, INK),
+            (ICE, BLUE),
+            (MINT, TEAL),
+            (MINT, TEAL),
+            (GRAY, INK),
+            (PEACH, RUST),
+        ][i]
+        row(f, 191, y, 748, values, bg, fg)
+    note(
+        f,
+        384,
+        "After each step   ·   A starts with one output. At the "
+        "end 17 free + 15 retained = 32.",
+    )
+    f.export()
+    f = plate("F23.1", "Where does a request spend its time?", 348)
+    for t in range(0, 101, 10):
+        x = 101 + t * 8
+        f.line(x, 113, x, 270, RULE, 1)
+        f.mid(x, 99, t, 17, SLATE)
+    for y, label in ((140, "A"), (220, "B")):
+        f.text(28, y + 24, label, 21, INK, bold=True)
+    for a, b, s, bg, fg in [
+        (10, 30, "Queue", GRAY, INK),
+        (30, 65, "First prediction", ICE, BLUE),
+        (71, 91, "20 ms", MINT, TEAL),
+    ]:
+        f.rect(101 + a * 8, 140, (b - a) * 8, 37, bg)
+        f.mid(101 + (a + b) * 4, 165, s, 18, fg)
+    f.rect(621, 140, 48, 37, PEACH)
+    f.mid(645, 165, "6", 17, RUST)
+    f.rect(101, 220, 800, 37, ICE)
+    f.mid(501, 245, "Wait and compute one output", 18, BLUE)
+    for t in (65, 71, 91, 100):
+        y = 220 if t == 100 else 140
+        x = 101 + 8 * t
+        f.line(x, y - 4, x, y + 41, TEAL, 3)
+        f.mid(x, y - 12, str(t), 16, TEAL)
+    note(
+        f,
+        316,
+        "Illustrative milliseconds    ·    Vertical marks "
+        "indicate token arrivals. Both requests finish by 100.",
+    )
+    f.export()
+    f = plate("F24.1", "Where would a second worker find the prefix?", 395)
+    row(f, 25, 98, 275, "Client and API", GRAY, INK)
+    f.arrow(306, 119, 383, 119)
+    row(f, 390, 98, 535, "Router   ·   queues and cache locations", GRAY, INK)
+    for x, name, bg, fg in [
+        (27, "Busy worker", MINT, TEAL),
+        (555, "Idle worker", GRAY, INK),
+    ]:
+        row(f, x, 216, 374, name, bg, fg)
+        row(
+            f,
+            x,
+            266,
+            374,
+            ("4,096 cached tokens" if x == 27 else "Independent pool"),
+            bg,
+            fg,
+        )
+    f.path("M641 145V179H212V207")
+    f.head(212, 207, "down")
+    f.arrow(746, 145, 746, 207)
+    f.arrow(407, 286, 544, 286, TEAL, True)
+    f.mid(474, 269, "448 MiB?", 18, TEAL)
+    note(
+        f,
+        356,
+        "Hypothetical BF16 transfer   ·   Routing and "
+        "cross-worker movement are outside mini-infer.",
+    )
+    f.export()
+
+
 if __name__ == "__main__":
     basics()
     devices()
     pool()
     ragged()
+    advanced()
+    synthesis()

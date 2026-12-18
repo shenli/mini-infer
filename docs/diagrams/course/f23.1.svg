@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 348" width="960" height="348" role="img">
+<title>Where does a request spend its time?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Where does a request spend its time?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F23.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<path d="M101 113L101 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="101" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">0</text>
+<path d="M181 113L181 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="181" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">10</text>
+<path d="M261 113L261 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="261" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">20</text>
+<path d="M341 113L341 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="341" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">30</text>
+<path d="M421 113L421 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="421" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">40</text>
+<path d="M501 113L501 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="501" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">50</text>
+<path d="M581 113L581 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="581" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">60</text>
+<path d="M661 113L661 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="661" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">70</text>
+<path d="M741 113L741 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="741" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">80</text>
+<path d="M821 113L821 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="821" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">90</text>
+<path d="M901 113L901 270" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="901" y="99" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">100</text>
+<text x="28" y="164" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">A</text>
+<text x="28" y="244" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">B</text>
+<rect x="181" y="140" width="160" height="37" rx="0" fill="#edf2f5" stroke="none"/>
+<text x="261" y="165" font-size="18" text-anchor="middle" font-weight="700" fill="#152f43">Queue</text>
+<rect x="341" y="140" width="280" height="37" rx="0" fill="#e2edfd" stroke="none"/>
+<text x="481" y="165" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">First prediction</text>
+<rect x="669" y="140" width="160" height="37" rx="0" fill="#d5f2e8" stroke="none"/>
+<text x="749" y="165" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">20 ms</text>
+<rect x="621" y="140" width="48" height="37" rx="0" fill="#ffead9" stroke="none"/>
+<text x="645" y="165" font-size="17" text-anchor="middle" font-weight="700" fill="#a63b13">6</text>
+<rect x="101" y="220" width="800" height="37" rx="0" fill="#e2edfd" stroke="none"/>
+<text x="501" y="245" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">Wait and compute one output</text>
+<path d="M621 136L621 181" stroke="#006954" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="621" y="128" font-size="16" text-anchor="middle" font-weight="700" fill="#006954">65</text>
+<path d="M669 136L669 181" stroke="#006954" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="669" y="128" font-size="16" text-anchor="middle" font-weight="700" fill="#006954">71</text>
+<path d="M829 136L829 181" stroke="#006954" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="829" y="128" font-size="16" text-anchor="middle" font-weight="700" fill="#006954">91</text>
+<path d="M901 216L901 261" stroke="#006954" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="901" y="208" font-size="16" text-anchor="middle" font-weight="700" fill="#006954">100</text>
+<text x="26" y="316" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Illustrative milliseconds    ·    Vertical marks indicate token arrivals. Both requests finish by 100.</text>
+</g>
+</svg>
