@@ -96,7 +96,7 @@ This inspects three moments of one request, never three simultaneous entries in 
 
 ![M9 separate and mixed rates at a 256-token budget](../../diagrams/m9-mixed.svg)
 
-*Both modes process the same requested lengths. Their generated BF16 sequences differ. Use the comparison to study execution and retain the numerical caveat.*
+*F18.3 · Both modes process the same requested lengths. Their generated BF16 sequences differ. Use the comparison to study execution and retain the numerical caveat.*
 
 At [budget 512](../../../benchmarks/results/m9/mixed-budget-512.json), 31 of 128 calls mix the two kinds of work. Each shared call replaces one prompt and one decode call if the schedule is unchanged. Add 31 to 128 to predict 159 separate calls. [The separate record](../../../benchmarks/results/m9/separate-budget-512.json) agrees. Without chunking only four calls mixed, saving little. At 256 the [mixed record](../../../benchmarks/results/m9/mixed-budget-256.json) shows 130 calls instead of the [separate 193](../../../benchmarks/results/m9/separate-budget-256.json). The measured rate rose from 237.98 to 311.07 tok/s. Arrival times are wall-clock based, so a faster implementation can itself change which tasks meet.
 

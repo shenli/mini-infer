@@ -36,6 +36,8 @@ All ten are original schematics. Each row names a function in [the generator](..
 
 ## Checks performed
 
+<!-- validation:start -->
+
 macOS 26.4.1, Python 3.12.13, Torch 2.15.0, CPU. Offline dependency sync used the populated uv cache after a fresh cache lacked a build dependency. No lock change.
 
 | Command or group | Outcome |
@@ -67,5 +69,7 @@ The Ubuntu 22.04.5 checkout on li-dev was at 634a330. To avoid testing that olde
 | `python -m pytest -q -rs` | 146 passed, 17 warnings including CUTLASS deprecations |
 
 These suites overlap. No dedicated MPS or FP16 sweep, fresh performance sweep or demonstration of production readiness. M2 lacks cross-file IDs. M9 mixed vs separate BF16 and M10 dynamic repeat mismatches remain unresolved. The deterministic comparisons cannot resolve those discrepancies. See the [investigation](../benchmarks/README.md).
+
+<!-- validation:end -->
 
 Primary papers and API references are linked where used in both chapters. PyTorch 2.9 notes explain stream semantics, while the actual environment above used 2.15.0. The FlashInfer source link targets 0.7.7. The [audit](audit.md) credits the two teaching influences. The next editorial decision is whether readers can derive the invariants before seeing the implementation.

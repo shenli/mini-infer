@@ -68,7 +68,7 @@ B receives [2,5), [5,8) and [8,9). C receives [0,2) only in round three. Calling
 
 ![M8 token budget against output rate for the same arrival schedule](../../diagrams/m8-budget.svg)
 
-*The first bar leaves prompts whole. Each subsequent bar limits total new queries per step.*
+*F17.2 · The first bar leaves prompts whole. Each subsequent bar limits total new queries per step.*
 
 Consider a service that wants to avoid any visible pause above 40 ms. Using [the measured M8 rows](../../benchmarks/results.md), the median of each run’s largest short-request gap was 106.74, 41.92, 33.34 and 26.51 ms for unlimited, 1,024, 512 and 256 respectively. On this statistic 512 and 256 qualify. Between the two, 512 produced the lower mean long-prompt TTFT, 362 versus 671 ms. If 40 ms is a hard requirement, a median of maxima is insufficient. Examine every run before making that claim.
 

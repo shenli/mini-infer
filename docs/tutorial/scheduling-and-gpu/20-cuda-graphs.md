@@ -12,6 +12,8 @@ A *forward* runs the model to produce scores for possible next tokens. In *decod
 
 Suppose the weights of a neural network already reside in GPU memory. Python reaches these three lines in a function. The tensors x and w are on the same GPU.
 
+*Source excerpt*
+
 ```python
 y = x @ w
 z = torch.relu(y)
@@ -64,6 +66,8 @@ We need a visible side effect. Give the GPU a pool of 48 integers, initially −
 The first output must be [24, 59]. The second must be [20, 36]. Write down the contents of pool slots 4, 18, 24 and 40 after each call.
 
 Here is the central part of the [runnable experiment](../../../examples/replay_slots.py), condensed to show the two operations we capture. The surrounding program allocates the tensors, warms up on a second stream and checks both calls.
+
+*Source excerpt*
 
 ```python
 def forward():
@@ -170,6 +174,8 @@ This makes the choice of sizes consequential. Imagine paying for runners of size
 Read [CUDAGraphRunner.capture](../../../mini_infer/cuda_graph_runner.py) with a pencil on the two `wait_stream` calls. The side stream waits for earlier preparation on the current stream. It runs three warmup forwards so one-time initialization can happen outside capture. The current stream waits for that work before capture. Neither dependency means that the CPU must copy the weights again.
 
 The recorded function itself is short. This is the model call in `_forward`.
+
+*Source excerpt*
 
 ```python
 return self.model(

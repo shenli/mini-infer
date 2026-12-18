@@ -107,7 +107,7 @@ Of 87 grouped model calls, 79 were decode. Packing reduced eight prefill calls t
 
 ![B=8 prompt processing across grouped and packed implementations](../../diagrams/m6-packed.svg)
 
-*Each request asks for just one output. A high output rate here means many prompts completed, not a high steady-state decode rate.*
+*F14.3 · Each request asks for just one output. A high output rate here means many prompts completed, not a high steady-state decode rate.*
 
 For workload `75053bc0bedb3076`, predict whether reducing calls from eight to two will improve input throughput. [Four running requests](../../../benchmarks/results/m6/m6-prefill-only-b4-flashinfer.json) gave 43,566 input tok/s. [Eight](../../../benchmarks/results/m6/m6-prefill-only-b8-flashinfer.json) gave 41,064 and [sixteen](../../../benchmarks/results/m6/m6-prefill-only-b16-flashinfer.json) gave 36,925. Fewer calls did not win. These measurements do not isolate the kernel or memory effect responsible.
 

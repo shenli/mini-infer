@@ -45,7 +45,7 @@ When Python evaluates `x @ w`, PyTorch dispatches an implementation based on arg
 
 ![Illustrative CPU submissions above GPU execution with three visible gaps](../../diagrams/samples/f20.1.svg)
 
-*F02.2 · Reuse the timing model from Chapter 20. Read the upper pair first. By time 15 the host has submitted everything, but the final result arrives at 17.*
+*F02.2 · Follow the upper two rows on the same clock. By time 15 the host has submitted everything, but the final result arrives at 17.*
 
 An ordinary host timer stopped immediately after dispatch may report only submission time. To measure completion, first warm up, synchronize before starting and after the last operation, then read the wall clock. To time a device interval, place two CUDA events on a stream and wait for the second event before reading their difference. Events measure elapsed time between markers, including idle gaps on that timeline. Synchronizing every single operation can remove overlap that would exist in the program you meant to measure.
 

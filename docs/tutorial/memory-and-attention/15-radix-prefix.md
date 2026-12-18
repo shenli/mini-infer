@@ -53,7 +53,7 @@ Run `uv run --frozen pytest -q tests/test_radix_cache.py tests/test_prefix_cache
 
 ![Serial prefill with a 960-token shared prefix, cache disabled versus enabled](../../diagrams/m7-prefix.svg)
 
-*All requests use 1,024 prompt tokens. A unique marker after the common prefix prevents longer accidental matches.*
+*F15.2 · All requests use 1,024 prompt tokens. A unique marker after the common prefix prevents longer accidental matches.*
 
 Write down the expected saved rows before opening the [serial experiment](../../../benchmarks/results/m7/m7-prefill-p960-on.json). There are 31 warm prompts, so 31 × 960 = 29,760 reused positions. That leaves 3,008 computed. Now start [four](../../../benchmarks/results/m7/m7-serving-b4-on.json) or [eight](../../../benchmarks/results/m7/m7-serving-b8-on.json) equal-length requests together. Each first group arrives before a completed request has inserted the common prefix. The corresponding counts are 28 × 960 = 26,880 and 24 × 960 = 23,040. This engine publishes on finish.
 

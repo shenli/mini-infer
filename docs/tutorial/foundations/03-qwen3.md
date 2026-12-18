@@ -41,7 +41,7 @@ Imagine a query asking which earlier words help predict the next word. A key des
 
 ![Query heads 0 and 1 share KV head 0 while 14 and 15 share head 7](../../diagrams/03-heads.svg)
 
-*The cached Qwen3-0.6B configuration explicitly sets head width to 128. Dividing 1,024 by 16 would incorrectly give 64.*
+*F03.2 · The cached Qwen3-0.6B configuration explicitly sets head width to 128. Dividing 1,024 by 16 would incorrectly give 64.*
 
 In [Qwen3Attention.forward](../../../mini_infer/models/qwen3.py), a query projection first makes width 2,048. Reshape to `[B,T,16,128]`, then transpose to `[B,16,T,128]`. K and V each have eight heads. Grouped-query attention (GQA) shares a KV head across two queries. The dense reference repeats KV along the head axis for the product. Persistent storage needs only the eight original heads.
 

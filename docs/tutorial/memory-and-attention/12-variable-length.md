@@ -42,7 +42,7 @@ The first four values in B sum to twenty. Zero-valued padded rows still have zer
 
 ![Two histories padded to width four and masked at their actual lengths](../../diagrams/14-padding.svg)
 
-*This is a separate example. Past lengths are 1 and 3. The current token is already included in each row’s visible keys.*
+*F12.2 · This is a separate example. Past lengths are 1 and 3. The current token is already included in each row’s visible keys.*
 
 ```text
 key index              0  1  2  3

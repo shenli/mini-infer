@@ -33,6 +33,8 @@ One subtlety changes a budget spreadsheet. Give each of sixteen requests 512 inp
 
 [PreallocatedKVCache](../../../mini_infer/kv_cache/preallocated.py) instead allocates two tensors shaped [L,B,Hkv,capacity,D]. Here is the core of its update, condensed to show the key side.
 
+*Source excerpt*
+
 ```python
 start = self.seq_lengths[layer_id]
 end = start + key.size(2)
@@ -66,6 +68,10 @@ assert sum(t.numel() * t.element_size() for t in (c.keys, c.values)) == cost(8, 
 print(k.numel() * k.element_size(), k.untyped_storage().nbytes())
 c.release()
 ```
+
+![Six FP32 head vectors in a two-layer allocation of 32 vectors](../../diagrams/course/f08.3.svg)
+
+*F08.3 · Read the top two rows. Only six of the 32 cells belong to the view. What stride would move from one head to the next?*
 
 The returned key slice describes 96 bytes. Its backing key storage spans 512 bytes across two layers. Keeping k alive can keep that storage alive after release. Run `uv run --frozen pytest -q tests/test_kv_cache.py` and inspect the capacity checks. Try appending six more positions to layer zero. The proposed end of nine should fail before either write.
 

@@ -8,7 +8,7 @@ A scheduling decision names **work owed to requests**. An execution batch descri
 
 ![One logical decision can become two model calls or one mixed call](../../diagrams/11-batches.svg)
 
-*The mixed row previews Chapter 18. First trace the separate calls.*
+*F10.1 · The mixed row previews Chapter 18. First trace the separate calls.*
 
 A [ScheduleBatch](../../../mini_infer/scheduler/schedule_batch.py) contains lists of requests. A [ForwardBatch](../../../mini_infer/forward_batch.py) holds device inputs, positions, a mask or attention context, and references back to the requests. The [runner](../../../mini_infer/model_runner.py) bridges the two. In grouped mode it partitions by past length and query length. Three decoding histories of lengths 5, 8 and 9 become three tiny calls, each with input shape `[1,1]`. Each call launches the layer stack again. Even a full queue may give the GPU very little parallel work per launch.
 
@@ -33,6 +33,8 @@ The [engine](../../../mini_infer/engine.py) owns this order of operations. First
 ## Watch the conversion
 
 Read [ModelRunner.run](../../../mini_infer/model_runner.py) as a dispatch table. This abridged excerpt follows the specialized decode branch.
+
+*Source excerpt*
 
 ```python
 if not requests:

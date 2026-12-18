@@ -16,6 +16,8 @@ The [engine constructor](../../../mini_infer/engine.py) separately loads a token
 
 Read the end of the loader as a sequence of obligations. This excerpt omits the earlier tied-key checks.
 
+*Source excerpt*
+
 ```python
 model = Qwen3ForCausalLM(config).to(dtype=dtype)
 model.load_state_dict(state, strict=True)

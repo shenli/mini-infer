@@ -1,5 +1,9 @@
 """Original diagrams for the course. All coordinates are in SVG user units."""
 
+import json
+from pathlib import Path
+from statistics import median
+
 from figures import BLUE, GRAY, ICE, INK, MINT, PEACH, RULE, RUST, SLATE, TEAL, Figure
 
 
@@ -480,7 +484,179 @@ def synthesis():
     f.export()
 
 
+def details():
+    f = plate("F08.3", "Why can a 96-byte view keep 512 bytes alive?", 350)
+    for pos in range(8):
+        f.mid(288 + 84 * pos, 95, pos, 18, SLATE)
+    for i in range(4):
+        y = 105 + i * 45
+        f.text(25, y + 26, f"Layer {i // 2}    head {i % 2}", 19, INK, bold=True)
+        for pos in range(8):
+            valid = i < 2 and pos < 3
+            row(
+                f,
+                246 + pos * 84,
+                y,
+                84,
+                "16 B" if valid else "·",
+                MINT if valid else GRAY,
+                TEAL if valid else SLATE,
+                43,
+            )
+    note(
+        f,
+        321,
+        "Keys only   ·   Each cell holds four FP32 numbers. Dots occupy storage too.",
+    )
+    f.export()
+
+    f = plate("F13.3", "Where does slot 7 go when we add a page axis?", 345)
+    for i, (name, shape, index, st) in enumerate(
+        [
+            ("Keys", "[2,9,2,4]", "[1,7,0,0]", "72, 8, 4, 1"),
+            ("Layer 1", "[9,2,4]", "[7,0,0]", "8, 4, 1"),
+            ("Page view", "[9,1,2,4]", "[7,0,0,0]", "8, 8, 4, 1"),
+        ]
+    ):
+        x = 27 + i * 309
+        f.mid(x + 140, 99, name, 21, INK)
+        row(f, x, 116, 282, shape)
+        row(f, x, 165, 282, "strides   " + st, GRAY, INK)
+        row(f, x, 214, 282, index, MINT, TEAL)
+        if i < 2:
+            f.arrow(x + 281, 236, x + 305, 236, TEAL)
+    note(
+        f,
+        301,
+        "All three indices reach offset 72 + 7 × 8 = 128 in the original storage.",
+    )
+    f.export()
+
+    f = plate("F13.4", "How much must survive the boundary between two tiles?", 330)
+    for i, (title, v, w, s) in enumerate(
+        [
+            ("First two positions", "2|8", "1|2", "18 / 3"),
+            ("Last position", "4", "1", "4 / 1"),
+            (
+                "Combine the sums",
+                "Numerator   18 + 4",
+                "Denominator   3 + 1",
+                "22 / 4 = 5.5",
+            ),
+        ]
+    ):
+        x = 182 + i * 251
+        f.mid(x + 119, 98, title, 19, INK)
+        row(f, x, 116, 237, v)
+        row(f, x, 167, 237, w, GRAY, INK)
+        row(f, x, 218, 237, s, MINT, TEAL)
+    for i, label in enumerate(["Values", "Weights", "Ratio"]):
+        f.text(26, 144 + i * 51, label, 19, INK)
+    note(
+        f,
+        301,
+        "Keep both sums. The weights here share one scale.",
+    )
+    f.export()
+
+    f = plate("F13.5", "Which work repeats at every layer?", 336)
+    row(
+        f,
+        26,
+        82,
+        903,
+        "Plan once for the current offsets, page IDs and head dimensions",
+        GRAY,
+        INK,
+    )
+    for i, label in enumerate(["Layer 0", "Layer 1", "Layer 27"]):
+        x = [26, 316, 668][i]
+        f.arrow(x + 130, 127, x + 130, 160)
+        row(f, x, 166, 260, label + "   ·   write KV")
+        row(f, x, 218, 260, "Run with Q" + str([0, 1, 27][i]), MINT, TEAL)
+    f.mid(621, 214, "…", 28, INK)
+    note(
+        f,
+        304,
+        "Ordinary decode   ·   Same request layout, different layer views.",
+    )
+    f.export()
+
+    f = plate("F21.3", "When is the fourth position part of the computed history?", 357)
+    for i, (title, values) in enumerate(
+        [
+            ("Map length", "3|4|4|4|4"),
+            ("Slot 24 · layer 0", "free|reserved|new KV|new KV|new KV"),
+            ("Slot 24 · layer 1", "free|reserved|pending|new KV|new KV"),
+            ("CPU lengths", "3, 3|3, 3|3, 3|3, 3|4, 4"),
+        ]
+    ):
+        y = 114 + 46 * i
+        f.text(25, y + 27, title, 19, INK)
+        for j, value in enumerate(values.split("|")):
+            x = 214 + 144 * j
+            if i == 0:
+                f.mid(
+                    x + 70,
+                    95,
+                    ["Start", "Reserve", "Write 0", "Write 1", "Commit"][j],
+                    19,
+                )
+            bg, fg = (
+                (MINT, TEAL)
+                if value in ("new KV", "4, 4")
+                else (
+                    (PEACH, RUST) if value in ("pending", "reserved") else (ICE, BLUE)
+                )
+            )
+            row(f, x, y, 144, value, bg, fg)
+    note(
+        f,
+        331,
+        "Logical order   ·   CPU commit does not imply a device-wide barrier.",
+    )
+    f.export()
+
+
+def measured_paths():
+    data = json.loads(Path("benchmarks/results/validation/end-to-end.json").read_text())
+    f = plate("F21.5", "Which decode path actually ran?", 338)
+    labels = ["Eager batch calls", "Graph replays", "Batch time in ms"]
+    for x, label in zip([336, 531, 793], labels, strict=True):
+        f.mid(x, 98, label, 19, INK)
+    for i, (name, mode) in enumerate(
+        [("Ordinary paged", "paged"), ("Batched eager", "batched"), ("Graph", "graph")]
+    ):
+        rows = data["runs"][mode]
+        y = 122 + i * 49
+        f.text(24, y + 25, name, 20, INK)
+        for x, field in [(242, "batched_writes"), (438, "replays")]:
+            counts = {r[field] for r in rows}
+            assert len(counts) == 1
+            value = counts.pop()
+            row(
+                f,
+                x,
+                y,
+                190,
+                str(value),
+                MINT if value else GRAY,
+                TEAL if value else INK,
+            )
+        ms = 1000 * median(r["seconds"] for r in rows)
+        f.rect(648, y + 3, ms / 10, 34, ICE)
+        f.text(656, y + 26, f"{ms:,.2f}", 19, BLUE, bold=True)
+    note(
+        f,
+        306,
+        "BF16   ·   16 × 128 outputs   ·   Five runs. Decode counters only.",
+    )
+    f.export()
+
+
 if __name__ == "__main__":
+    details()
+    measured_paths()
     basics()
     devices()
     pool()

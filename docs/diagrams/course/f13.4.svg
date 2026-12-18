@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img">
+<title>How much must survive the boundary between two tiles?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">How much must survive the boundary between two tiles?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F13.4</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="301" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">First two positions</text>
+<rect x="182.0" y="116" width="114.5" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="239.25" y="144.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">2</text>
+<rect x="300.5" y="116" width="114.5" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="357.75" y="144.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">8</text>
+<rect x="182.0" y="167" width="114.5" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="239.25" y="195.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">1</text>
+<rect x="300.5" y="167" width="114.5" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="357.75" y="195.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">2</text>
+<rect x="182.0" y="218" width="233.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="298.5" y="246.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">18 / 3</text>
+<text x="552" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Last position</text>
+<rect x="433.0" y="116" width="233.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="549.5" y="144.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<rect x="433.0" y="167" width="233.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="549.5" y="195.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">1</text>
+<rect x="433.0" y="218" width="233.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="549.5" y="246.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">4 / 1</text>
+<text x="803" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Combine the sums</text>
+<rect x="684.0" y="116" width="233.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="800.5" y="144.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">Numerator   18 + 4</text>
+<rect x="684.0" y="167" width="233.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="800.5" y="195.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Denominator   3 + 1</text>
+<rect x="684.0" y="218" width="233.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="800.5" y="246.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">22 / 4 = 5.5</text>
+<text x="26" y="144" font-size="19" text-anchor="start" font-weight="400" fill="#152f43">Values</text>
+<text x="26" y="195" font-size="19" text-anchor="start" font-weight="400" fill="#152f43">Weights</text>
+<text x="26" y="246" font-size="19" text-anchor="start" font-weight="400" fill="#152f43">Ratio</text>
+<text x="26" y="301" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Keep both sums. The weights here share one scale.</text>
+</g>
+</svg>

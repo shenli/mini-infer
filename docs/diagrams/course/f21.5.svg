@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338" role="img">
+<title>Which decode path actually ran?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Which decode path actually ran?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F21.5</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="336" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Eager batch calls</text>
+<text x="531" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Graph replays</text>
+<text x="793" y="98" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Batch time in ms</text>
+<text x="24" y="147" font-size="20" text-anchor="start" font-weight="400" fill="#152f43">Ordinary paged</text>
+<rect x="242.0" y="122" width="186.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="335.0" y="150.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="438.0" y="122" width="186.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="531.0" y="150.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="648" y="125" width="230.77152780024335" height="34" rx="0" fill="#e2edfd" stroke="none"/>
+<text x="656" y="148" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">2,307.72</text>
+<text x="24" y="196" font-size="20" text-anchor="start" font-weight="400" fill="#152f43">Batched eager</text>
+<rect x="242.0" y="171" width="186.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="335.0" y="199.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">127</text>
+<rect x="438.0" y="171" width="186.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="531.0" y="199.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="648" y="174" width="119.68226629542187" height="34" rx="0" fill="#e2edfd" stroke="none"/>
+<text x="656" y="197" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">1,196.82</text>
+<text x="24" y="245" font-size="20" text-anchor="start" font-weight="400" fill="#152f43">Graph</text>
+<rect x="242.0" y="220" width="186.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="335.0" y="248.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="438.0" y="220" width="186.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="531.0" y="248.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">127</text>
+<rect x="648" y="223" width="72.75243160547689" height="34" rx="0" fill="#e2edfd" stroke="none"/>
+<text x="656" y="246" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">727.52</text>
+<text x="26" y="306" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">BF16   ·   16 × 128 outputs   ·   Five runs. Decode counters only.</text>
+</g>
+</svg>

@@ -105,6 +105,8 @@ At the start of decode, 17 has been predicted. The cache contains three position
 
 **1. Decide what to send.** After sampling, `Engine.generate_batch` prepares the *next* call. This excerpt shows the decision with line breaks condensed.
 
+*Source excerpt*
+
 ```python
 if kv_cache is not None:
     input_ids = next_tokens.unsqueeze(-1)
@@ -119,6 +121,8 @@ The sampler supplies one ID per sequence in a vector of shape [B]. `unsqueeze(-1
 **2. Recover the position.** A tensor with one input column tells us nothing about the token’s position in the conversation. When positions are omitted, `Qwen3Model.forward` calls `get_seq_length()` before entering the layer loop. Starting at three, it builds the range [3,4), adds a batch axis and expands over equal-length sequences. The result for 17 is `[[3]]`. Rotary position embedding (RoPE) rotates queries and keys by angles determined by logical position. The model stores the rotated key and the unrotated value. Reading a saved key requires no second rotation.
 
 **3. Append, then attend.** The key projection initially combines all heads in its last dimension. For the tiny one-token call, `reshape` splits [1,1,8] into [1,1,2,4]. Transposing axes 1 and 2 gives [1,2,1,4]. The layer’s dense path now makes this call, shown in abridged form.
+
+*Source excerpt*
 
 ```python
 k, v = kv_cache.update(self.layer_id, k, v)

@@ -18,7 +18,7 @@ For eight KV heads, width 128 and BF16, each input at one layer contributes 4,09
 
 ![Per-request writes compared to batched indexed writes to slots 5 and 6](../../diagrams/24-write.svg)
 
-*The batch has two physical destinations. All layers reuse the same pair of IDs.*
+*F21.2 · The batch has two physical destinations. All layers reuse the same pair of IDs.*
 
 Scale that example to 16 requests and 28 layers. Each request needs a key and a value. How many indexed writes does one step issue? The loop makes 16 × 28 × 2 = 896 calls. A vector of 16 slots reduces that to 28 × 2 = 56. [Check the paired timings](../../benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv) before attributing a speedup to graph replay.
 
@@ -63,6 +63,10 @@ Expect [4,5] in the first layer and [104,105] in the second. A wrong slot order 
 
 The runner reserves one slot per request before the model call. This extends the mapping. The static context writes directly into device tensors without advancing Python sequence lengths. Only after the forward does [ModelRunner._execute_model](../../../mini_infer/model_runner.py) commit one position per request. Both eager batched writes and replay use this boundary. A failure before commit needs explicit cleanup. The [static-context test](../../../tests/test_kv_cache.py) checks the model path and release. Run `uv run --frozen pytest -q tests/test_kv_cache.py -k static_paged`.
 
+![Mapping length reaches four before either Python layer length advances](../../diagrams/course/f21.3.svg)
+
+*F21.3 · Track the third request in the four-row example. Give it three old tokens. Slot 24 holds its fourth position. The columns show data dependencies, even when the host can queue both writes before either finishes.*
+
 ## Which switch actually ran?
 
 [Engine](../../../mini_infer/engine.py) passes `enable_batched_kv_write` to the runner. The [configuration](../../../mini_infer/config.py) requires paged storage with a paged decode backend for this option. The eager path can use it without graphs. In the [original M10 snapshot](https://github.com/shenli/mini-infer/blob/634a3307ddfcecf562d6dbe64642e183a135e807/mini_infer/engine.py) that argument was missing from runner construction. Treat old flag labels as unverified. Check actual counters. A requested option is weaker evidence than 127 observed batched calls.
@@ -80,6 +84,10 @@ The runner reserves one slot per request before the model call. This extends the
 | Graph | 2,815.03 | Replay compatible decode work |
 
 The last three modes agree on generated IDs. Batched eager is 1.93× the ordinary paged rate. Replay adds about 1.65× on top. The contiguous and ordinary paged IDs first differ at output 58 of request zero. Comparing those two paths also changes the execution loop, metadata and kernels. The five-mode spread of 12.65× between endpoints is a workload observation with differing outputs. It cannot be presented as a verified identical-answer speedup.
+
+![Eager batched calls and graph replays beside full batch latency](../../diagrams/course/f21.5.svg)
+
+*F21.5 · [Same five-run experiment](../../../benchmarks/results/validation/end-to-end.json) on the RTX 4070 Ti SUPER. Bars cover the full batch, including prompt work. A zero in the eager counter on the graph row means captured writes ran inside replay. All three paths agreed on IDs.*
 
 ## Locate the lost time
 

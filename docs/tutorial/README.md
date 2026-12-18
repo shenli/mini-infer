@@ -16,6 +16,8 @@ Why does a model read five tokens to produce a three-token answer? Why might a f
 
 From the repository root, run `uv run --frozen python -m scripts.lab 5` to see a one-index change mix two requests. Omit the number for all twelve offline labs. **Lab IDs stay fixed across editions.** Lab 05 belongs with Chapter 13. Follow the [exercise index](exercises.md) for hints and answers, the [glossary](glossary.md) for terms and [errata](errata.md) for unresolved results.
 
+To execute the standalone Python blocks from one chapter, run `uv run --frozen python -m scripts.course_labs 14`. Omit the number to run every complete block in a fresh Python process. Source excerpts are labeled and skipped. The named examples and hardware checks have their own commands.
+
 ## Chapters
 
 Allow roughly 10–20 minutes per chapter, longer for the two worked studies in 07 and 20. Each part builds on the preceding one. Compare historical snapshots in the [milestone guide](../milestones.md). For implementation, test and evidence links by chapter, see the [source map](../rewrite/audit.md).

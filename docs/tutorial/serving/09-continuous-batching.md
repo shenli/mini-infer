@@ -16,7 +16,7 @@ M1 static generation binds rows together for a loop. M3 creates a [Request](../.
 
 ![The three states and the prefill and decode work within running](../../diagrams/10-state.svg)
 
-*Prefill and decode are work phases. The enum has just WAITING, RUNNING and FINISHED.*
+*F09.2 · Prefill and decode are work phases. The enum has just WAITING, RUNNING and FINISHED.*
 
 [Scheduler.schedule](../../../mini_infer/scheduler/scheduler.py) selects existing work, then inspects the head of a first-in, first-out queue. It stops at the running limit or when the next request cannot fit. With a paged pool the reservation is conservative. A three-token prompt requesting five outputs consumes eight budget units, even though a final output might never become an input. This bounds admission before physical allocation. It can also strand capacity behind one large waiting request.
 
@@ -102,7 +102,7 @@ To replace ticks with milliseconds, timestamp submission, then timestamp output-
 
 ![Four measured combinations of admission policy and decode layout](../../diagrams/m4-refill.svg)
 
-*Archived CUDA FP32 validation. Read the first two rows together and then the last two. Only compare one change at a time.*
+*F09.3 · Archived CUDA FP32 validation. Read the first two rows together and then the last two. Only compare one change at a time.*
 
 On the [grouped workload](../../../benchmarks/results/validation/grouped.json), both policies issued 216 decode calls. The mean time to first token improved from 731 to 499 ms and output throughput barely moved. The same amount of work finished at almost the same time, but some requests got their first result earlier. With [padding](../../../benchmarks/results/validation/padded.json), refill cut decode calls from 110 to 79. That time the scheduler also enabled a different execution shape. Timing alone cannot tell these stories apart.
 

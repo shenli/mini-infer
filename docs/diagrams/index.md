@@ -1,6 +1,10 @@
 # Visual guide to mini-infer
 
-Each of the 36 figures has two views. Open the **walkthrough** to trace the operations in Archify’s exported diagram. Open the **figure** to inspect the exact tensors, time steps or measured values. The [offline gallery](#offline-gallery) adds zoom and interactive tracing.
+Each of the 36 original figures has two views. Open the **walkthrough** to trace the operations in Archify’s exported diagram. Open the **figure** to inspect the exact tensors, time steps or measured values. The [offline gallery](#offline-gallery) adds zoom and interactive tracing.
+
+## Course illustrations
+
+The [course manifest](course.md) maps chapter questions to the illustrations, including 33 new diagrams. Open a vector file for a larger view. The exact tensor grids, slot maps and timelines use [course figures](../../scripts/course_figures.py) and [prototype figures](../../scripts/sample_figures.py). They require no interactive viewer.
 
 ## Model and generation
 
