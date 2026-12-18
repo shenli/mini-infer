@@ -120,3 +120,5 @@ Filling spare capacity can reduce waiting for many short jobs. With unending arr
 </details>
 
 How does a scheduler decision become the particular tensors that run on the device?
+
+[Contents](../README.md) · [← 08 · How much history can we afford?](../basic-engine/08-kv-budgets.md) · [Next → 10 · Why does an engine need two kinds of batch?](10-model-runner.md)

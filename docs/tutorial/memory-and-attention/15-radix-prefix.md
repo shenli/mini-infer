@@ -73,3 +73,5 @@ Both cases change the left context and potentially the positions. Start from the
 </details>
 
 If the tree can outlive its writer and serve several readers, who is allowed to return a slot to the allocator?
+
+[Contents](../README.md) · [← 14 · Pack work without joining conversations](14-packed-prefill.md) · [Next → 16 · Who can give a slot back?](16-ownership.md)

@@ -49,7 +49,7 @@ When Python evaluates `x @ w`, PyTorch dispatches an implementation based on arg
 
 An ordinary host timer stopped immediately after dispatch may report only submission time. To measure completion, first warm up, synchronize before starting and after the last operation, then read the wall clock. To time a device interval, place two CUDA events on a stream and wait for the second event before reading their difference. Events measure elapsed time between markers, including idle gaps on that timeline. Synchronizing every single operation can remove overlap that would exist in the program you meant to measure.
 
-The optional [CUDA example](../../../examples/cuda_graph.py) runs a small network. Read the timing functions before running `make CUDA=1 run ARGS="python -m examples.cuda_graph"` on NVIDIA Linux. Count the host submissions you expect to disappear with replay. The example measures a different program from the language model.
+The optional [CUDA example](../../../examples/cuda_graph.py) runs a small network. Read the timing loop before running `make CUDA=1 run ARGS="python -m examples.cuda_graph"` on NVIDIA Linux. Count the host submissions you expect to disappear with replay. The example measures a different program from the language model.
 
 ## Estimate a limit before naming a bottleneck
 
@@ -69,3 +69,5 @@ The first version must finish the reduction and return data to the host. The sec
 </details>
 
 We have priced a matrix multiply without saying what its rows mean. Next we follow one token through the actual network.
+
+[Contents](../README.md) · [← 01 · When two arrays have the same shape and different answers](01-tensors.md) · [Next → 03 · How does Qwen3 turn a token into scores?](03-qwen3.md)

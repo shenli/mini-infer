@@ -80,3 +80,5 @@ None of the shape or mask assertions depends on token identity. Distinct histori
 </details>
 
 Making a rectangle has let us share a forward. The price includes copying all the old rows. Can an attention kernel follow the original slot lists instead?
+
+[Contents](../README.md) · [← 11 · A logical position needs a physical address](11-paged-kv.md) · [Next → 13 · Can attention read scattered keys directly?](13-native-attention.md)

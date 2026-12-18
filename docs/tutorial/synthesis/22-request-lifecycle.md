@@ -21,7 +21,7 @@ B arrives with [10,11,14,15,16,17,18] and requests four outputs. [Admission](../
 
 ## Lab 11 · Reconstruct the run from the inside
 
-Run `uv run python -m examples.trace_request`. [This executable example](../../../examples/trace_request.py) substitutes a two-layer model and a tokenizer that reads integer IDs. A forward hook displays the model inputs after reservation and before execution. It does no timing. With a fresh free stack the initial shared prefix lands in slots 0 and 1. Only the logical order matters.
+Run `uv run --frozen python -m examples.trace_request`. [This executable example](../../../examples/trace_request.py) substitutes a two-layer model and a tokenizer that reads integer IDs. A forward hook displays the model inputs after reservation and before execution. It does no timing. With a fresh free stack the initial shared prefix lands in slots 0 and 1. Only the logical order matters.
 
 ```text
 step 1
@@ -87,3 +87,5 @@ A charges one, leaving two for B. The first input becomes [2,14,15]. B moves fro
 </details>
 
 The hook copies tensors into Python to make their contents visible. Timing that version of the engine would also time the act of observing it. How do we turn a useful trace into a fair performance experiment?
+
+[Contents](../README.md) · [← 21 · Why did paged KV lose to a contiguous cache?](../scheduling-and-gpu/21-batched-writes.md) · [Next → 23 · What would convince you an optimization worked?](23-measurement.md)

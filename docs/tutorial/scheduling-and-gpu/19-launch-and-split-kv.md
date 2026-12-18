@@ -78,3 +78,5 @@ No. A constant dispatch saving looks smaller when historical reads take longer. 
 </details>
 
 There is still a puzzle. If every history can change the plan, what exactly can we record once and replay?
+
+[Contents](../README.md) · [← 18 · Which rows in a mixed batch should produce tokens?](18-mixed-batching.md) · [Next → 20 · What can a CUDA Graph replay when every request changes?](20-cuda-graphs.md)

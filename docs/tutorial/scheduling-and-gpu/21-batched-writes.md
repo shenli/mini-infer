@@ -99,3 +99,5 @@ Both expressions give 56 indexed calls. The loop-count saving is zero. Index reu
 </details>
 
 The individual mechanisms are now in place. Next we follow one live request from admission through its last reference to the pool.
+
+[Contents](../README.md) · [← 20 · What can a CUDA Graph replay when every request changes?](20-cuda-graphs.md) · [Next → 22 · Five steps from a shared prompt to an empty pool](../synthesis/22-request-lifecycle.md)

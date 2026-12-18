@@ -84,3 +84,5 @@ The first candidate already exceeds 0.2. That broken filter returns no positive 
 </details>
 
 The loop calls `.item()` because it has one row. If four people are waiting, we can share the forward. What do we do when only one person is finished?
+
+[Contents](../README.md) · [← 04 · What loads once, and what can change by a single bit?](../foundations/04-weights.md) · [Next → 06 · When does a bigger batch help?](06-static-batching.md)

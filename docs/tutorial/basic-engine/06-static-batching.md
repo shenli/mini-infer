@@ -78,3 +78,5 @@ Seven useful tokens over 60 ms give 116.7 tokens/s. Counting eight row samples f
 </details>
 
 Before changing batch membership, let us ask how much repeated work we can remove from a single row.
+
+[Contents](../README.md) · [← 05 · Write the loop that turns scores into text](05-sampling.md) · [Next → 07 · Why a KV cache works](07-kv-cache.md)

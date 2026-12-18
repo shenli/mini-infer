@@ -135,3 +135,5 @@ a reads x[1,1,2], offset 12 + 4 + 2 = 18. The reshaped b reads offset 12 + 2 × 
 </details>
 
 The transpose itself can be almost free. A later operation may demand a new layout. Who pays for moving those bytes?
+
+[Contents](../README.md) · [← 00 · How many times does a model read its own answer?](00-tokens.md) · [Next → 02 · Where do the bytes travel?](02-gpu.md)

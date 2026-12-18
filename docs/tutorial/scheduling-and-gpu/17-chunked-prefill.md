@@ -88,3 +88,5 @@ Five positions remain. At one per round B first emits in round five. If A leaves
 </details>
 
 The planner just returned one decoder and one prompt chunk. Do those two pieces of work require two passes through the weights?
+
+[Contents](../README.md) · [← 16 · Who can give a slot back?](../memory-and-attention/16-ownership.md) · [Next → 18 · Which rows in a mixed batch should produce tokens?](18-mixed-batching.md)

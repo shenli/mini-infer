@@ -100,9 +100,9 @@ This inspects three moments of one request, never three simultaneous entries in 
 
 At [budget 512](../../../benchmarks/results/m9/mixed-budget-512.json), 31 of 128 calls mix the two kinds of work. Each shared call replaces one prompt and one decode call if the schedule is unchanged. Add 31 to 128 to predict 159 separate calls. [The separate record](../../../benchmarks/results/m9/separate-budget-512.json) agrees. Without chunking only four calls mixed, saving little. At 256 the [mixed record](../../../benchmarks/results/m9/mixed-budget-256.json) shows 130 calls instead of the [separate 193](../../../benchmarks/results/m9/separate-budget-256.json). The measured rate rose from 237.98 to 311.07 tok/s. Arrival times are wall-clock based, so a faster implementation can itself change which tasks meet.
 
-To investigate the first different output, reconstruct the 128 prompt IDs and the 28 agreed outputs for request zero. Feed those 156 IDs to one uncached model call. [The diagnostic script](../../../scripts/diagnose_m9.py) verifies the prompt hash before running. The two disputed tokens are the top two under the FP32 oracle. Its preference for the mixed-mode choice warrants checking the separate-mode score calculation too. Treating eager execution as automatically correct would miss this possibility.
+For the budget-512 comparison, the first difference was request 0 at output index 28. To investigate it, reconstruct the 128 prompt IDs and the 28 agreed outputs for request zero. Feed those 156 IDs to one uncached model call. [The diagnostic script](../../../scripts/diagnose_m9.py) verifies the prompt hash before running. The two disputed tokens are the top two under the FP32 oracle. Its preference for the mixed-mode choice warrants checking the separate-mode score calculation too. Treating eager execution as automatically correct would miss this possibility.
 
-The relevant [M9 records](../../benchmarks/results.md) use a twelve-request BF16 workload with eight running places, two warmups and five repeats. At budget 512 the first recorded difference is request 0, output 28. At 256 all five repetitions also differ across modes. These observations leave an unresolved correctness question. Sorting requests by their **current** row order instead of by identity would also invalidate a comparison, so match IDs before comparing scores.
+The relevant [M9 records](../../benchmarks/results.md) use a twelve-request BF16 workload with eight running places, two warmups and five repeats. At 256 all five repetitions also differ across modes. These observations leave an unresolved correctness question. Sorting requests by their **current** row order instead of by identity would also invalidate a comparison, so match IDs before comparing scores.
 
 ## When would mixing do nothing?
 
@@ -116,3 +116,5 @@ With no step containing both kinds of work, zero. A second chunk can meet decode
 </details>
 
 Even with a good batch, a small decode forward may leave GPU resources idle. The next question is where the idle time comes from.
+
+[Contents](../README.md) · [← 17 · How much prompt work fits between two words?](17-chunked-prefill.md) · [Next → 19 · Is the GPU waiting for work or short of parallel work?](19-launch-and-split-kv.md)

@@ -79,3 +79,5 @@ Hold the prefix and proposed IDs fixed. Have the target reject the second of thr
 </details>
 
 For another guided source reading, try Aleksa Gordić’s [Inside vLLM](https://www.aleksagordic.com/blog/vllm), which follows an earlier implementation. Start a fresh diagram from that revision. Label one request, one scheduler decision, one model invocation and one physical KV allocation. If you can say when each is created, what changes after a token and who can destroy it, you have a way to read an unfamiliar engine without learning every class name first.
+
+[Contents](../README.md) · [← 23 · What would convince you an optimization worked?](23-measurement.md) · [Exercises](../exercises.md)

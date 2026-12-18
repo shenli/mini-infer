@@ -96,3 +96,5 @@ The stack returns [2,7]. With prefix sharing disabled the slots now belong to C.
 </details>
 
 When A and C now ask for their next tokens together, both have one new query, but their histories have different widths. Can we still perform one forward?
+
+[Contents](../README.md) · [← 10 · Why does an engine need two kinds of batch?](../serving/10-model-runner.md) · [Next → 12 · One new token each, three different histories](12-variable-length.md)

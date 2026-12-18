@@ -125,3 +125,5 @@ The workloads, precision, execution APIs, batch sizes and timing boundaries diff
 </details>
 
 The next question is which assumptions stop holding when a Python worker becomes a service.
+
+[Contents](../README.md) · [← 22 · Five steps from a shared prompt to an empty pool](22-request-lifecycle.md) · [Next → 24 · What breaks when a worker becomes a service?](24-production.md)

@@ -6,7 +6,7 @@ You try an experiment. Give the decoder only the most recent token, with no memo
 
 In a causal Transformer, every layer can keep two vectors per earlier position and key/value head. One helps the new token decide how much attention to give that position. The other carries the information the new token can retrieve. We will derive that choice, build the cache one append at a time, and break it in two ways that pass a shape check.
 
-For this chapter a *token* is an integer representing a piece of text. A *forward* is one call through the model. It produces scores for possible next tokens, called *logits*. Choosing an ID from those scores is a separate operation. A little Python and a dot product are enough to start. The [tensor primer](../00-foundations.md) covers views and shapes.
+For this chapter a *token* is an integer representing a piece of text. A *forward* is one call through the model. It produces scores for possible next tokens, called *logits*. Choosing an ID from those scores is a separate operation. A little Python and a dot product are enough to start. The [tensor primer](../foundations/01-tensors.md) covers views and shapes.
 
 ## The first prediction costs three rows. What does the second cost?
 
@@ -199,8 +199,8 @@ Cold prefill still has to read the whole prompt. The first-output times are clos
 
 </details>
 
-Those 30 old rows copied to append five new ones suggest the next design question. Could we reserve enough space before the first call? What happens to that memory when the request stops early? Compare [the original storage alternatives](../02-kv-cache.md#what-an-append-costs).
+Those 30 old rows copied to append five new ones suggest the next design question. Could we reserve enough space before the first call? What happens to that memory when the request stops early? Compare [the two storage strategies](08-kv-budgets.md).
 
 **Further reading.** [Attention Is All You Need](https://arxiv.org/abs/1706.03762) defines scaled dot-product attention. [GQA](https://arxiv.org/abs/2305.13245) explains sharing KV heads. [RoFormer](https://arxiv.org/abs/2104.09864) develops rotary position encoding.
 
-[Contents](../README.md) · [Review the CUDA Graph sample](../scheduling-and-gpu/20-cuda-graphs.md)
+[Contents](../README.md) · [← 06 · When does a bigger batch help?](06-static-batching.md) · [Next → 08 · How much history can we afford?](08-kv-budgets.md)

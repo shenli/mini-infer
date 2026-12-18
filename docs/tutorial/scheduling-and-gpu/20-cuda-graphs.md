@@ -252,8 +252,8 @@ The first two commands run on CPU. They recompute archived statistics and exerci
 
 </details>
 
-The next design problem is already visible in the eager result. If the model processes 16 rows together, why might a single layer still perform 16 separate cache updates? Follow [the two write paths](../../benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv).
+The next design problem is already visible in the eager result. If the model processes 16 rows together, why might a single layer still perform 16 separate cache updates? Follow [the two write paths](21-batched-writes.md).
 
 **Further reading.** [NVIDIA’s CUDA Graphs guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html) explains graph dependencies. [PyTorch’s capture walkthrough](https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/) shows the storage lifetime rules. For the original implementation compare [the M10 runner](https://github.com/shenli/mini-infer/blob/634a3307ddfcecf562d6dbe64642e183a135e807/mini_infer/cuda_graph_runner.py) with the [current engine wiring](../../../mini_infer/engine.py). The historical engine did not pass the eager batch-write switch through to the runner.
 
-[Contents](../README.md) · [Review the KV cache sample](../basic-engine/07-kv-cache.md)
+[Contents](../README.md) · [← 19 · Is the GPU waiting for work or short of parallel work?](19-launch-and-split-kv.md) · [Next → 21 · Why did paged KV lose to a contiguous cache?](21-batched-writes.md)
