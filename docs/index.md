@@ -11,4 +11,4 @@
 | Change the code | [Limitations](limitations.md) | [Contributor checks](contributing.md) |
 | 用中文入门 | [阅读指南](zh/README.md) | [中英术语表](zh/glossary.md) |
 
-[Repository overview](../README.md) · [English glossary](tutorial/glossary.md)
+[Course review and validation](rewrite/course-review.md) · [Repository overview](../README.md) · [English glossary](tutorial/glossary.md)

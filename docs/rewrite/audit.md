@@ -1,10 +1,10 @@
 # Phase 0 · What can the course demonstrate?
 
-Base [d0f6e7e](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be) on 2026-12-17. The tracked tree was clean. The two untracked task briefs stay local. The superseded five-file preview was withdrawn before work on this branch. The [first edition](../tutorial/README.md) remains the published reading path. This document maps editorial work and makes no claim that the proposed chapters exist.
+Base [d0f6e7e](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef6359393c547a81857f0b7e1be) on 2026-12-17. The tracked tree was clean. The two untracked task briefs stay local. The superseded five-file preview was withdrawn before work on this branch. This inventory describes the [first edition](../tutorial/00-foundations.md) before the rewrite. For the finished course, see the [chapter index](../tutorial/README.md) and [final checks](course-review.md).
 
 ## Reader questions and evidence
 
-The first column uses **future chapter numbers**. Lab numbers are the stable CLI IDs from the first edition. The source links point into this checkout. For a historical implementation, use the tag ledger below. An assertion or trace is evidence of behavior, not a timing result.
+The first column uses **course chapter numbers**. Lab numbers are the stable CLI IDs from the first edition. The source links point into this checkout. For a historical implementation, use the tag ledger below. An assertion or trace is evidence of behavior, not a timing result.
 
 | Chapter and question | Implementation | Test | Evidence or exercise |
 |---|---|---|---|
