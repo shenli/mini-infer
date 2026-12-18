@@ -6,7 +6,7 @@ Why does a chatbot pause before the first word, then stream the rest? Why does a
 
 mini-infer explores these questions by building a single-device inference engine for dense Qwen3 models in PyTorch. You can follow the code from a simple generation loop to techniques used in engines such as vLLM and SGLang. The 25 chapters include 12 numbered labs that run on CPU without model downloads.
 
-[Read the illustrated story](docs/story.md) · [Study the 25 chapters](docs/tutorial/README.md) · [Run the five-minute CPU lab](#start-learning-on-cpu) · [中文导读](docs/zh/README.md)
+[Read the illustrated story](docs/story.md) · [Study the 25 chapters](docs/tutorial/README.md) · [Run the five-minute CPU lab](#start-learning-on-cpu)
 
 ## Start learning on CPU
 

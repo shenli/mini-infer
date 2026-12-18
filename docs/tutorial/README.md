@@ -71,4 +71,4 @@ Run `python3 scripts/book.py --markdown` for a single Markdown manuscript with r
 
 Use `python3 scripts/book.py --samples` for just Chapters 07 and 20. The six numbered part folders follow the reading order. Older bookmarks point to the corresponding chapters and labs.
 
-[Visual index](../diagrams/index.md) · [Documentation index](../index.md) · [中文导读](../zh/README.md)
+[Visual index](../diagrams/index.md) · [Documentation index](../index.md)

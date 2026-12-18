@@ -344,21 +344,6 @@
       "headings": [
         "Glossary"
       ]
-    },
-    "docs/zh/README.md": {
-      "blob": "a2e8ffa2c1d19b6e9785078387bc86bcf695b5ea",
-      "headings": [
-        "用一个请求读懂 mini-infer",
-        "先在 CPU 上运行",
-        "三条阅读路线",
-        "动手跟踪"
-      ]
-    },
-    "docs/zh/glossary.md": {
-      "blob": "cbb0cc23e69623c049b75d0de60c90e6a685ac28",
-      "headings": [
-        "中英术语表"
-      ]
     }
   },
   "fragments": [
@@ -421,10 +406,6 @@
     [
       "docs/tutorial/10-cuda-graph.md",
       "../benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv"
-    ],
-    [
-      "docs/zh/README.md",
-      "../benchmarks/results.md#end-to-end-text-generation"
     ]
   ]
 }

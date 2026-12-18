@@ -1,6 +1,6 @@
 # Course review · December 18, 2026
 
-This is an author review of the [25 chapters](../tutorial/README.md), [standalone story](../story.md) and [Chinese guide](../zh/README.md). The [source map](audit.md) records the starting point at d0f6e7e. The engine, tests, lockfile, historical tags and raw measurements remain unchanged. The twelve former chapters are now [bookmark guides](audit.md#migration-ledger). All labs run from the current course and their full output matched the original run byte for byte.
+This is an author review of the [25 chapters](../tutorial/README.md) and [standalone story](../story.md). The [source map](audit.md) records the starting point at d0f6e7e. The engine, tests, lockfile, historical tags and raw measurements remain unchanged. The twelve former chapters are now [bookmark guides](audit.md#migration-ledger). All labs run from the current course and their full output matched the original run byte for byte.
 
 ## Three ways to check the teaching
 
@@ -40,7 +40,7 @@ The [prototype validation log](review.md#nvidia-validation) records separate Ubu
 - `python3 scripts/book.py --markdown`, `make book` and `make pdf` produced the combined manuscript, offline HTML and 130-page PDF in `build/`. The Markdown uses relative image paths. Share HTML or PDF for a standalone copy.
 - `python3 scripts/book.py --samples --pdf` produced 31 pages and `python3 scripts/book.py --legacy --pdf` produced 44 using Git history at d0f6e7e. Only the legacy build needs that commit. The earlier [sample review](review.md) describes the shorter prototype build.
 - The [illustration manifest](../diagrams/course.md) covers 60 placements. There are 33 new SVGs alongside 36 retained originals with Archify companions. Offline Chrome loaded every course image and resolved internal links at 360, 768 and 1360 pixels without page overflow. Checks included SVG text bounds, dark preference, grayscale and PDF page previews. Chrome emitted display-link diagnostics but finished all three exports. There was no physical print proof.
-- Documentation checks cover navigation, image references, figure labels, [30 legacy paths and 16 fragment references](legacy.json). Online references still require network access.
+- Documentation checks cover navigation, image references, figure labels, [28 legacy paths and 15 fragment references](legacy.json). Online references still require network access.
 
 ## Evidence and decisions
 

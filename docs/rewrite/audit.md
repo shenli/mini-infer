@@ -77,7 +77,7 @@ The [original text](https://github.com/shenli/mini-infer/tree/d0f6e7e1062b7ef635
 | [10-cuda-graph](../../docs/tutorial/10-cuda-graph.md) | 10 | 19–21 |
 | [11-integration-and-tradeoffs](../../docs/tutorial/11-integration-and-tradeoffs.md) | 11 | 22–24 |
 
-The glossary, quickstart, architecture, shapes, benchmarks, testing, milestone and Chinese reference pages keep their URLs. Preserve [the five-step trace](../../examples/trace_request.py) with its existing IDs and 32-slot pool for chapter 22. The chapter 07 token puzzle and the chapter 20 two-row replay will be independent, labeled fixtures.
+The glossary, quickstart, architecture, shapes, benchmarks, testing and milestone pages keep their URLs. Preserve [the five-step trace](../../examples/trace_request.py) with its existing IDs and 32-slot pool for chapter 22. The chapter 07 token puzzle and the chapter 20 two-row replay will be independent, labeled fixtures.
 
 ## Visual and tooling decisions
 

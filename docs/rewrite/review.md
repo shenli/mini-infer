@@ -2,7 +2,7 @@
 
 [Chapter 07 · Why a KV cache works](../tutorial/part-02-basic-engine/chapter-07-kv-cache.md) · [Chapter 20 · What a CUDA Graph can replay](../tutorial/part-05-scheduling-and-gpu/chapter-20-cuda-graphs.md) · [Evidence and measurement boundaries](evidence.md) · [Phase 0 audit](audit.md)
 
-These are author checks against d0f6e7e, December 17–18, 2026. No independent reader study has taken place. The prior draft was withdrawn. The 30 original page hashes in [the inventory](legacy.json) still matched at the end of Phase 1. The phase commits are available with `git log --oneline docs/rewrite` on docs/tutorial-v2.
+These are author checks against d0f6e7e, December 17–18, 2026. No independent reader study has taken place. The prior draft was withdrawn. All 30 original page hashes matched at the end of Phase 1. The [current inventory](legacy.json) tracks the 28 pages still maintained. The phase commits are available with `git log --oneline docs/rewrite` on docs/tutorial-v2.
 
 ## Two ways to review
 
