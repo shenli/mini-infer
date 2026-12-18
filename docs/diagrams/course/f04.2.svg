@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" width="960" height="322" role="img">
+<title>How do two 16-bit formats spend their bits?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">How do two 16-bit formats spend their bits?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F04.2</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="27" y="121" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">FP32</text>
+<rect x="135.0" y="94" width="20.7" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="145.35" y="122.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">S</text>
+<rect x="159.7" y="94" width="193.6" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="256.5" y="122.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">Exp  8</text>
+<rect x="357.29999999999995" y="94" width="564.1" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="639.3499999999999" y="122.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Fraction  23</text>
+<text x="27" y="179" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">FP16</text>
+<rect x="135.0" y="152" width="20.7" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="145.35" y="180.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">S</text>
+<rect x="159.7" y="152" width="119.5" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="219.45" y="180.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">Exp  5</text>
+<rect x="283.2" y="152" width="243.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="404.7" y="180.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Fraction  10</text>
+<text x="27" y="237" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">BF16</text>
+<rect x="135.0" y="210" width="20.7" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="145.35" y="238.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">S</text>
+<rect x="159.7" y="210" width="193.6" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="256.5" y="238.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">Exp  8</text>
+<rect x="357.29999999999995" y="210" width="168.9" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="441.74999999999994" y="238.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Fraction  7</text>
+<text x="26" y="292" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">S = one sign bit.   Width is proportional to stored bits.   Normal values also have an implicit 1.</text>
+</g>
+</svg>

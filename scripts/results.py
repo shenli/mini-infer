@@ -655,7 +655,6 @@ def report():
             },
         )
     emit("\n### What grows with batch size?\n")
-    start = len(output)
     table(
         "B | Eager tok/s | Batched tok/s | Replay tok/s | Batched / eager "
         "| Replay / batched"
@@ -672,17 +671,6 @@ def report():
         ]
         rates = [link(n, f"{x:.2f}") for n, x in zip(names, [a, c, g], strict=True)]
         emit(f"| {b} | " + " | ".join(rates) + f" | {c / a:.2f}× | {g / c:.2f}× |")
-    chapter = Path("docs/tutorial/10-cuda-graph.md")
-    before, rest = chapter.read_text().split("<!-- write-sweep -->")
-    _, after = rest.split("<!-- end-write-sweep -->")
-    save(
-        chapter,
-        before
-        + "<!-- write-sweep -->\n\n"
-        + "\n".join(output[start:])
-        + "\n\n<!-- end-write-sweep -->"
-        + after,
-    )
     emit(
         "\n[M9 diagnostic](../../benchmarks/results/validation/m9-logits.json) "
         "records logits only. See the methods for how the common prefix was chosen."

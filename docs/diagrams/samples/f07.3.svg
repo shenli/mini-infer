@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 391" width="960" height="391" role="img">
+<title>What survives after the model predicts 42?</title>
+<defs><pattern id="past" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e4f4ec"/><path d="M0 9L9 0" stroke="#afdac8"/></pattern></defs>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">What survives after the model predicts 42?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F07.3</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="242" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 0</text>
+<rect x="188" y="109" width="108" height="41" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="242.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#2058a0">5</text>
+<rect x="188" y="181" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="242.0" y="201.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K0[0]</text>
+<rect x="188" y="213" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="242.0" y="233.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V0[0]</text>
+<rect x="188" y="263" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="242.0" y="283.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K1[0]</text>
+<rect x="188" y="295" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="242.0" y="315.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V1[0]</text>
+<text x="367" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 1</text>
+<rect x="313" y="109" width="108" height="41" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="367.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#2058a0">8</text>
+<rect x="313" y="181" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="367.0" y="201.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K0[1]</text>
+<rect x="313" y="213" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="367.0" y="233.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V0[1]</text>
+<rect x="313" y="263" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="367.0" y="283.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K1[1]</text>
+<rect x="313" y="295" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="367.0" y="315.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V1[1]</text>
+<text x="492" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 2</text>
+<rect x="438" y="109" width="108" height="41" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="492.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#2058a0">3</text>
+<rect x="438" y="181" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="492.0" y="201.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K0[2]</text>
+<rect x="438" y="213" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="492.0" y="233.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V0[2]</text>
+<rect x="438" y="263" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="492.0" y="283.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K1[2]</text>
+<rect x="438" y="295" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="492.0" y="315.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V1[2]</text>
+<text x="617" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 3</text>
+<rect x="563" y="109" width="108" height="41" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="617.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#2058a0">17</text>
+<rect x="563" y="181" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="617.0" y="201.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K0[3]</text>
+<rect x="563" y="213" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="617.0" y="233.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V0[3]</text>
+<rect x="563" y="263" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="617.0" y="283.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">K1[3]</text>
+<rect x="563" y="295" width="108" height="28" rx="3" fill="url(#past)" stroke="none"/>
+<text x="617.0" y="315.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">V1[3]</text>
+<text x="742" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 4</text>
+<rect x="688" y="109" width="108" height="41" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="742.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#2058a0">21</text>
+<rect x="688" y="181" width="108" height="28" rx="3" fill="#ffead9" stroke="none"/>
+<text x="742.0" y="201.12" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">K0[4]</text>
+<rect x="688" y="213" width="108" height="28" rx="3" fill="#ffead9" stroke="none"/>
+<text x="742.0" y="233.12" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">V0[4]</text>
+<rect x="688" y="263" width="108" height="28" rx="3" fill="#ffead9" stroke="none"/>
+<text x="742.0" y="283.12" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">K1[4]</text>
+<rect x="688" y="295" width="108" height="28" rx="3" fill="#ffead9" stroke="none"/>
+<text x="742.0" y="315.12" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">V1[4]</text>
+<text x="867" y="94" font-size="18" text-anchor="middle" font-weight="400" fill="#50657a">pos 5</text>
+<rect x="813" y="109" width="108" height="41" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="867.0" y="136.98" font-size="22" text-anchor="middle" font-weight="700" fill="#60369e">42</text>
+<rect x="813" y="181" width="108" height="60" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="867.0" y="216.78" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">absent</text>
+<rect x="813" y="263" width="108" height="60" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="867.0" y="298.78" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">absent</text>
+<text x="24" y="136" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Token ID</text>
+<text x="24" y="217" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Layer 0</text>
+<text x="24" y="299" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Layer 1</text>
+<text x="24" y="366" font-size="20" text-anchor="start" font-weight="400" fill="#152f43">Each layer stores five positions. The last write was for 21.</text>
+</g>
+</svg>

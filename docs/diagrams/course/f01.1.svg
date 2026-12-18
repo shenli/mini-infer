@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 377" width="960" height="377" role="img">
+<title>Can a transpose leave all six values in place?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Can a transpose leave all six values in place?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F01.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="147" y="103" font-size="20" text-anchor="middle" font-weight="700" fill="#152f43">x   ·   strides 3, 1</text>
+<text x="479" y="103" font-size="20" text-anchor="middle" font-weight="700" fill="#152f43">Storage order</text>
+<text x="800" y="103" font-size="20" text-anchor="middle" font-weight="700" fill="#152f43">xᵀ   ·   strides 1, 3</text>
+<rect x="25.0" y="158" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="64.0" y="186.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">0</text>
+<rect x="107.0" y="158" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="146.0" y="186.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">1</text>
+<rect x="189.0" y="158" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="228.0" y="186.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">2</text>
+<rect x="25.0" y="204" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="64.0" y="232.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">3</text>
+<rect x="107.0" y="204" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="146.0" y="232.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<rect x="189.0" y="204" width="78.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="228.0" y="232.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">5</text>
+<rect x="322.0" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="346.8333333333333" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="375.6666666666667" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="400.5" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">1</text>
+<rect x="429.3333333333333" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="454.16666666666663" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">2</text>
+<rect x="483.0" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="507.8333333333333" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">3</text>
+<rect x="536.6666666666666" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="561.5" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">4</text>
+<rect x="590.3333333333333" y="180" width="49.666666666666664" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="615.1666666666666" y="208.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">5</text>
+<rect x="688.0" y="135" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="743.75" y="163.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">0</text>
+<rect x="803.5" y="135" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="859.25" y="163.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<rect x="688.0" y="181" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="743.75" y="209.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">1</text>
+<rect x="803.5" y="181" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="859.25" y="209.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">4</text>
+<rect x="688.0" y="227" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="743.75" y="255.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">2</text>
+<rect x="803.5" y="227" width="111.5" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="859.25" y="255.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<path d="M274 201L316 201" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(316 201) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<path d="M684 201L646 201" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(646 201) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="26" y="317" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">x[1, 2] and xᵀ[2, 1] both reach offset 5.   A reshape to [3, 2] would start with [0, 1].</text>
+<text x="26" y="349" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Offsets count elements. Multiply by 8 to get byte offsets for int64.</text>
+</g>
+</svg>

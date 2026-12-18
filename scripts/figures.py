@@ -798,7 +798,74 @@ def graphs():
     f.export()
 
 
+def modules():
+    """Group responsibilities by module, independent of request execution order."""
+    spec = json.loads((OUT / "archify/00-modules.json").read_text())
+    names = {node["id"]: node["label"] for node in spec["components"]}
+    f = Figure("00-modules", spec["meta"]["title"], 546)
+    f.rect(24, 82, 912, 66, INK, radius=6)
+    f.text(45, 123, names["engine"], 25, PAPER, bold=True)
+    f.text(
+        914, 122, "Configuration   /   tokenizer   /   shared model", 20, PAPER, "end"
+    )
+    # Plain branches denote composition. There is no sequencing between columns.
+    f.line(174, 174, 786, 174, SLATE)
+    f.line(480, 148, 480, 174, SLATE)
+    groups = [
+        (
+            "scheduler",
+            "Which requests fit?",
+            ICE,
+            BLUE,
+            [
+                ("Request", "Prompt cursor and output IDs"),
+                ("Waiting and running", "Queue and active requests"),
+                ("ScheduleBatch", "Work selected for one step"),
+            ],
+        ),
+        (
+            "runner",
+            "How does a batch run?",
+            MINT,
+            TEAL,
+            [
+                ("ForwardBatch", "Inputs for one model call"),
+                ("Qwen3 and attention", "Weights and backend choice"),
+                ("Sampling", "Logits to output IDs"),
+            ],
+        ),
+        (
+            "manager",
+            "Who owns each slot?",
+            PEACH,
+            RUST,
+            [
+                ("KVCacheAllocator", "Free physical slots"),
+                ("ReqToTokenPool", "Request positions to slots"),
+                ("TokenToKVPool", "Per-layer keys and values"),
+            ],
+        ),
+    ]
+    for i, (key, question, tint, ink, rows) in enumerate(groups):
+        x = 24 + 306 * i
+        mid = x + 150
+        f.line(mid, 174, mid, 196, SLATE)
+        f.rect(x, 196, 300, 260, PAPER, RULE, 6)
+        f.rect(x, 196, 300, 75, tint, radius=5)
+        f.mid(mid, 225, names[key], 21, ink)
+        f.mid(mid, 252, question, 18, INK, False)
+        for j, (label, text) in enumerate(rows):
+            y = 296 + j * 60
+            f.text(x + 18, y, label, 18, INK, bold=True)
+            f.text(x + 18, y + 22, text, 17, SLATE)
+    f.text(27, 500, "Optional", 19, SLATE, bold=True)
+    f.label(348, 494, names["graph"], "Decode replay on CUDA", TEAL)
+    f.label(654, 494, "RadixCache", "Reusable prompt prefixes", RUST)
+    f.export()
+
+
 def draw():
+    modules()
     for name in ["01-engine", "19-ownership", "28-lifecycle"]:
         sequence(name)
     workflows()

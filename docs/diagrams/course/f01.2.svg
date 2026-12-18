@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" width="960" height="322" role="img">
+<title>Which positions exist in each sequence?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Which positions exist in each sequence?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F01.2</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="26" y="114" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Position   [1, 3]</text>
+<rect x="284.0" y="86" width="207.66666666666666" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="387.8333333333333" y="114.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">0</text>
+<rect x="495.66666666666663" y="86" width="207.66666666666666" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="599.5" y="114.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">1</text>
+<rect x="707.3333333333333" y="86" width="207.66666666666666" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="811.1666666666666" y="114.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">2</text>
+<text x="26" y="183" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Length  2</text>
+<rect x="284.0" y="155" width="207.66666666666666" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.8333333333333" y="183.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">0 &lt; 2    yes</text>
+<rect x="495.66666666666663" y="155" width="207.66666666666666" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="599.5" y="183.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">1 &lt; 2    yes</text>
+<rect x="707.3333333333333" y="155" width="207.66666666666666" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="811.1666666666666" y="183.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">2 &lt; 2    × no</text>
+<text x="26" y="236" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Length  3</text>
+<rect x="284.0" y="208" width="207.66666666666666" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.8333333333333" y="236.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">0 &lt; 3    yes</text>
+<rect x="495.66666666666663" y="208" width="207.66666666666666" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="599.5" y="236.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">1 &lt; 3    yes</text>
+<rect x="707.3333333333333" y="208" width="207.66666666666666" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="811.1666666666666" y="236.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">2 &lt; 3    yes</text>
+<text x="26" y="293" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Lengths [2, 1]   ×   positions [1, 3]      →      one Boolean per cell, shape [2, 3]</text>
+</g>
+</svg>

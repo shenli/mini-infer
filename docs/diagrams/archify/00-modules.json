@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "mini-infer modules for continuous batching",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1020,
+      582
+    ],
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Engine API"
+        },
+        "backend": {
+          "label": "Engine modules"
+        },
+        "database": {
+          "label": "Request and cache state"
+        }
+      }
+    },
+    "repository": {
+      "url": "https://github.com/shenli/mini-infer",
+      "revision": "d0f6e7e1062b7ef6359393c547a81857f0b7e1be"
+    }
+  },
+  "components": [
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "Scheduler",
+      "sublabel": "Admission and budgets",
+      "pos": [
+        26,
+        32
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/scheduler/scheduler.py"
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "frontend",
+      "label": "Engine",
+      "sublabel": "Public API and configuration",
+      "pos": [
+        396,
+        32
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/engine.py"
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "database",
+      "label": "PagedKVCacheManager",
+      "sublabel": "Slot ownership and reuse",
+      "pos": [
+        766,
+        32
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/kv_cache/manager.py"
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "type": "database",
+      "label": "Request",
+      "sublabel": "Prompt cursor and output IDs",
+      "pos": [
+        26,
+        228
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/scheduler/request.py"
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "ModelRunner",
+      "sublabel": "Batch construction and sampling",
+      "pos": [
+        396,
+        228
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/model_runner.py"
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "backend",
+      "label": "CUDAGraphManager",
+      "sublabel": "Optional decode replay",
+      "pos": [
+        26,
+        424
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/cuda_graph_runner.py"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Qwen3",
+      "sublabel": "Weights and transformer layers",
+      "pos": [
+        396,
+        424
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/models/qwen3.py"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "database",
+      "label": "TokenToKVPool",
+      "sublabel": "Per-layer keys and values",
+      "pos": [
+        766,
+        228
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/kv_cache/memory_pool.py"
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "type": "backend",
+      "label": "Attention backends",
+      "sublabel": "PyTorch or FlashInfer",
+      "pos": [
+        766,
+        424
+      ],
+      "size": [
+        228,
+        78
+      ],
+      "sources": [
+        {
+          "path": "mini_infer/attention/context.py"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "engine",
+      "to": "scheduler",
+      "label": "owns"
+    },
+    {
+      "from": "scheduler",
+      "to": "requests",
+      "label": "queues",
+      "labelDy": 70
+    },
+    {
+      "from": "engine",
+      "to": "manager",
+      "label": "owns"
+    },
+    {
+      "from": "engine",
+      "to": "runner",
+      "label": "owns",
+      "labelDy": 70
+    },
+    {
+      "from": "manager",
+      "to": "pool",
+      "label": "owns",
+      "labelDy": 70
+    },
+    {
+      "from": "runner",
+      "to": "model",
+      "label": "uses",
+      "labelDy": 70
+    },
+    {
+      "from": "runner",
+      "to": "graph",
+      "label": "optional",
+      "variant": "dashed"
+    },
+    {
+      "from": "model",
+      "to": "attention",
+      "label": "via context"
+    },
+    {
+      "from": "attention",
+      "to": "pool",
+      "label": "reads KV"
+    }
+  ]
+}

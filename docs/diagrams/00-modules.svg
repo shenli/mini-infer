@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 546" width="960" height="546" role="img">
+<title>mini-infer modules for continuous batching</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">mini-infer modules for continuous batching</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 00</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="82" width="912" height="66" rx="6" fill="#152f43" stroke="none"/>
+<text x="45" y="123" font-size="25" text-anchor="start" font-weight="700" fill="#fff">Engine</text>
+<text x="914" y="122" font-size="20" text-anchor="end" font-weight="400" fill="#fff">Configuration   /   tokenizer   /   shared model</text>
+<path d="M174 174L786 174" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M480 148L480 174" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M174 174L174 196" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="196" width="300" height="260" rx="6" fill="#fff" stroke="#c7d4de"/>
+<rect x="24" y="196" width="300" height="75" rx="5" fill="#e2edfd" stroke="none"/>
+<text x="174" y="225" font-size="21" text-anchor="middle" font-weight="700" fill="#2058a0">Scheduler</text>
+<text x="174" y="252" font-size="18" text-anchor="middle" font-weight="400" fill="#152f43">Which requests fit?</text>
+<text x="42" y="296" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Request</text>
+<text x="42" y="318" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Prompt cursor and output IDs</text>
+<text x="42" y="356" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Waiting and running</text>
+<text x="42" y="378" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Queue and active requests</text>
+<text x="42" y="416" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">ScheduleBatch</text>
+<text x="42" y="438" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Work selected for one step</text>
+<path d="M480 174L480 196" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="330" y="196" width="300" height="260" rx="6" fill="#fff" stroke="#c7d4de"/>
+<rect x="330" y="196" width="300" height="75" rx="5" fill="#d5f2e8" stroke="none"/>
+<text x="480" y="225" font-size="21" text-anchor="middle" font-weight="700" fill="#006954">ModelRunner</text>
+<text x="480" y="252" font-size="18" text-anchor="middle" font-weight="400" fill="#152f43">How does a batch run?</text>
+<text x="348" y="296" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">ForwardBatch</text>
+<text x="348" y="318" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Inputs for one model call</text>
+<text x="348" y="356" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Qwen3 and attention</text>
+<text x="348" y="378" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Weights and backend choice</text>
+<text x="348" y="416" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Sampling</text>
+<text x="348" y="438" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Logits to output IDs</text>
+<path d="M786 174L786 196" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="636" y="196" width="300" height="260" rx="6" fill="#fff" stroke="#c7d4de"/>
+<rect x="636" y="196" width="300" height="75" rx="5" fill="#ffead9" stroke="none"/>
+<text x="786" y="225" font-size="21" text-anchor="middle" font-weight="700" fill="#a63b13">PagedKVCacheManager</text>
+<text x="786" y="252" font-size="18" text-anchor="middle" font-weight="400" fill="#152f43">Who owns each slot?</text>
+<text x="654" y="296" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">KVCacheAllocator</text>
+<text x="654" y="318" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Free physical slots</text>
+<text x="654" y="356" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">ReqToTokenPool</text>
+<text x="654" y="378" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Request positions to slots</text>
+<text x="654" y="416" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">TokenToKVPool</text>
+<text x="654" y="438" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Per-layer keys and values</text>
+<text x="27" y="500" font-size="19" text-anchor="start" font-weight="700" fill="#50657a">Optional</text>
+<text x="348" y="494" font-size="20" text-anchor="start" font-weight="700" fill="#006954">CUDAGraphManager</text>
+<text x="348" y="519" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Decode replay on CUDA</text>
+<text x="654" y="494" font-size="20" text-anchor="start" font-weight="700" fill="#a63b13">RadixCache</text>
+<text x="654" y="519" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Reusable prompt prefixes</text>
+</g>
+</svg>

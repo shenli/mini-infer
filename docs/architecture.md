@@ -1,14 +1,26 @@
 # Inside the inference engine
 
+[![Engine owns the scheduler, model runner and paged KV cache manager. The scheduler tracks requests, the runner executes model batches and the cache manager owns token storage.](diagrams/00-modules.svg)](diagrams/archify/00-modules.svg)
+
+*The three branches group responsibilities within one process. This view shows continuous batching with paged storage. [Explore the module dependencies](diagrams/archify/00-modules.svg).*
+
+[Engine](../mini_infer/engine.py) loads the tokenizer and Qwen3 weights once. The most useful distinction when reading the code is **which state each module owns**.
+
+- [Scheduler](../mini_infer/scheduler/scheduler.py) keeps the waiting queue and running requests. It decides how much new work fits in a step. It can budget four tokens without knowing their physical addresses.
+- [ModelRunner](../mini_infer/model_runner.py) builds the tensors for each model call, prepares the [attention context](../mini_infer/attention/context.py) and [samples](../mini_infer/sampling.py) the eligible output rows. It can use a [CUDA Graph](../mini_infer/cuda_graph_runner.py) for compatible decode batches.
+- [PagedKVCacheManager](../mini_infer/kv_cache/manager.py) owns the [slot allocator](../mini_infer/kv_cache/allocator.py), the [request-to-slot map](../mini_infer/kv_cache/request_pool.py) and the [key and value tensors](../mini_infer/kv_cache/memory_pool.py). The optional [radix tree](../mini_infer/kv_cache/radix_cache.py) lets requests reuse computed prefixes.
+
+The runner uses the storage that the cache manager owns. For example, the runner prepares a write to slot 5. The manager decides when another request may reuse it. The [default configuration](../mini_infer/config.py) uses contiguous caches and leaves out the paged manager.
+
+[Step walkthrough](#what-a-step-does) · [Attention and memory](#how-attention-keeps-a-and-b-separate) · [Sampling](#why-only-a-gets-a-token) · [Cleanup](#where-the-memory-goes-when-a-request-finishes) · [GPU execution](#what-changes-on-a-gpu) · [Configuration](#finding-the-active-path)
+
+## What a step does
+
 Two requests share a model. **A** is streaming an answer. **B** arrives with a seven-token prompt. In the next call to `Engine.step()`, A gets another output token, B reaches the fifth token of its prompt, and the engine returns `[]`.
 
 Two details explain the result. The engine reports **completions** separately from **progress**, and it charges the step’s budget only for **new work**. We can follow both decisions in a [runnable CPU trace](#why-b-covers-five-prompt-tokens-with-three-new-inputs).
 
-[Attention and memory](#how-attention-keeps-a-and-b-separate) · [Sampling](#why-only-a-gets-a-token) · [Cleanup](#where-the-memory-goes-when-a-request-finishes) · [GPU execution](#what-changes-on-a-gpu) · [Configuration](#finding-the-active-path)
-
-## What a step does
-
-mini-infer runs synchronously on one device. [Engine](../mini_infer/engine.py) loads the tokenizer and Qwen3 weights once. The caller chooses how to drive generation.
+mini-infer runs synchronously on one device. The caller chooses how to drive generation.
 
 - **Fixed batch.** `generate()` and `generate_batch()` run a loop to completion and return the continuation text. The prompts must have equal token counts. The loop can recompute the full history or keep a local contiguous or preallocated cache.
 - **Continuous batching.** `add_request()` returns a mutable [Request](../mini_infer/scheduler/request.py). The caller drives the loop with `step()` and can add work between steps. Read `request.output_ids` to stream predictions. **A step returns only the requests that finished during that step.** Both A and B are still running.
@@ -55,7 +67,7 @@ Before the first printed step, a previous request has left the keys and values (
 
 **Admission.** The [scheduler](../mini_infer/scheduler/scheduler.py) takes waiting requests in arrival order. It checks the running request limit and, for paged storage, whether the prompts plus their maximum allowed outputs fit. A and B count for `(2 + 4) + (7 + 4) = 17` positions against a capacity of 32. This is a conservative admission check. The allocator has yet to assign any new slots to B.
 
-**Reuse.** The [KV manager](../mini_infer/kv_cache/manager.py) finds B’s first two IDs in the [prefix tree](../mini_infer/kv_cache/radix_cache.py). It pins their slots against eviction and starts B’s prompt cursor at 2. Even a complete prompt match leaves the final ID to run through the model. The tree stores KV, and the engine needs the model’s scores for the first prediction.
+**Reuse.** The [KV manager](../mini_infer/kv_cache/manager.py) finds B’s first two IDs in the [prefix tree](../mini_infer/kv_cache/radix_cache.py). It pins their slots against eviction and starts B’s prompt cursor at 2. Even a complete prompt match leaves the final ID to run through the model. The tree indexes slots containing keys and values. The model still has to compute scores for the first prediction.
 
 **Work budget.** Reading a new prompt is *prefill*. Feeding a prediction back into the model is *decode*. The scheduler budgets one of the four new input positions for A’s decode. B can use the remaining three, so its cursor reaches **2 + 3 = 5**. The manager checks that four physical slots are available, evicting idle prefixes if necessary.
 
@@ -133,4 +145,4 @@ The [default configuration](../mini_infer/config.py) uses contiguous storage, gr
 2. **Can the work share one call?** With `enable_mixed_batch` and both task types present, the runner packs them together. Otherwise it processes decode first, then prefill. Packed prefill can combine different prompt lengths. Grouped execution separates incompatible lengths.
 3. **How does pure decode run?** A paged attention backend takes priority over padding. Otherwise the runner pads histories or groups equal lengths. For paged CUDA decode it checks [graph eligibility](diagrams/archify/25-buckets.svg) before reserving slots. An unsupported batch size runs eagerly.
 
-[Supported combinations and failure handling](limitations.md) · [Five-step trace](tutorial/11-integration-and-tradeoffs.md) · [Diagram index](diagrams/index.md)
+[Supported combinations and failure handling](limitations.md) · [Five-step trace](tutorial/part-06-synthesis/chapter-22-request-lifecycle.md) · [Diagram index](diagrams/index.md)

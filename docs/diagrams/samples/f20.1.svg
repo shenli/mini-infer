@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img">
+<title>When does a faster launch help?</title>
+<defs><pattern id="past" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e4f4ec"/><path d="M0 9L9 0" stroke="#afdac8"/></pattern></defs>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">When does a faster launch help?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F20.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<path d="M196 108L196 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="196" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">0</text>
+<path d="M280 108L280 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="280" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">2</text>
+<path d="M364 108L364 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="364" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">4</text>
+<path d="M448 108L448 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="448" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">6</text>
+<path d="M532 108L532 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="532" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">8</text>
+<path d="M616 108L616 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="616" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">10</text>
+<path d="M700 108L700 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="700" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">12</text>
+<path d="M784 108L784 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="784" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">14</text>
+<path d="M868 108L868 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="868" y="96" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">16</text>
+<text x="25" y="129" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">CPU submits</text>
+<path d="M196 107L196 139" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(196 139) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<path d="M406 107L406 139" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(406 139) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<path d="M616 107L616 139" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(616 139) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<path d="M826 107L826 139" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(826 139) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<text x="25" y="182" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">GPU eager</text>
+<rect x="196" y="157" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="237.0" y="182.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K1</text>
+<text x="342" y="182" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">idle 3</text>
+<rect x="406" y="157" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="447.0" y="182.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K2</text>
+<text x="552" y="182" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">idle 3</text>
+<rect x="616" y="157" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="657.0" y="182.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K3</text>
+<text x="762" y="182" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">idle 3</text>
+<rect x="826" y="157" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="867.0" y="182.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K4</text>
+<text x="25" y="251" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">CPU submits</text>
+<path d="M196 229L196 261" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(196 261) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<text x="211" y="251" font-size="18" text-anchor="start" font-weight="700" fill="#2058a0">One graph launch</text>
+<text x="25" y="304" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">GPU replay</text>
+<rect x="196" y="279" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="237.0" y="304.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K1</text>
+<rect x="280" y="279" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="321.0" y="304.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K2</text>
+<rect x="364" y="279" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="405.0" y="304.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K3</text>
+<rect x="448" y="279" width="82" height="38" rx="3" fill="#ede7fc" stroke="none"/>
+<text x="489.0" y="304.46" font-size="19" text-anchor="middle" font-weight="700" fill="#60369e">K4</text>
+<text x="25" y="363" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Illustrative µs. Each kernel takes 2 µs. Setup and launch time excluded.</text>
+</g>
+</svg>

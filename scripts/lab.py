@@ -8,8 +8,14 @@ from pathlib import Path
 
 
 def run(number):
-    chapter = next(Path("docs/tutorial").glob(f"{number:02}-*.md"))
-    lab = chapter.read_text().split(f"## Lab {number:02} · ", 1)[1]
+    # Lab IDs stay fixed even when the reading order changes.
+    heading = f"## Lab {number:02} · "
+    chapters = Path("docs/tutorial").glob("part-*/chapter-*.md")
+    (lab,) = (
+        text.split(heading, 1)[1].split("\n## ", 1)[0]
+        for path in chapters
+        if heading in (text := path.read_text())
+    )
     print(f"\n{number:02} · {lab.splitlines()[0]}", flush=True)
     if number == 11:
         args = ["-m", "examples.trace_request"]

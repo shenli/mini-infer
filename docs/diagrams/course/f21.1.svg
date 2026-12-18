@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" width="960" height="322" role="img">
+<title>How many times does a layer call the cache?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">How many times does a layer call the cache?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F21.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="338" y="98" font-size="20" text-anchor="middle" font-weight="700" fill="#152f43">One request at a time</text>
+<text x="726" y="98" font-size="20" text-anchor="middle" font-weight="700" fill="#152f43">All four rows together</text>
+<text x="26" y="151" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Layer 0</text>
+<rect x="155.0" y="123" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="198.875" y="151.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<rect x="246.75" y="123" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="290.625" y="151.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">18</text>
+<rect x="338.5" y="123" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="382.375" y="151.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">24</text>
+<rect x="430.25" y="123" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="474.125" y="151.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">40</text>
+<rect x="554.0" y="123" width="363.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="735.5" y="151.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">[ 4, 18, 24, 40 ]</text>
+<text x="26" y="203" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Layer 1</text>
+<rect x="155.0" y="175" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="198.875" y="203.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<rect x="246.75" y="175" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="290.625" y="203.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">18</text>
+<rect x="338.5" y="175" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="382.375" y="203.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">24</text>
+<rect x="430.25" y="175" width="87.75" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="474.125" y="203.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">40</text>
+<rect x="554.0" y="175" width="363.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="735.5" y="203.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">[ 4, 18, 24, 40 ]</text>
+<text x="338" y="260" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">8 logical updates</text>
+<text x="726" y="260" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">2 logical updates</text>
+<text x="26" y="300" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Numbers are slot IDs. Each update writes both K and V for one layer.</text>
+</g>
+</svg>

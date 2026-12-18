@@ -44,3 +44,39 @@ th { background: #daf1eb; }
   nav li { padding: .39em; }
   a { text-decoration: none; }
 }
+.illustrated summary { font: 600 1rem/1.5 system-ui, sans-serif; color: #096257; cursor: pointer; }
+@media screen and (max-width: 46rem) {
+  .illustrated p:has(img) { overflow-x: auto; }
+  .illustrated p:has(img)::before { content: "Scroll sideways to read the whole figure"; font: .85rem system-ui, sans-serif; color: #395674; }
+  .illustrated img { min-width: 44rem; }
+}
+@media print {
+  .illustrated table { break-inside: avoid; }
+  .illustrated table:has(+ p > em:only-child) { break-after: avoid; }
+  .illustrated section { break-before: page; }
+  .illustrated section pre { break-inside: auto; font-size: 9pt; line-height: 1.21; }
+  .illustrated pre code { white-space: pre-wrap; }
+  .illustrated h3, .illustrated summary { break-after: avoid; }
+}
+.back { margin: 0 0 1.3rem; font: .85rem system-ui, sans-serif; }
+.illustrated h3 { color: #244967; }
+.illustrated p:has(img) + p { break-inside: avoid; }
+.illustrated p code, .illustrated li code { color: #184b66; }
+@media print {
+  .back { display: none; }
+  .course nav { font-size: 10pt; line-height: 1.22; }
+  .course nav li { padding: .32em 0; }
+  .course header { padding-top: 0; }
+  .course header h1 { font-size: 22pt; }
+  .course .subtitle { font-size: 14pt; }
+  .illustrated .sourceCode { break-inside: avoid; }
+  .illustrated pre > code.sourceCode > span { white-space: pre-wrap; }
+}
+
+@media print {
+  .illustrated details { break-inside: avoid; }
+  .illustrated p:has(+ details), .illustrated ol:has(+ details),
+  .illustrated details:has(+ p) { break-after: avoid; }
+  .illustrated p:has(+ div.sourceCode) { break-after: avoid; }
+  .illustrated p:has(+ pre) { break-after: avoid; }
+}
