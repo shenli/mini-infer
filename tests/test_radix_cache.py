@@ -2,6 +2,7 @@ import pytest
 
 from mini_infer.kv_cache.radix_cache import RadixCache, _common_prefix_len
 
+
 @pytest.mark.parametrize(
     "a,b,expected",
     [
@@ -474,7 +475,7 @@ def test_evict_shared_prefix():
         [7, 3, 20, 9],
     )
 
-    b = cache.insert(
+    cache.insert(
         [10, 11, 14, 15],
         [7, 3, 25, 26],
     )

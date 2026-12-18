@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 325" width="960" height="325" role="img">
+<title>Inside one Qwen3 decoder layer</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Inside one Qwen3 decoder layer</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 02</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28" y="93" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">Token IDs   →   Embedding</text>
+<text x="932" y="93" font-size="18" text-anchor="end" font-weight="700" fill="#2058a0">After layer 28   →   RMSNorm   →   LM head   →   Logits</text>
+<circle cx="65" cy="210" r="23" fill="#152f43"/>
+<text x="65" y="217" font-size="21" text-anchor="middle" font-weight="700" fill="#fff">x</text>
+<text x="65" y="258" font-size="17" text-anchor="middle" font-weight="700" fill="#152f43">Input</text>
+<circle cx="478" cy="210" r="23" fill="#152f43"/>
+<text x="478" y="217" font-size="21" text-anchor="middle" font-weight="700" fill="#fff">y</text>
+<text x="478" y="258" font-size="17" text-anchor="middle" font-weight="700" fill="#152f43">Residual</text>
+<circle cx="892" cy="210" r="23" fill="#152f43"/>
+<text x="892" y="217" font-size="21" text-anchor="middle" font-weight="700" fill="#fff">z</text>
+<text x="892" y="258" font-size="17" text-anchor="middle" font-weight="700" fill="#152f43">Output</text>
+<path d="M77 191V140H466V190" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(466 190) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="273" y="131" font-size="16" text-anchor="middle" font-weight="400" fill="#006954">skip connection</text>
+<path d="M88 210L151 210" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(151 210) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<path d="M380 210L454 210" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(454 210) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="151" y="172" width="229" height="76" rx="5" fill="#e2edfd" stroke="none"/>
+<text x="266" y="201" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">Self-attention</text>
+<text x="266" y="228" font-size="17" text-anchor="middle" font-weight="400" fill="#2058a0">Q/K norm · RoPE · GQA</text>
+<text x="120" y="196" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">norm</text>
+<text x="449" y="176" font-size="22" text-anchor="middle" font-weight="700" fill="#006954">+</text>
+<path d="M490 191V140H879V190" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(879 190) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="686" y="131" font-size="16" text-anchor="middle" font-weight="400" fill="#006954">skip connection</text>
+<path d="M501 210L564 210" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(564 210) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<path d="M793 210L867 210" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(867 210) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="564" y="172" width="229" height="76" rx="5" fill="#e2edfd" stroke="none"/>
+<text x="679" y="201" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">Feed-forward</text>
+<text x="679" y="228" font-size="17" text-anchor="middle" font-weight="400" fill="#2058a0">SwiGLU · projection</text>
+<text x="533" y="196" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">norm</text>
+<text x="862" y="176" font-size="22" text-anchor="middle" font-weight="700" fill="#006954">+</text>
+<text x="480" y="300" font-size="19" text-anchor="middle" font-weight="400" fill="#50657a">Both additions preserve the hidden width of 1,024.</text>
+</g>
+</svg>

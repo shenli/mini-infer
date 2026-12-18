@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" width="960" height="318" role="img">
+<title>A four-token budget protects ongoing decode</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">A four-token budget protects ongoing decode</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 20</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<path d="M167 115v-9H649v9" stroke="#50657a" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="408.0" y="98" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Four query positions per step</text>
+<text x="28" y="152" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Step 1</text>
+<rect x="167" y="125" width="116" height="43" rx="3" fill="#ffead9" stroke="none"/>
+<text x="225.0" y="152.62" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">A decode</text>
+<rect x="289" y="125" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="347.0" y="152.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B0</text>
+<rect x="411" y="125" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="469.0" y="152.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B1</text>
+<rect x="533" y="125" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="591.0" y="152.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B2</text>
+<path d="M657 147L709 147" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(709 147) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="727" y="138" font-size="20" text-anchor="start" font-weight="700" fill="#50657a">3 of 7</text>
+<text x="727" y="163" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">B waits</text>
+<text x="28" y="211" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Step 2</text>
+<rect x="167" y="184" width="116" height="43" rx="3" fill="#ffead9" stroke="none"/>
+<text x="225.0" y="211.62" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">A decode</text>
+<rect x="289" y="184" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="347.0" y="211.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B3</text>
+<rect x="411" y="184" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="469.0" y="211.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B4</text>
+<rect x="533" y="184" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="591.0" y="211.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B5</text>
+<path d="M657 206L709 206" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(709 206) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="727" y="197" font-size="20" text-anchor="start" font-weight="700" fill="#50657a">6 of 7</text>
+<text x="727" y="222" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">B waits</text>
+<text x="28" y="270" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Step 3</text>
+<rect x="167" y="243" width="116" height="43" rx="3" fill="#ffead9" stroke="none"/>
+<text x="225.0" y="270.62" font-size="18" text-anchor="middle" font-weight="700" fill="#a63b13">A decode</text>
+<rect x="289" y="243" width="116" height="43" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="347.0" y="270.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B6</text>
+<rect x="411" y="243" width="116" height="43" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="469.0" y="270.62" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">spare</text>
+<rect x="533" y="243" width="116" height="43" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="591.0" y="270.62" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">spare</text>
+<path d="M657 265L709 265" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(709 265) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="727" y="256" font-size="20" text-anchor="start" font-weight="700" fill="#006954">7 of 7</text>
+<text x="727" y="281" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">B can sample</text>
+</g>
+</svg>

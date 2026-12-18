@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img">
+<title>Two histories share a dense attention call</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Two histories share a dense attention call</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 14</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="247" y="102" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Key 0</text>
+<rect x="192" y="120" width="111" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="247.5" y="148.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">past</text>
+<rect x="192" y="183" width="111" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="247.5" y="211.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">past</text>
+<text x="364" y="102" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Key 1</text>
+<rect x="309" y="120" width="111" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="364.5" y="148.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">new</text>
+<rect x="309" y="183" width="111" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="364.5" y="211.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">past</text>
+<text x="481" y="102" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Key 2</text>
+<rect x="426" y="120" width="111" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="481.5" y="148.8" font-size="20" text-anchor="middle" font-weight="700" fill="#50657a">mask</text>
+<rect x="426" y="183" width="111" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="481.5" y="211.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">past</text>
+<text x="598" y="102" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Key 3</text>
+<rect x="543" y="120" width="111" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="598.5" y="148.8" font-size="20" text-anchor="middle" font-weight="700" fill="#50657a">mask</text>
+<rect x="543" y="183" width="111" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="598.5" y="211.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">new</text>
+<text x="26" y="148" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">A · query 1</text>
+<text x="700" y="148" font-size="18" text-anchor="start" font-weight="700" fill="#006954">2 visible keys</text>
+<text x="26" y="211" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">B · query 3</text>
+<text x="700" y="211" font-size="18" text-anchor="start" font-weight="700" fill="#006954">4 visible keys</text>
+</g>
+</svg>

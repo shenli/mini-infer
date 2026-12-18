@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Three ways to read paged history",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "KV data"
+        },
+        "backend": {
+          "label": "Operation"
+        },
+        "frontend": {
+          "label": "Input / output"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "pad",
+      "label": "Padded"
+    },
+    {
+      "id": "input",
+      "label": "Metadata"
+    },
+    {
+      "id": "native",
+      "label": "FlashInfer"
+    },
+    {
+      "id": "ref",
+      "label": "Reference"
+    }
+  ],
+  "mainPath": [
+    "slots",
+    "backend",
+    "indices",
+    "kernel",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "slots",
+      "lane": "input",
+      "col": 0,
+      "label": "Slot map",
+      "sublabel": "A [3, 1, 5]   B [4, 0]",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "backend",
+      "lane": "input",
+      "col": 1,
+      "label": "Decode backend",
+      "sublabel": "choose one path",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "indices",
+      "lane": "native",
+      "col": 2,
+      "label": "Page indices",
+      "sublabel": "offsets [0, 3, 5]",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "kernel",
+      "lane": "native",
+      "col": 3,
+      "label": "Paged kernel",
+      "sublabel": "read KV directly",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "result",
+      "lane": "native",
+      "col": 4,
+      "label": "Attention",
+      "sublabel": "one result per row",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "slice",
+      "lane": "ref",
+      "col": 2,
+      "label": "Slice by request",
+      "sublabel": "lengths 3 and 2",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "gather",
+      "lane": "ref",
+      "col": 3,
+      "label": "Gather each row",
+      "sublabel": "two dense tensors",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "refout",
+      "lane": "ref",
+      "col": 4,
+      "label": "PyTorch",
+      "sublabel": "separate calls",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "dense",
+      "lane": "pad",
+      "col": 2,
+      "label": "Pad to 3",
+      "sublabel": "mask B’s last cell",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "padded",
+      "lane": "pad",
+      "col": 3,
+      "label": "Gather batch",
+      "sublabel": "one dense tensor",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "padout",
+      "lane": "pad",
+      "col": 4,
+      "label": "PyTorch",
+      "sublabel": "batched call",
+      "type": "frontend",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "slots-backend",
+      "from": "slots",
+      "to": "backend",
+      "label": "plan",
+      "variant": "default"
+    },
+    {
+      "id": "backend-indices",
+      "from": "backend",
+      "to": "indices",
+      "label": "native",
+      "variant": "emphasis"
+    },
+    {
+      "id": "indices-kernel",
+      "from": "indices",
+      "to": "kernel",
+      "label": "index",
+      "variant": "default"
+    },
+    {
+      "id": "kernel-result",
+      "from": "kernel",
+      "to": "result",
+      "label": "reduce",
+      "variant": "default"
+    },
+    {
+      "id": "backend-slice",
+      "from": "backend",
+      "to": "slice",
+      "label": "reference",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "slice-gather",
+      "from": "slice",
+      "to": "gather",
+      "label": "copy",
+      "variant": "default"
+    },
+    {
+      "id": "gather-refout",
+      "from": "gather",
+      "to": "refout",
+      "label": "attend",
+      "variant": "default"
+    },
+    {
+      "id": "backend-dense",
+      "from": "backend",
+      "to": "dense",
+      "label": "dense",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "dense-padded",
+      "from": "dense",
+      "to": "padded",
+      "label": "copy",
+      "variant": "default"
+    },
+    {
+      "id": "padded-padout",
+      "from": "padded",
+      "to": "padout",
+      "label": "attend",
+      "variant": "default"
+    }
+  ]
+}

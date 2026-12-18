@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which row should produce a token?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Input / output"
+        },
+        "database": {
+          "label": "Stored data"
+        },
+        "backend": {
+          "label": "Operation"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "top",
+      "label": "Generate"
+    },
+    {
+      "id": "base",
+      "label": "One call"
+    },
+    {
+      "id": "bottom",
+      "label": "Keep reading"
+    }
+  ],
+  "mainPath": [
+    "in0",
+    "in1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "lane": "base",
+      "col": 0,
+      "label": "Packed batch",
+      "sublabel": "17, 7, 8, 9",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "in1",
+      "lane": "base",
+      "col": 1,
+      "label": "Query offsets",
+      "sublabel": "0, 1, 4",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a0",
+      "lane": "top",
+      "col": 1,
+      "label": "Decode A",
+      "sublabel": "position 2",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a1",
+      "lane": "top",
+      "col": 2,
+      "label": "Read 3 keys",
+      "sublabel": "write slot 5",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a2",
+      "lane": "top",
+      "col": 3,
+      "label": "Sample row 0",
+      "sublabel": "one new token",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "b0",
+      "lane": "bottom",
+      "col": 1,
+      "label": "Partial prompt B",
+      "sublabel": "positions 0 to 2",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b1",
+      "lane": "bottom",
+      "col": 2,
+      "label": "Read B only",
+      "sublabel": "write 4, 0, 6",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b2",
+      "lane": "bottom",
+      "col": 3,
+      "label": "Drop row 3",
+      "sublabel": "advance cursor",
+      "type": "frontend",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "in0-in1",
+      "from": "in0",
+      "to": "in1",
+      "label": "split",
+      "variant": "default"
+    },
+    {
+      "id": "in1-a0",
+      "from": "in1",
+      "to": "a0",
+      "label": "row 0",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a0-a1",
+      "from": "a0",
+      "to": "a1",
+      "label": "attend",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a1-a2",
+      "from": "a1",
+      "to": "a2",
+      "label": "select",
+      "variant": "emphasis"
+    },
+    {
+      "id": "in1-b0",
+      "from": "in1",
+      "to": "b0",
+      "label": "rows 1–3",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "b0-b1",
+      "from": "b0",
+      "to": "b1",
+      "label": "attend",
+      "variant": "default"
+    },
+    {
+      "id": "b1-b2",
+      "from": "b1",
+      "to": "b2",
+      "label": "select",
+      "variant": "default"
+    }
+  ]
+}

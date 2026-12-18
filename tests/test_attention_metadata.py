@@ -1,9 +1,9 @@
 import torch
 
-from mini_infer.kv_cache import TokenToKVPool
 from mini_infer.attention.metadata import (
     PagedAttentionMetadata,
 )
+from mini_infer.kv_cache import TokenToKVPool
 
 
 def test_paged_attention_metadata():

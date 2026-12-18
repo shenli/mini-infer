@@ -1,16 +1,23 @@
-import torch
 import warnings
 
-from mini_infer.config import ModelConfig
+import torch
+
 from mini_infer.attention.metadata import (
-    PagedAttentionMetadata,
     PackedPrefillMetadata,
+    PagedAttentionMetadata,
 )
+from mini_infer.config import ModelConfig
 from mini_infer.kv_cache.memory_pool import (
     TokenToKVPool,
 )
 
+
 class FlashInferAttentionBackend:
+    """Plan page indices once per forward and run on NHD pool views per layer.
+
+    A graph runner owns its own workspace and persistent index buffers.
+    Planning is host work and must finish before capture or replay.
+    """
 
     def __init__(
         self,
@@ -186,6 +193,10 @@ class FlashInferPackedPrefillBackend:
         device: torch.device | str,
         dtype: torch.dtype,
     ):
+        if torch.device(device).type != "cuda":
+            raise ValueError("FlashInfer requires CUDA")
+        if dtype not in (torch.float16, torch.bfloat16):
+            raise ValueError("Expected FP16 or BF16")
         import flashinfer
 
         self.config = config

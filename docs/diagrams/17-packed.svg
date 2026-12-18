@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="960" height="370" role="img">
+<title>Two prompts, two independent attention masks</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Two prompts, two independent attention masks</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 17</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="63" y="143" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">0</text>
+<text x="152" y="143" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">5</text>
+<text x="247" y="143" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">0</text>
+<text x="336" y="143" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">3</text>
+<text x="470" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">5</text>
+<rect x="446" y="119" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="471" cy="137" r="4" fill="#fff"/>
+<rect x="503" y="119" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="560" y="119" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="617" y="119" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="674" y="119" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<text x="63" y="185" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">1</text>
+<text x="152" y="185" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">8</text>
+<text x="247" y="185" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">1</text>
+<text x="336" y="185" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">1</text>
+<text x="527" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">8</text>
+<rect x="446" y="161" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="471" cy="179" r="4" fill="#fff"/>
+<rect x="503" y="161" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="528" cy="179" r="4" fill="#fff"/>
+<rect x="560" y="161" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="617" y="161" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="674" y="161" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<text x="63" y="227" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">2</text>
+<text x="152" y="227" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">3</text>
+<text x="247" y="227" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">2</text>
+<text x="336" y="227" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">5</text>
+<text x="584" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">3</text>
+<rect x="446" y="203" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="471" cy="221" r="4" fill="#fff"/>
+<rect x="503" y="203" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="528" cy="221" r="4" fill="#fff"/>
+<rect x="560" y="203" width="50" height="36" rx="2" fill="#006954" stroke="none"/>
+<circle cx="585" cy="221" r="4" fill="#fff"/>
+<rect x="617" y="203" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="674" y="203" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<path d="M737 221L783 221" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(783 221) rotate(0)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="798" y="227" font-size="19" text-anchor="start" font-weight="700" fill="#006954">A logits</text>
+<text x="63" y="269" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">3</text>
+<text x="152" y="269" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">7</text>
+<text x="247" y="269" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">0</text>
+<text x="336" y="269" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">4</text>
+<text x="641" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">7</text>
+<rect x="446" y="245" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="503" y="245" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="560" y="245" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="617" y="245" width="50" height="36" rx="2" fill="#2058a0" stroke="none"/>
+<circle cx="642" cy="263" r="4" fill="#fff"/>
+<rect x="674" y="245" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<text x="63" y="311" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">4</text>
+<text x="152" y="311" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">9</text>
+<text x="247" y="311" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">1</text>
+<text x="336" y="311" font-size="19" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#152f43">0</text>
+<text x="698" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">9</text>
+<rect x="446" y="287" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="503" y="287" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="560" y="287" width="50" height="36" rx="2" fill="#edf2f5" stroke="none"/>
+<rect x="617" y="287" width="50" height="36" rx="2" fill="#2058a0" stroke="none"/>
+<circle cx="642" cy="305" r="4" fill="#fff"/>
+<rect x="674" y="287" width="50" height="36" rx="2" fill="#2058a0" stroke="none"/>
+<circle cx="699" cy="305" r="4" fill="#fff"/>
+<path d="M737 305L783 305" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(783 305) rotate(0)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<text x="798" y="311" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">B logits</text>
+<text x="63" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Row</text>
+<text x="152" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">ID</text>
+<text x="247" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Position</text>
+<text x="336" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Slot</text>
+<path d="M25 242L926 242" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28" y="349" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Columns show input IDs. Each dot marks a visible key. Position resets at row 3.</text>
+</g>
+</svg>

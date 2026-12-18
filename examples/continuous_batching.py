@@ -4,7 +4,6 @@ from mini_infer.config import EngineConfig
 from mini_infer.engine import Engine
 from mini_infer.sampling import SamplingParams
 
-
 device = (
     "cuda"
     if torch.cuda.is_available()

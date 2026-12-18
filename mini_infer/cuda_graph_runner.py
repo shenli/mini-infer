@@ -1,4 +1,5 @@
 import time
+
 import torch
 
 from mini_infer.attention.context import (
@@ -19,6 +20,11 @@ from mini_infer.models.qwen3 import (
 
 
 class CUDAGraphRunner:
+    """Capture one fixed-size decode forward against shared weights and pool.
+
+    Copy dynamic values into persistent buffers before replay. Returned logits
+    alias reusable storage. Clone them before replaying this bucket again.
+    """
 
     def __init__(
         self,

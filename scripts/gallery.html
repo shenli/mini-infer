@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mini-infer · Visual guide</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; color:#152f43; background:#f5f6f4; font:16px/1.48 system-ui,sans-serif }
+header { color:white; background:#132f43; border-bottom:4px solid #0d816b }
+section,main { max-width:1360px; margin:auto; padding:2.4rem 4vw }
+section { display:flex; gap:1rem; align-items:end; justify-content:space-between; flex-wrap:wrap }
+h1 { margin:.32rem 0; font:normal clamp(2rem,4vw,3.6rem)/1.12 Georgia,serif }
+p { margin:.6rem 0 0; color:#d4e4ea }
+label,span,b { font:600 .78rem/1.2 ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase }
+b { color:#83dfca }
+input { background:white; color:#152f43; display:block; font:1rem system-ui; margin:.55rem 0 .15rem;
+        padding:.74rem .85rem; width:min(20rem,90vw); border:1px solid #ccd9de; border-radius:.25rem }
+main { display:grid; padding-top:0; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:1.2rem }
+h2 { grid-column:1/-1; font-size:1.4rem; font-weight:600; letter-spacing:-.02em; margin:1.6rem 0 0 }
+a { display:grid; background:white; border:1px solid #d4dce0; border-radius:.35rem;
+    text-decoration:none; color:inherit; align-content:start; padding:1.1rem; gap:.6rem }
+a:hover { border-color:#007a65; box-shadow:0 4px 16px #12324212 }
+:focus-visible { outline:3px solid #008873; outline-offset:4px }
+span { color:#006954 }
+strong { font-size:1.13rem; line-height:1.32; min-height:2.75em; font-weight:600 }
+img { width:100%; height:auto; aspect-ratio:1.95; object-fit:contain; border-top:1px solid #dce6e8; padding-top:.65rem }
+[hidden] { display:none }
+</style>
+<header><section>
+<div><b>mini-infer &nbsp; / &nbsp; Visual guide</b>
+<h1>Inside the inference engine</h1>
+<p>Open a figure, then select a step to trace its inputs and outputs.</p></div>
+<label>Find a diagram<input type="search" placeholder="Try “slots” or “decode”"></label>
+</section></header>
+<main>
+<!-- figures -->
+<div hidden id="empty">No matching diagrams. Try a shorter search.</div>
+</main>
+<script>
+const search = document.querySelector("input")
+function filter(){
+  const terms = search.value.trim().toLowerCase().split(/\s+/)
+  let count = 0, group
+  for(const item of document.querySelectorAll("main h2, main a")){
+    if(item.tagName === "H2"){ group = item; group.hidden = true; continue }
+    const words = [group.textContent,item.dataset.search,item.textContent].join(" ").toLowerCase()
+    item.hidden = !terms.every(t => words.includes(t))
+    if(!item.hidden){ group.hidden = false; count++ }
+  }
+  document.getElementById("empty").hidden = count > 0
+}
+search.addEventListener("input", filter)
+window.addEventListener("pageshow", filter)
+</script>
+</html>

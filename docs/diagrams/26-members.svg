@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 291" width="960" height="291" role="img">
+<title>Request identity changes while the graph is reused</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Request identity changes while the graph is reused</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 26</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="284" y="100" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Call 1</text>
+<rect x="198" y="117" width="174" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="285.0" y="145.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">A + B</text>
+<text x="284" y="193" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">5, 6</text>
+<path d="M284 204L284 226" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(284 226) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="471" y="100" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Call 2</text>
+<rect x="385" y="117" width="174" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="472.0" y="145.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">A + C</text>
+<text x="471" y="193" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">7, 12</text>
+<path d="M471 204L471 226" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(471 226) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="658" y="100" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Call 3</text>
+<rect x="572" y="117" width="174" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="659.0" y="145.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">C + D</text>
+<text x="658" y="193" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">13, 16</text>
+<path d="M658 204L658 226" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(658 226) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="845" y="100" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">Call 4</text>
+<rect x="759" y="117" width="174" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="846.0" y="145.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">D</text>
+<text x="845" y="193" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">17</text>
+<path d="M845 204L845 226" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(845 226) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="28" y="144" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Requests</text>
+<text x="28" y="193" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Slot IDs</text>
+<text x="28" y="255" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Graph runner</text>
+<rect x="198" y="227" width="548" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="472.0" y="255.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">Same captured batch of 2</text>
+<rect x="759" y="227" width="174" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="846.0" y="255.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">Batch of 1</text>
+</g>
+</svg>

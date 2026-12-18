@@ -2,16 +2,15 @@ from dataclasses import dataclass
 
 import torch
 
-from mini_infer.kv_cache.paged import PagedKVCache
-from mini_infer.kv_cache.memory_pool import TokenToKVPool
-
 from mini_infer.attention.base import (
-    PagedAttentionBackend,
     PackedPrefillAttentionBackend,
+    PagedAttentionBackend,
 )
 from mini_infer.attention.metadata import (
     PackedPrefillMetadata,
 )
+from mini_infer.kv_cache.memory_pool import TokenToKVPool
+from mini_infer.kv_cache.paged import PagedKVCache
 
 
 @dataclass
@@ -51,6 +50,8 @@ class PagedDecodeContext:
 
 @dataclass
 class PackedPrefillContext:
+    """Split packed K/V on the token axis using CPU offsets shared by all layers."""
+
 
     caches: list[PagedKVCache]
 

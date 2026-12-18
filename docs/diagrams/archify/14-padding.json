@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How a four-column mask keeps two histories separate",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Input / output"
+        },
+        "database": {
+          "label": "Stored data"
+        },
+        "backend": {
+          "label": "Operation"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "top",
+      "label": "Row A"
+    },
+    {
+      "id": "base",
+      "label": "Dense batch"
+    },
+    {
+      "id": "bottom",
+      "label": "Row B"
+    }
+  ],
+  "mainPath": [
+    "in0",
+    "in1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "lane": "base",
+      "col": 0,
+      "label": "Decode batch",
+      "sublabel": "A and B",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "in1",
+      "lane": "base",
+      "col": 1,
+      "label": "Width 4",
+      "sublabel": "longest history",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a0",
+      "lane": "top",
+      "col": 1,
+      "label": "A at position 1",
+      "sublabel": "1 old + 1 new",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a1",
+      "lane": "top",
+      "col": 2,
+      "label": "Mask 2 and 3",
+      "sublabel": "ignore padding",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a2",
+      "lane": "top",
+      "col": 3,
+      "label": "Visible keys",
+      "sublabel": "0 and 1",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b0",
+      "lane": "bottom",
+      "col": 1,
+      "label": "B at position 3",
+      "sublabel": "3 old + 1 new",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b1",
+      "lane": "bottom",
+      "col": 2,
+      "label": "Keep all four",
+      "sublabel": "no padding",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b2",
+      "lane": "bottom",
+      "col": 3,
+      "label": "Visible keys",
+      "sublabel": "0, 1, 2 and 3",
+      "type": "database",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "in0-in1",
+      "from": "in0",
+      "to": "in1",
+      "label": "pad",
+      "variant": "default"
+    },
+    {
+      "id": "in1-a0",
+      "from": "in1",
+      "to": "a0",
+      "label": "short",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a0-a1",
+      "from": "a0",
+      "to": "a1",
+      "label": "hide",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a1-a2",
+      "from": "a1",
+      "to": "a2",
+      "label": "read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "in1-b0",
+      "from": "in1",
+      "to": "b0",
+      "label": "long",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "b0-b1",
+      "from": "b0",
+      "to": "b1",
+      "label": "keep",
+      "variant": "default"
+    },
+    {
+      "id": "b1-b2",
+      "from": "b1",
+      "to": "b2",
+      "label": "read",
+      "variant": "default"
+    }
+  ]
+}

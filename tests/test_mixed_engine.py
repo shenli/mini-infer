@@ -2,20 +2,17 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+import torch
+from test_kv_cache import tiny_config
 
+import mini_infer.engine as engine_module
+from mini_infer.config import EngineConfig
 from mini_infer.engine import Engine
 from mini_infer.forward_batch import ForwardMode
 from mini_infer.model_runner import ModelRunner
-
-import torch
-
-import mini_infer.engine as engine_module
-
-from mini_infer.config import EngineConfig
 from mini_infer.models.qwen3 import Qwen3ForCausalLM
 from mini_infer.sampling import SamplingParams
 
-from test_kv_cache import tiny_config
 
 class TestTokenizer:
 
@@ -120,7 +117,7 @@ def test_mixed_engine_matches_separate(
     monkeypatch,
 ):
 
-    def run_engine(enable_mixed):
+    def run_engine(enable_mixed, batched=False):
 
         torch.manual_seed(42)
 
@@ -162,6 +159,7 @@ def test_mixed_engine_matches_separate(
                 prefill_backend="packed_reference",
                 max_num_batched_tokens=4,
                 enable_mixed_batch=enable_mixed,
+                enable_batched_kv_write=batched,
             )
         )
 
@@ -229,6 +227,11 @@ def test_mixed_engine_matches_separate(
         assert len(req_a.output_ids) == 4
         assert len(req_b.output_ids) == 4
 
+        assert engine.request_pool.mapping == {}
+        assert engine.allocator.available_size == 64
+        expected = runner.decode_forward_count if batched else 0
+        assert runner.eager_batched_write_forward_count == expected
+
         return (
             req_a.output_ids.copy(),
             req_b.output_ids.copy(),
@@ -238,6 +241,7 @@ def test_mixed_engine_matches_separate(
 
     separate = run_engine(False)
 
+    assert run_engine(False, batched=True) == separate
     mixed = run_engine(True)
 
     # Both execution strategies must produce

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 542" width="960" height="542" role="img">
+<title>One step of continuous batching</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">One step of continuous batching</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 01</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<rect x="27.0" y="76" width="170" height="57" rx="4" fill="#e2edfd" stroke="none"/>
+<text x="112.0" y="99" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">Engine</text>
+<text x="112.0" y="121" font-size="16" text-anchor="middle" font-weight="400" fill="#2058a0">step()</text>
+<path d="M112.0 133L112.0 524" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="211.0" y="76" width="170" height="57" rx="4" fill="#d5f2e8" stroke="none"/>
+<text x="296.0" y="99" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Scheduler</text>
+<text x="296.0" y="121" font-size="16" text-anchor="middle" font-weight="400" fill="#006954">CPU planning</text>
+<path d="M296.0 133L296.0 524" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="395.0" y="76" width="170" height="57" rx="4" fill="#d5f2e8" stroke="none"/>
+<text x="480.0" y="99" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">ModelRunner</text>
+<text x="480.0" y="121" font-size="16" text-anchor="middle" font-weight="400" fill="#006954">pack and sample</text>
+<path d="M480.0 133L480.0 524" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="579.0" y="76" width="170" height="57" rx="4" fill="#d5f2e8" stroke="none"/>
+<text x="664.0" y="99" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Qwen3</text>
+<text x="664.0" y="121" font-size="16" text-anchor="middle" font-weight="400" fill="#006954">decoder layers</text>
+<path d="M664.0 133L664.0 524" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="763.0" y="76" width="170" height="57" rx="4" fill="#ffead9" stroke="none"/>
+<text x="848.0" y="99" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">KV pool</text>
+<text x="848.0" y="121" font-size="16" text-anchor="middle" font-weight="400" fill="#a63b13">device memory</text>
+<path d="M848.0 133L848.0 524" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M112.0 171L296.0 171" stroke="#152f43" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(296.0 171) rotate(0)" fill="#152f43" d="M0 0L-10 -5V5Z"/>
+<circle cx="112.0" cy="171" r="3" fill="#152f43"/>
+<rect x="146.0" y="146" width="116" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="204.0" y="163" font-size="17" text-anchor="middle" font-weight="400" fill="#152f43">Choose work</text>
+<path d="M296.0 214L112.0 214" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(112.0 214) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<circle cx="296.0" cy="214" r="3" fill="#50657a"/>
+<rect x="136.0" y="189" width="136" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="204.0" y="206" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">ScheduleBatch</text>
+<path d="M112.0 257L480.0 257" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(480.0 257) rotate(0)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<circle cx="112.0" cy="257" r="3" fill="#006954"/>
+<rect x="153.0" y="232" width="286" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="296.0" y="249" font-size="17" text-anchor="middle" font-weight="400" fill="#006954">Run decode and prompt chunks</text>
+<path d="M480.0 300L664.0 300" stroke="#152f43" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(664.0 300) rotate(0)" fill="#152f43" d="M0 0L-10 -5V5Z"/>
+<circle cx="480.0" cy="300" r="3" fill="#152f43"/>
+<rect x="484.0" y="275" width="176" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="572.0" y="292" font-size="17" text-anchor="middle" font-weight="400" fill="#152f43">IDs and positions</text>
+<path d="M664.0 343L848.0 343" stroke="#152f43" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(848.0 343) rotate(0)" fill="#152f43" d="M0 0L-10 -5V5Z"/>
+<circle cx="664.0" cy="343" r="3" fill="#152f43"/>
+<rect x="693.0" y="318" width="126" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="756.0" y="335" font-size="17" text-anchor="middle" font-weight="400" fill="#152f43">Write new KV</text>
+<path d="M848.0 386L664.0 386" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(664.0 386) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<circle cx="848.0" cy="386" r="3" fill="#50657a"/>
+<rect x="678.0" y="361" width="156" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="756.0" y="378" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Visible history</text>
+<path d="M664.0 429L480.0 429" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(480.0 429) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<circle cx="664.0" cy="429" r="3" fill="#50657a"/>
+<rect x="484.0" y="404" width="176" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="572.0" y="421" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Next-token logits</text>
+<path d="M480.0 472L112.0 472" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(112.0 472) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<circle cx="480.0" cy="472" r="3" fill="#50657a"/>
+<rect x="213.0" y="447" width="166" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="296.0" y="464" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Updated requests</text>
+<path d="M112.0 515L296.0 515" stroke="#152f43" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(296.0 515) rotate(0)" fill="#152f43" d="M0 0L-10 -5V5Z"/>
+<circle cx="112.0" cy="515" r="3" fill="#152f43"/>
+<rect x="126.0" y="490" width="156" height="21" rx="0" fill="#fff" stroke="none"/>
+<text x="204.0" y="507" font-size="17" text-anchor="middle" font-weight="400" fill="#152f43">Remove finished</text>
+</g>
+</svg>

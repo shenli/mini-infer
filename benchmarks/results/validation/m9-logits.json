@@ -1,0 +1,29 @@
+{
+  "output_index": 28,
+  "candidates": [
+    5109,
+    11931
+  ],
+  "torch.float32": {
+    "top_ids": [
+      11931,
+      5109
+    ],
+    "margin": 0.04263782501220703,
+    "candidate_logits": [
+      15.719072341918945,
+      15.761710166931152
+    ]
+  },
+  "torch.bfloat16": {
+    "top_ids": [
+      11931,
+      5109
+    ],
+    "margin": 0.125,
+    "candidate_logits": [
+      15.75,
+      15.875
+    ]
+  }
+}

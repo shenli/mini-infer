@@ -10,6 +10,8 @@ from mini_infer.kv_cache import TokenToKVPool
 
 
 class ReferencePackedPrefillAttentionBackend:
+    """Isolate each query span and gather only that request’s history for PyTorch."""
+
 
     def prepare(
         self,

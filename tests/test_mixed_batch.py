@@ -1,8 +1,17 @@
-import torch
-import pytest
-from types import SimpleNamespace
 from dataclasses import replace
+from types import SimpleNamespace
 
+import pytest
+import torch
+from test_kv_cache import tiny_config
+
+from mini_infer.attention.packed_reference import (
+    ReferencePackedPrefillAttentionBackend,
+)
+from mini_infer.attention.paged_reference import (
+    ReferencePagedAttentionBackend,
+)
+from mini_infer.engine import Engine
 from mini_infer.forward_batch import ForwardMode
 from mini_infer.kv_cache import (
     KVCacheAllocator,
@@ -18,20 +27,6 @@ from mini_infer.scheduler import (
     RequestStatus,
 )
 from mini_infer.scheduler.prefill import PrefillChunk
-from mini_infer.attention.packed_reference import (
-    ReferencePackedPrefillAttentionBackend,
-)
-
-from mini_infer.engine import Engine
-
-from mini_infer.attention.paged_reference import (
-    ReferencePagedAttentionBackend,
-)
-from mini_infer.attention.paged_reference import (
-    ReferencePagedAttentionBackend,
-)
-
-from test_kv_cache import tiny_config
 
 
 class RecordingBackend:
@@ -615,6 +610,7 @@ def assert_bf16_logits_close(
         expected.argmax(dim=-1),
     )
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.parametrize(
     "mixed_batch_setup",

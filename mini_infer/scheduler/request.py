@@ -6,6 +6,8 @@ from mini_infer.sampling import SamplingParams
 
 
 class RequestStatus(Enum):
+    """CPU state shared by scheduler and runner. Output may lead KV by one token."""
+
     WAITING = auto()
     RUNNING = auto()
     FINISHED = auto()

@@ -3,15 +3,13 @@ from typing import Protocol
 import torch
 
 from mini_infer.attention.metadata import (
+    PackedPrefillMetadata,
     PagedAttentionMetadata,
 )
 from mini_infer.kv_cache import (
     TokenToKVPool,
 )
 
-from mini_infer.attention.metadata import (
-    PackedPrefillMetadata,
-)
 
 class AttentionContext(Protocol):
     """

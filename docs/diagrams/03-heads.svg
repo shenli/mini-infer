@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 285" width="960" height="285" role="img">
+<title>Sixteen query heads share eight KV heads</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Sixteen query heads share eight KV heads</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 03</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<rect x="140" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="161.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">0</text>
+<path d="M161 134V150L184 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="186" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="207.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">1</text>
+<path d="M207 134V150L184 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="140" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="184.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">0</text>
+<rect x="240" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="261.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">2</text>
+<path d="M261 134V150L284 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="286" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="307.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">3</text>
+<path d="M307 134V150L284 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="240" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="284.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">1</text>
+<rect x="340" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="361.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<path d="M361 134V150L384 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="386" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="407.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">5</text>
+<path d="M407 134V150L384 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="340" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="384.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">2</text>
+<rect x="440" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="461.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">6</text>
+<path d="M461 134V150L484 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="486" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="507.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">7</text>
+<path d="M507 134V150L484 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="440" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="484.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<rect x="540" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="561.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">8</text>
+<path d="M561 134V150L584 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="586" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="607.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">9</text>
+<path d="M607 134V150L584 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="540" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="584.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">4</text>
+<rect x="640" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="661.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">10</text>
+<path d="M661 134V150L684 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="686" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="707.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">11</text>
+<path d="M707 134V150L684 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="640" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="684.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<rect x="740" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="761.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">12</text>
+<path d="M761 134V150L784 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="786" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="807.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">13</text>
+<path d="M807 134V150L784 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="740" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="784.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">6</text>
+<rect x="840" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="861.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">14</text>
+<path d="M861 134V150L884 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="886" y="94" width="42" height="40" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="907.0" y="120.12" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">15</text>
+<path d="M907 134V150L884 173" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="840" y="174" width="88" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="884.0" y="201.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">7</text>
+<text x="26" y="120" font-size="19" text-anchor="start" font-weight="700" fill="#2058a0">Query</text>
+<text x="26" y="201" font-size="19" text-anchor="start" font-weight="700" fill="#006954">KV head</text>
+<text x="26" y="259" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Head width = 128</text>
+<text x="930" y="259" font-size="18" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">Q  [B, 16, T, 128]     K and V  [B, 8, T, 128]</text>
+</g>
+</svg>

@@ -1,41 +1,35 @@
+from dataclasses import replace
+from types import SimpleNamespace
+
 import pytest
 import torch
-from types import SimpleNamespace
-from dataclasses import replace
-
-from mini_infer.forward_batch import ForwardMode
-
-from mini_infer.engine import Engine
-from mini_infer.config import EngineConfig
-
-from mini_infer.sampling import SamplingParams
-
-from mini_infer.scheduler import Scheduler
-from mini_infer.scheduler.request import Request, RequestStatus
-from mini_infer.scheduler.prefill import (
-    plan_prefill_chunks,
-    PrefillChunk,
-)
-
-from mini_infer.attention.paged_reference import (
-    ReferencePagedAttentionBackend,
-)
-
-from mini_infer.models.qwen3 import Qwen3ForCausalLM
-from mini_infer.kv_cache import (
-    KVCacheAllocator,
-    ReqToTokenPool,
-    TokenToKVPool,
-    PagedKVCache,
-)
-
-from mini_infer.model_runner import ModelRunner
+from test_kv_cache import tiny_config
 
 from mini_infer.attention.packed_reference import (
     ReferencePackedPrefillAttentionBackend,
 )
+from mini_infer.attention.paged_reference import (
+    ReferencePagedAttentionBackend,
+)
+from mini_infer.config import EngineConfig
+from mini_infer.engine import Engine
+from mini_infer.forward_batch import ForwardMode
+from mini_infer.kv_cache import (
+    KVCacheAllocator,
+    PagedKVCache,
+    ReqToTokenPool,
+    TokenToKVPool,
+)
+from mini_infer.model_runner import ModelRunner
+from mini_infer.models.qwen3 import Qwen3ForCausalLM
+from mini_infer.sampling import SamplingParams
+from mini_infer.scheduler import Scheduler
+from mini_infer.scheduler.prefill import (
+    PrefillChunk,
+    plan_prefill_chunks,
+)
+from mini_infer.scheduler.request import Request, RequestStatus
 
-from test_kv_cache import tiny_config
 
 class CheckingAttentionBackend:
 
@@ -930,12 +924,12 @@ def test_chunked_prefill_with_prefix_cache():
 
         pytest.param(
             "reference_cuda",
-            marks=pytest.mark.integration,
+            marks=[pytest.mark.integration, pytest.mark.cuda],
         ),
 
         pytest.param(
             "flashinfer",
-            marks=pytest.mark.integration,
+            marks=[pytest.mark.integration, pytest.mark.cuda],
         ),
     ],
 )
@@ -980,8 +974,8 @@ def test_chunked_prefill_logits(backend_type):
         pytest.importorskip("flashinfer")
 
         from mini_infer.attention.flashinfer_backend import (
-            FlashInferPackedPrefillBackend,
             FlashInferAttentionBackend,
+            FlashInferPackedPrefillBackend,
         )
 
         prefill_backend = CheckingAttentionBackend(

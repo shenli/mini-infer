@@ -1,16 +1,19 @@
-import torch
 from collections.abc import Sequence
 
-from .base import KVCache
+import torch
+
 from .allocator import KVCacheAllocator
+from .base import KVCache
 from .memory_pool import TokenToKVPool
 from .request_pool import ReqToTokenPool
 
 
-"""
-PagedKVCache is the kv cache memory management system. Now we only support 1 as page size. 
-"""
 class PagedKVCache(KVCache):
+    """One mapping with a borrowed prefix and an owned suffix.
+
+    Reservation extends the mapping. Each layer must write the same positions
+    before the next reservation. Static writes commit all lengths together.
+    """
 
     def __init__(
         self,
@@ -45,8 +48,7 @@ class PagedKVCache(KVCache):
         value: torch.Tensor,
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """
-        This function is used to do both write/read. 
-        To support high performance attention kernel, we seperated the write/read to avoid unnecessary data movement.
+        Dense callers need gathered history. Native backends call write directly.
         """
         self.write(layer_id, key, value)
 
@@ -174,7 +176,7 @@ class PagedKVCache(KVCache):
         num_tokens: int,
     ) -> list[int]:
         """
-        Reserved slots and append to the cache list, but don't change the sequence length
+        Append indices without advancing any layer’s computed length.
         """
         if num_tokens <= 0:
             raise ValueError("Invalid token count")

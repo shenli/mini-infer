@@ -1,8 +1,11 @@
 from dataclasses import replace
+from unittest.mock import Mock
 
 import pytest
 import torch
+from test_kv_cache import tiny_config
 
+import mini_infer.cuda_graph_runner as graph_module
 from mini_infer.attention.context import (
     StaticPagedDecodeContext,
 )
@@ -13,6 +16,7 @@ from mini_infer.attention.metadata import (
     PagedAttentionMetadata,
 )
 from mini_infer.cuda_graph_runner import (
+    CUDAGraphManager,
     CUDAGraphRunner,
 )
 from mini_infer.kv_cache.memory_pool import (
@@ -21,16 +25,9 @@ from mini_infer.kv_cache.memory_pool import (
 from mini_infer.models.qwen3 import (
     Qwen3ForCausalLM,
 )
-from unittest.mock import Mock
-
-import mini_infer.cuda_graph_runner as graph_module
-from mini_infer.cuda_graph_runner import (
-    CUDAGraphManager,
-)
-
-from test_kv_cache import tiny_config
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),
@@ -263,6 +260,9 @@ def test_cuda_graph_model_forward():
     
 def test_cuda_graph_manager(monkeypatch):
 
+    # Exercise bucket selection on CPU, including the two timing barriers.
+    sync = Mock()
+    monkeypatch.setattr(torch.cuda, "synchronize", sync)
     fake_runner = Mock()
 
     factory = Mock(return_value=fake_runner)
@@ -313,6 +313,8 @@ def test_cuda_graph_manager(monkeypatch):
 
     # The graph runner is created only once.
     assert factory.call_count == 1
+    assert sync.call_count == 2
+    assert set(manager.capture_setup_ms) == {2}
 
     # The graph is captured only once.
     assert fake_runner.capture.call_count == 1

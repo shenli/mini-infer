@@ -5,9 +5,9 @@ import torch
 
 from .allocator import KVCacheAllocator
 from .memory_pool import TokenToKVPool
-from .request_pool import ReqToTokenPool
 from .paged import PagedKVCache
 from .radix_cache import RadixCache, RadixNode
+from .request_pool import ReqToTokenPool
 
 
 @dataclass
@@ -18,6 +18,11 @@ class ActiveCache:
     prefix_node: RadixNode | None = None
 
 class PagedKVCacheManager:
+    """Own the shared pool and reconcile active mappings with the radix tree.
+
+    Pin before checking capacity. On finish transfer only novel computed slots,
+    reclaim redundant suffixes and release the pin. Abort skips insertion.
+    """
 
     def __init__(
         self,

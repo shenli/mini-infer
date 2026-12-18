@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Which query heads share storage?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Input / output"
+        },
+        "backend": {
+          "label": "Operation"
+        },
+        "database": {
+          "label": "Stored data"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "top",
+      "label": "Heads 0–1"
+    },
+    {
+      "id": "base",
+      "label": "16 queries"
+    },
+    {
+      "id": "bottom",
+      "label": "Heads 14–15"
+    }
+  ],
+  "mainPath": [
+    "in0",
+    "in1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "lane": "base",
+      "col": 0,
+      "label": "Hidden state",
+      "sublabel": "1,024 channels",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "in1",
+      "lane": "base",
+      "col": 1,
+      "label": "Project heads",
+      "sublabel": "width 128 each",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a0",
+      "lane": "top",
+      "col": 1,
+      "label": "Query pairs",
+      "sublabel": "Q0 and Q1",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a1",
+      "lane": "top",
+      "col": 2,
+      "label": "One shared key",
+      "sublabel": "K0 scores both",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a2",
+      "lane": "top",
+      "col": 3,
+      "label": "One shared value",
+      "sublabel": "V0 feeds both",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b0",
+      "lane": "bottom",
+      "col": 1,
+      "label": "Last pair",
+      "sublabel": "Q14 and Q15",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b1",
+      "lane": "bottom",
+      "col": 2,
+      "label": "Last key",
+      "sublabel": "K7 scores both",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b2",
+      "lane": "bottom",
+      "col": 3,
+      "label": "Last value",
+      "sublabel": "V7 feeds both",
+      "type": "database",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "in0-in1",
+      "from": "in0",
+      "to": "in1",
+      "label": "split",
+      "variant": "default"
+    },
+    {
+      "id": "in1-a0",
+      "from": "in1",
+      "to": "a0",
+      "label": "first pair",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a0-a1",
+      "from": "a0",
+      "to": "a1",
+      "label": "lookup",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a1-a2",
+      "from": "a1",
+      "to": "a2",
+      "label": "weight",
+      "variant": "emphasis"
+    },
+    {
+      "id": "in1-b0",
+      "from": "in1",
+      "to": "b0",
+      "label": "last pair",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "b0-b1",
+      "from": "b0",
+      "to": "b1",
+      "label": "lookup",
+      "variant": "default"
+    },
+    {
+      "id": "b1-b2",
+      "from": "b1",
+      "to": "b2",
+      "label": "weight",
+      "variant": "default"
+    }
+  ]
+}

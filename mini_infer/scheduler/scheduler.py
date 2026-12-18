@@ -1,15 +1,20 @@
 from collections import deque
-from dataclasses import dataclass
-
-from .request import Request, RequestStatus
-from .schedule_batch import ScheduleBatch
 
 from mini_infer.scheduler.prefill import (
     PrefillChunk,
     plan_prefill_chunks,
 )
 
+from .request import Request, RequestStatus
+from .schedule_batch import ScheduleBatch
+
+
 class Scheduler:
+    """CPU FIFO admission reserves worst-case capacity, then budgets step work.
+
+    A large queue head can block smaller requests. Decode takes priority
+    over remaining prompt tokens, which are planned in running order.
+    """
 
     def __init__(
         self, 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 347" width="960" height="347" role="img">
+<title>Two selected rows produce one sampled token</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Two selected rows produce one sampled token</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 21</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<path d="M204 120v-9H371v9" stroke="#a63b13" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="287.5" y="103" font-size="17" text-anchor="middle" font-weight="700" fill="#a63b13">A decodes</text>
+<path d="M383 120v-9H912v9" stroke="#2058a0" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="647.5" y="103" font-size="17" text-anchor="middle" font-weight="700" fill="#2058a0">B starts a longer prompt</text>
+<rect x="204" y="128" width="168" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="288.0" y="156.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">17</text>
+<text x="288" y="205" font-size="19" text-anchor="middle" font-weight="400" fill="#50657a">2</text>
+<text x="288" y="236" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<path d="M288 246L288 276" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(288 276) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="200" y="277" width="176" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="288.0" y="304.12" font-size="18" text-anchor="middle" font-weight="700" fill="#006954">Sample row 0</text>
+<rect x="383" y="128" width="168" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="467.0" y="156.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">7</text>
+<text x="467" y="205" font-size="19" text-anchor="middle" font-weight="400" fill="#50657a">0</text>
+<text x="467" y="236" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">4</text>
+<rect x="562" y="128" width="168" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="646.0" y="156.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">8</text>
+<text x="646" y="205" font-size="19" text-anchor="middle" font-weight="400" fill="#50657a">1</text>
+<text x="646" y="236" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">0</text>
+<rect x="741" y="128" width="168" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="825.0" y="156.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">9</text>
+<text x="825" y="205" font-size="19" text-anchor="middle" font-weight="400" fill="#50657a">2</text>
+<text x="825" y="236" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">6</text>
+<path d="M825 246L825 276" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(825 276) rotate(90)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="737" y="277" width="176" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="825.0" y="304.12" font-size="18" text-anchor="middle" font-weight="700" fill="#50657a">Drop row 3</text>
+<text x="27" y="157" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Input ID</text>
+<text x="27" y="205" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Position</text>
+<text x="27" y="236" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Write slot</text>
+<text x="27" y="304" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">LM head</text>
+<text x="556" y="292" font-size="17" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">Query offsets  [0, 1, 4]</text>
+<text x="556" y="317" font-size="17" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">KV offsets     [0, 3, 6]</text>
+</g>
+</svg>

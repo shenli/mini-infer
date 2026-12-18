@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One logical position across 28 layers",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      578
+    ]
+  },
+  "participants": [
+    {
+      "id": "req",
+      "type": "frontend",
+      "label": "Request A",
+      "sublabel": "position 0"
+    },
+    {
+      "id": "map",
+      "type": "database",
+      "label": "Request map",
+      "sublabel": "CPU slot IDs"
+    },
+    {
+      "id": "key",
+      "type": "database",
+      "label": "Key pool",
+      "sublabel": "K[L,C,H,D]"
+    },
+    {
+      "id": "val",
+      "type": "database",
+      "label": "Value pool",
+      "sublabel": "V[L,C,H,D]"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "req",
+      "to": "map",
+      "label": "Look up position 0",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "map",
+      "to": "req",
+      "label": "Physical slot 3",
+      "variant": "return",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "req",
+      "to": "key",
+      "label": "Write layer 0 at slot 3",
+      "variant": "default",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "req",
+      "to": "val",
+      "label": "Write layer 0 at slot 3",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "req",
+      "to": "key",
+      "label": "Write layers 1 to 27 at slot 3",
+      "variant": "emphasis",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "req",
+      "to": "val",
+      "label": "Write layers 1 to 27 at slot 3",
+      "variant": "emphasis",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "key",
+      "to": "req",
+      "label": "Each layer reads its own key",
+      "variant": "return",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "val",
+      "to": "req",
+      "label": "Each layer reads its own value",
+      "variant": "return",
+      "y": 495
+    }
+  ]
+}

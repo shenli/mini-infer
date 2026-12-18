@@ -1,6 +1,8 @@
 from unittest.mock import Mock
+
 import pytest
 import torch
+from test_kv_cache import tiny_config
 
 from mini_infer.attention.context import (
     StaticPagedDecodeContext,
@@ -8,6 +10,8 @@ from mini_infer.attention.context import (
 from mini_infer.attention.paged_reference import (
     ReferencePagedAttentionBackend,
 )
+from mini_infer.config import EngineConfig
+from mini_infer.engine import Engine
 from mini_infer.forward_batch import ForwardMode
 from mini_infer.kv_cache import (
     KVCacheAllocator,
@@ -19,10 +23,6 @@ from mini_infer.model_runner import ModelRunner
 from mini_infer.models.qwen3 import Qwen3ForCausalLM
 from mini_infer.sampling import SamplingParams
 from mini_infer.scheduler import Request, RequestStatus
-from mini_infer.config import EngineConfig
-from mini_infer.engine import Engine
-
-from test_kv_cache import tiny_config
 
 
 @torch.inference_mode()
@@ -210,6 +210,7 @@ def test_model_runner_cuda_graph_dispatch():
     assert request_pool.mapping == {}
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),

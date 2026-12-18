@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img">
+<title>Who gets the second running slot?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Who gets the second running slot?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 09</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="266" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 1</text>
+<path d="M210 106L210 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="384" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 2</text>
+<path d="M328 106L328 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="502" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 3</text>
+<path d="M446 106L446 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="620" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 4</text>
+<path d="M564 106L564 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="738" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 5</text>
+<path d="M682 106L682 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="856" y="94" font-size="17" text-anchor="middle" font-weight="400" fill="#50657a">Step 6</text>
+<path d="M800 106L800 313" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="27" y="139" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Wave</text>
+<text x="27" y="164" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Wait for A</text>
+<rect x="210" y="107" width="706" height="91" rx="0" fill="url(#skip)" stroke="none"/>
+<rect x="210" y="107" width="469" height="44" rx="3" fill="#2058a0" stroke="none"/>
+<text x="444.5" y="135.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">A</text>
+<rect x="210" y="154" width="115" height="44" rx="3" fill="#006954" stroke="none"/>
+<text x="267.5" y="182.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">B</text>
+<rect x="682" y="107" width="233" height="44" rx="3" fill="#a63b13" stroke="none"/>
+<text x="798.5" y="135.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">C</text>
+<text x="27" y="252" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Continuous</text>
+<text x="27" y="277" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Refill after B</text>
+<rect x="210" y="220" width="706" height="91" rx="0" fill="url(#skip)" stroke="none"/>
+<rect x="210" y="220" width="469" height="44" rx="3" fill="#2058a0" stroke="none"/>
+<text x="444.5" y="248.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">A</text>
+<rect x="210" y="267" width="115" height="44" rx="3" fill="#006954" stroke="none"/>
+<text x="267.5" y="295.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">B</text>
+<rect x="328" y="267" width="233" height="44" rx="3" fill="#a63b13" stroke="none"/>
+<text x="444.5" y="295.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">C</text>
+<path d="M685 346v-9H914v9" stroke="#006954" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="799.5" y="329" font-size="17" text-anchor="middle" font-weight="700" fill="#006954">Two steps saved</text>
+</g>
+</svg>

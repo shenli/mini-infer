@@ -2,50 +2,48 @@ from collections import defaultdict
 
 import torch
 
-from mini_infer.scheduler import Request
-from mini_infer.scheduler.prefill import PrefillChunk
+from mini_infer.attention.base import (
+    PackedPrefillAttentionBackend,
+    PagedAttentionBackend,
+)
+from mini_infer.attention.context import (
+    PackedPrefillContext,
+    PagedDecodeContext,
+    StaticPagedDecodeContext,
+)
+from mini_infer.attention.metadata import (
+    PackedPrefillMetadata,
+    PagedAttentionMetadata,
+)
+from mini_infer.cuda_graph_runner import (
+    CUDAGraphManager,
+)
 from mini_infer.forward_batch import (
+    DecodeGraphInputs,
     ForwardBatch,
     ForwardMode,
     ForwardTask,
     pack_prefill_inputs,
 )
 from mini_infer.kv_cache import (
-    BatchedKVCache, PaddedDecodeKVCache, PagedKVCache, PagedKVCacheManager
+    BatchedKVCache,
+    PaddedDecodeKVCache,
+    PagedKVCache,
+    PagedKVCacheManager,
 )
 from mini_infer.sampling import sample
-from mini_infer.attention.base import (
-    PagedAttentionBackend,
-    PackedPrefillAttentionBackend,
-)
-from mini_infer.attention.context import (
-    PagedDecodeContext,
-    PackedPrefillContext,
-)
-from mini_infer.attention.metadata import (
-    PagedAttentionMetadata,
-    PackedPrefillMetadata,
-)
+from mini_infer.scheduler import Request
+from mini_infer.scheduler.prefill import PrefillChunk
 
-from mini_infer.cuda_graph_runner import (
-    CUDAGraphManager,
-)
-from mini_infer.forward_batch import (
-    DecodeGraphInputs,
-)
-from mini_infer.attention.context import (
-    StaticPagedDecodeContext,
-)
 
 class ModelRunner:
+    """Turn logical requests into one or more device forwards.
+
+    A ForwardBatch owns temporary inputs for one call. Backends hold prepared
+    metadata for that call, so finish it before preparing the next batch.
+    Only advance requests after the model has written KV for every layer.
     """
-    ModeRunner is like a execution framework, convert the scheduled batch tasks into the format which model can run, 
-    then drive the model/gpu to run the forward tasks. Now it support the three APIs:
-    
-    * runner.run(requests, mode): for vanila prefill/decode tasks, the tasks will be run in this order: all decode tasks -> all prefill tasks
-    * runner.run_prefill_chunks(chunks): for chunked prefill tasks
-    * runner.run_mixed(decode_requests, prefill_chunks): for mixed decode/prefill tasks
-    """
+
     def __init__(
         self, 
         model, 
@@ -102,6 +100,7 @@ class ModelRunner:
 
         self.cuda_graph_forward_count = 0
         self.eager_forward_count = 0
+        self.eager_batched_write_forward_count = 0
         
     @torch.inference_mode()
     def run(
@@ -344,6 +343,8 @@ class ModelRunner:
                     )
 
                 cache.commit_append(1)
+
+            self.eager_batched_write_forward_count += 1
 
         self.eager_forward_count += 1
 

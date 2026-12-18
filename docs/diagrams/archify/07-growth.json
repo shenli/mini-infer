@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "What moves when a fourth token arrives?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "Stored data"
+        },
+        "frontend": {
+          "label": "Input / output"
+        },
+        "backend": {
+          "label": "Operation"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "top",
+      "label": "Concatenation"
+    },
+    {
+      "id": "base",
+      "label": "One layer"
+    },
+    {
+      "id": "bottom",
+      "label": "Preallocation"
+    }
+  ],
+  "mainPath": [
+    "in0",
+    "in1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "lane": "base",
+      "col": 0,
+      "label": "Stored history",
+      "sublabel": "A, B and C",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "in1",
+      "lane": "base",
+      "col": 1,
+      "label": "Append D",
+      "sublabel": "same logical result",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "a0",
+      "lane": "top",
+      "col": 1,
+      "label": "New tensor",
+      "sublabel": "4 positions",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a1",
+      "lane": "top",
+      "col": 2,
+      "label": "Copy A, B, C",
+      "sublabel": "move old rows",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a2",
+      "lane": "top",
+      "col": 3,
+      "label": "Write D",
+      "sublabel": "length 4",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b0",
+      "lane": "bottom",
+      "col": 1,
+      "label": "Reserved space",
+      "sublabel": "5 positions",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b1",
+      "lane": "bottom",
+      "col": 2,
+      "label": "Keep A, B, C",
+      "sublabel": "stay in place",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b2",
+      "lane": "bottom",
+      "col": 3,
+      "label": "Write D",
+      "sublabel": "one spare slot",
+      "type": "database",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "in0-in1",
+      "from": "in0",
+      "to": "in1",
+      "label": "extend",
+      "variant": "default"
+    },
+    {
+      "id": "in1-a0",
+      "from": "in1",
+      "to": "a0",
+      "label": "grow",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a0-a1",
+      "from": "a0",
+      "to": "a1",
+      "label": "copy",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a1-a2",
+      "from": "a1",
+      "to": "a2",
+      "label": "append",
+      "variant": "emphasis"
+    },
+    {
+      "id": "in1-b0",
+      "from": "in1",
+      "to": "b0",
+      "label": "reuse",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "b0-b1",
+      "from": "b0",
+      "to": "b1",
+      "label": "retain",
+      "variant": "default"
+    },
+    {
+      "id": "b1-b2",
+      "from": "b1",
+      "to": "b2",
+      "label": "append",
+      "variant": "default"
+    }
+  ]
+}

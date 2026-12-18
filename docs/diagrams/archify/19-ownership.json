@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Who owns slots 7, 3, 25 and 26?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "engine",
+      "type": "frontend",
+      "label": "Engine",
+      "sublabel": "request B"
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "KV manager",
+      "sublabel": "ownership"
+    },
+    {
+      "id": "tree",
+      "type": "database",
+      "label": "Radix tree",
+      "sublabel": "shared history"
+    },
+    {
+      "id": "free",
+      "type": "database",
+      "label": "Allocator",
+      "sublabel": "free stack"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "engine",
+      "to": "manager",
+      "label": "Admit B",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "manager",
+      "to": "tree",
+      "label": "Match and pin [10, 11]",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "tree",
+      "to": "manager",
+      "label": "Slots 7 and 3",
+      "variant": "return",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "engine",
+      "to": "free",
+      "label": "Reserve suffix slots 25 and 26",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "engine",
+      "to": "manager",
+      "label": "Finish B",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "manager",
+      "to": "tree",
+      "label": "Insert suffix",
+      "variant": "emphasis",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "manager",
+      "to": "tree",
+      "label": "Unpin prefix",
+      "variant": "default",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "manager",
+      "to": "tree",
+      "label": "Evict idle leaf",
+      "variant": "default",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "manager",
+      "to": "free",
+      "label": "Return slots 25 and 26",
+      "variant": "default",
+      "y": 541
+    }
+  ]
+}

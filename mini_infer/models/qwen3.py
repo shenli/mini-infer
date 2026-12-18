@@ -1,26 +1,21 @@
-import torch
-import torch.nn as nn
 import logging
 
-from mini_infer.models.layers import RotaryEmbedding, RMSNorm, SwiGLU, apply_rope
-from mini_infer.config import ModelConfig
-from mini_infer.attention.naive_backend import scaled_dot_product_attention
+import torch
+import torch.nn as nn
+
 from mini_infer.attention.base import AttentionContext
+from mini_infer.attention.naive_backend import scaled_dot_product_attention
+from mini_infer.config import ModelConfig
 from mini_infer.kv_cache import KVCache
+from mini_infer.models.layers import RMSNorm, RotaryEmbedding, SwiGLU, apply_rope
 
 logger = logging.getLogger(__name__)
 
 class Qwen3Attention(nn.Module):
     """
-    A Qwen3 attention layer. 
-    Refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modular_qwen3.py for more details.
-
-    Args:
-        config: ModelConfig
-            The configuration for the model.
-
-    Returns:
-        A Qwen3Attention object.
+    Project [B,T,hidden] into separate query and KV heads.
+    Two query heads share each KV head in Qwen3-0.6B. Use the configured
+    head dimension because query projection can change the total width.
     """
     def __init__(self, config: ModelConfig, layer_id: int):
         super().__init__()
@@ -136,7 +131,7 @@ class Qwen3Attention(nn.Module):
 
 class Qwen3DecoderLayer(nn.Module):
     """
-    A Qwen3 decoder layer. Refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modeling_qwen3.py
+    Two pre-normalized residual updates preserve [B,T,hidden].
 
     Args:
         config: ModelConfig
@@ -257,35 +252,23 @@ class Qwen3Model(nn.Module):
                 device=input_ids.device,
             ).unsqueeze(0).expand(b, -1)
 
-        """
-        TokenIDs to embeddings.
-        [batch_size, sequence_length] -> [batch_size, sequence_length, hidden_size]
-        """
+        # Token lookup expands [B,T] to [B,T,hidden].
         x = self.embed_tokens(input_ids)
 
-        """
-        RoPE: Rotary Position Embedding
-        Refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modular_qwen3.py for more details.
-        [batch_size, sequence_length, hidden_size] -> [batch_size, sequence_length, hidden_size]
-        """
+        # Compute rotation factors once per position and share across layers.
         cos, sin = self.rotary_emb(
             positions, x.dtype
         )
 
-        """
-        Transformer blocks.
-        [batch_size, sequence_length, hidden_size] -> [batch_size, sequence_length, hidden_size]
-        """
         for layer in self.layers:
             x = layer(x, cos, sin, mask, kv_cache=kv_cache, paged_context=paged_context)
 
-        """
-        Post-attention layernorm.
-        [batch_size, sequence_length, hidden_size] -> [batch_size, sequence_length, hidden_size]
-        """
         return self.norm(x)
 
 class Qwen3ForCausalLM(nn.Module):
+    """Project [B,T,hidden] to vocabulary logits. Packed last indices select
+    one hidden row per task before paying the vocabulary projection cost."""
+
     def __init__(self, config: ModelConfig):
         super().__init__()
 
@@ -315,7 +298,8 @@ class Qwen3ForCausalLM(nn.Module):
         last_token_indices: torch.Tensor | None = None,
     ):
         hidden_states = self.model(
-            input_ids, positions, kv_cache=kv_cache, paged_context = paged_context, mask=mask
+            input_ids, positions, kv_cache=kv_cache,
+            paged_context=paged_context, mask=mask,
         )
 
         if last_token_indices is not None:

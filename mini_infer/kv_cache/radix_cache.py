@@ -1,9 +1,9 @@
 from __future__ import annotations
-from itertools import count
-import heapq
 
+import heapq
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from itertools import count
 
 
 @dataclass(eq=False)
@@ -59,6 +59,11 @@ class InsertResult:
 
 
 class RadixCache:
+    """Compressed token edges map prefixes to canonical slots on the CPU.
+
+    A pin covers the path to the root. Only unpinned leaves may be removed,
+    returning indices to the caller for physical reclamation.
+    """
 
     def __init__(self):
         self.root = RadixNode()

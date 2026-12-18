@@ -1,0 +1,28 @@
+"""Run one of the book's self-contained Python experiments from the root."""
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+def run(number):
+    chapter = next(Path("docs/tutorial").glob(f"{number:02}-*.md"))
+    lab = chapter.read_text().split(f"## Lab {number:02} · ", 1)[1]
+    print(f"\n{number:02} · {lab.splitlines()[0]}", flush=True)
+    if number == 11:
+        args = ["-m", "examples.trace_request"]
+    else:
+        source = re.search(r"```python\n(.*?)\n```", lab, re.S)[1]
+        print(source, "\n", flush=True)
+        args = ["-c", source]
+    subprocess.run([sys.executable, *args], check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("number", type=int, choices=range(12), nargs="?")
+    choice = parser.parse_args().number
+    for n in range(12) if choice is None else [choice]:
+        run(n)

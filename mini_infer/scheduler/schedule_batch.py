@@ -5,6 +5,10 @@ from .request import Request
 
 @dataclass
 class ScheduleBatch:
+    """One scheduling decision. Only admitted_requests need cache attachment.
+
+    A partially processed prompt may need prefill across many decisions."""
+
     prefill_requests: list[Request] = field(
         default_factory=list
     )

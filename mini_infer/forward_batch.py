@@ -1,24 +1,24 @@
 from __future__ import annotations
+
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import Enum, auto
-from collections.abc import Sequence
 
 import torch
 
-from mini_infer.scheduler import Request
-from mini_infer.scheduler.prefill import PrefillChunk
-
-from mini_infer.kv_cache import KVCache
 from mini_infer.attention.base import AttentionContext
 from mini_infer.attention.metadata import (
     PagedAttentionMetadata,
 )
+from mini_infer.kv_cache import KVCache
+from mini_infer.scheduler import Request
+from mini_infer.scheduler.prefill import PrefillChunk
 
 
 class ForwardMode(Enum):
     PREFILL = auto()
     DECODE = auto()
-    # For prefill/decode mixed batch. Enssentially, they are the same type of task with different query length
+    # Mixed tasks have independent query lengths and sampling rules.
     MIXED = auto()
 
 
@@ -100,8 +100,7 @@ class ForwardTask:
                 "Decode requires a generated token"
             )
         # [prompt_ids..., output_ids...]
-        # output_ids are the tokens already generated. For this decode task, the goal is generate the next token.
-        # So the start is prompt_len + len(output_ids) - 1, end is prompt_len + len(output_ids). [start, end)
+        # The last sampled token still needs its own KV entry.
         end = (
             request.prompt_len
             + len(request.output_ids)
@@ -115,6 +114,11 @@ class ForwardTask:
 
 @dataclass
 class ForwardBatch:
+    """One forward with device tensors and CPU request references.
+
+    Packed inputs are [1,sum(query_lengths)]. Decode inputs are [B,1].
+    The scheduler may require several of these batches in a single step."""
+
     mode: ForwardMode
 
     requests: list[Request]

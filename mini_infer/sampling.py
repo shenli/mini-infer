@@ -1,5 +1,7 @@
 from dataclasses import dataclass
+
 import torch
+
 
 @dataclass(frozen=True)
 class SamplingParams:
@@ -12,8 +14,12 @@ class SamplingParams:
     ignore_eos: bool = False
 
     def __post_init__(self):
-        # TODO: Validate parameters.
-        ...
+        if self.max_new_tokens < 0 or self.top_k < 0:
+            raise ValueError("max_new_tokens and top_k must be non-negative")
+        if not 0 <= self.temperature < float("inf"):
+            raise ValueError("temperature must be finite and non-negative")
+        if not 0 < self.top_p <= 1:
+            raise ValueError("top_p must be in (0, 1]")
 
 
 def sample(
@@ -27,54 +33,35 @@ def sample(
     if params.temperature == 0:
         return logits.argmax(dim=-1)
 
-    # 2. Temperature scaling
-    """
-    Temperature scaling is a technique used to scale the logits by a temperature parameter. Higher temperature flattens the probability distribution; lower temperature sharpens it. 
-    The higher the temperature, the more random the sampling. This is used to control the randomness of the sampling. 
-    """
+    # Higher temperature flattens the distribution.
     logits = logits.float() / params.temperature
 
     # 3. Top-K filtering
     if params.top_k > 0:
         k = min(params.top_k, logits.size(-1))
 
-        values, indices = torch.topk(
-            logits, k, dim=-1
-        )
+        values, indices = torch.topk(logits, k, dim=-1)
 
-        logits = torch.full_like(
-            logits, float("-inf")
-        ).scatter_(-1, indices, values)
+        logits = torch.full_like(logits, float("-inf")).scatter_(-1, indices, values)
 
     # 4. Convert logits to probabilities
     probs = torch.softmax(logits, dim=-1)
 
     # 5. Top-P filtering
     if params.top_p < 1.0:
-        """
-        Top-P filtering is a technique used to filter out tokens with low probability. 
-        The higher the top-p, the more tokens are filtered out. This is used to control the diversity of the sampling. 
-        """
+        # Keep the shortest descending prefix reaching top_p mass.
         sorted_probs, sorted_indices = torch.sort(
             probs,
             descending=True,
             dim=-1,
         )
 
-        cumulative_probs = torch.cumsum(
-            sorted_probs, dim=-1
-        )
-        mask = (
-            cumulative_probs - sorted_probs
-        ) < params.top_p
+        cumulative_probs = torch.cumsum(sorted_probs, dim=-1)
+        mask = (cumulative_probs - sorted_probs) < params.top_p
 
         sorted_probs = sorted_probs * mask
 
-        probs = torch.zeros_like(probs).scatter_(
-            -1, sorted_indices, sorted_probs
-        )
+        probs = torch.zeros_like(probs).scatter_(-1, sorted_indices, sorted_probs)
 
     # 6. Sample
-    return torch.multinomial(
-        probs, num_samples=1
-    ).squeeze(-1)
+    return torch.multinomial(probs, num_samples=1).squeeze(-1)

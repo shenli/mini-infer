@@ -1,6 +1,5 @@
-from dataclasses import dataclass
-from itertools import accumulate
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 import torch
 
@@ -8,12 +7,8 @@ import torch
 @dataclass
 class PagedAttentionMetadata:
     """
-    This is metadata for FlashInfer, used in the decode stage.
-    The distribution of KV Cache of a batch. See: https://docs.flashinfer.ai/tutorials/kv_layout.html 
-    kv_indptr:      the start and end index of the Request in the slot list.
-    kv_indices:     flattened slices of the kv cache slots
-    last_page_len:  how many tokens on the last page. 0 < last_page_len <= page_size. 
-                    Now we use 1 page size, so it is always 1. If we use more than 1 in the future, this field will work. 
+    Device int32 offsets delimit request spans in the flat slot vector.
+    Each page holds one token, so all last-page lengths are one.
     Example:
         slot_lists = [
             [3, 7, 9, 12],  # Request A
@@ -97,7 +92,7 @@ class PackedPrefillMetadata:
     This is metadata for FlashInfer, used in the prefill stage
     """
     qo_indptr: torch.Tensor # GPU Tensor, for FlashInfer Kernel
-    query_offsets: tuple[int, ...]  # Python Tuple for CPU，Reference Backend can use slice from it directly
+    query_offsets: tuple[int, ...]  # CPU slices avoid a device round trip.
     last_token_indices: torch.Tensor # for LM Head
     kv_metadata: PagedAttentionMetadata
 
