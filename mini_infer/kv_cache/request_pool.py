@@ -1,10 +1,7 @@
 class ReqToTokenPool:
     """
-    From Logical Token Position to Physical slot index
-    the mapping: dict[int, list[int]]:
-        * key is infer request id
-        * the values in the list are physical slot index, the list index is the position of logical token in the request.
-    example:
+    CPU mapping from request ID to physical slots in logical token order.
+    Example:
         request_pool.register(100)
 
         request_pool.append(100, [0, 3, 6])

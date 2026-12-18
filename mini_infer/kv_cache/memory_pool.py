@@ -2,6 +2,11 @@ import torch
 
 
 class TokenToKVPool:
+    """Two device tensors [layers, capacity, KV heads, head dim].
+
+    The allocator controls reuse. Clearing a mapping leaves stale bytes here,
+    so callers must write each new slot before exposing it to attention.
+    """
 
     def __init__(
         self,

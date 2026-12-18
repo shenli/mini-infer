@@ -1,4 +1,6 @@
 class KVCacheAllocator:
+    """CPU free stack. Each allocated index addresses all layers for one token.
+    """
 
     def __init__(self, capacity: int):
         if capacity <= 0:

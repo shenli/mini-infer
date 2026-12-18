@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Why a captured address can write to a different slot",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      578
+    ]
+  },
+  "participants": [
+    {
+      "id": "cpu",
+      "type": "frontend",
+      "label": "Runner",
+      "sublabel": "current indices"
+    },
+    {
+      "id": "buf",
+      "type": "database",
+      "label": "Write slots",
+      "sublabel": "address 0xF000"
+    },
+    {
+      "id": "gpu",
+      "type": "backend",
+      "label": "Graph",
+      "sublabel": "decode forward"
+    },
+    {
+      "id": "pool",
+      "type": "database",
+      "label": "KV pool",
+      "sublabel": "indexed storage"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "cpu",
+      "to": "buf",
+      "label": "Copy [128, 37, 256, 91]",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "cpu",
+      "to": "gpu",
+      "label": "Replay step 1",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "buf",
+      "to": "gpu",
+      "label": "First ID is 128",
+      "variant": "return",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "gpu",
+      "to": "pool",
+      "label": "Write slot 128",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "cpu",
+      "to": "buf",
+      "label": "Copy [129, 38, 257, 92]",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "cpu",
+      "to": "gpu",
+      "label": "Replay step 2",
+      "variant": "emphasis",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "buf",
+      "to": "gpu",
+      "label": "First ID is 129",
+      "variant": "return",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "gpu",
+      "to": "pool",
+      "label": "Write slot 129",
+      "variant": "default",
+      "y": 495
+    }
+  ]
+}

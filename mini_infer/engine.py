@@ -1,30 +1,43 @@
+from collections.abc import Callable, Sequence
+from itertools import count
+
 import torch
 from transformers import AutoTokenizer, GenerationConfig
-from collections.abc import Callable
-from itertools import count
-from collections.abc import Sequence
 
-
-from mini_infer.sampling import sample, SamplingParams
-from mini_infer.models.weights import load_model
-from mini_infer.config import EngineConfig
-from mini_infer.kv_cache import KVCache, ContiguousKVCache, KVCacheAllocator, PreallocatedKVCache, PagedKVCache, ReqToTokenPool, TokenToKVPool
-from mini_infer.scheduler import Request, RequestStatus, Scheduler
-from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
-from mini_infer.attention.packed_reference import ReferencePackedPrefillAttentionBackend
-from mini_infer.attention.flashinfer_backend import FlashInferAttentionBackend, FlashInferPackedPrefillBackend
-from mini_infer.model_runner import ModelRunner
-from mini_infer.forward_batch import ForwardMode
-from mini_infer.kv_cache.radix_cache import RadixCache
-from mini_infer.kv_cache.manager import (
-    PagedKVCacheManager,
+from mini_infer.attention.flashinfer_backend import (
+    FlashInferAttentionBackend,
+    FlashInferPackedPrefillBackend,
 )
-from mini_infer.scheduler.prefill import PrefillChunk
+from mini_infer.attention.packed_reference import ReferencePackedPrefillAttentionBackend
+from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
+from mini_infer.config import EngineConfig
 from mini_infer.cuda_graph_runner import (
     CUDAGraphManager,
 )
+from mini_infer.forward_batch import ForwardMode
+from mini_infer.kv_cache import (
+    ContiguousKVCache,
+    KVCache,
+    PagedKVCache,
+    PreallocatedKVCache,
+)
+from mini_infer.kv_cache.manager import (
+    PagedKVCacheManager,
+)
+from mini_infer.model_runner import ModelRunner
+from mini_infer.models.weights import load_model
+from mini_infer.sampling import SamplingParams, sample
+from mini_infer.scheduler import Request, RequestStatus, Scheduler
+from mini_infer.scheduler.prefill import PrefillChunk
+
 
 class Engine:
+    """Own one loaded model and its pools across many requests.
+
+    Static generation keeps its cache local. Continuous generation attaches
+    caches at admission and detaches them only after scheduler removal.
+    """
+
     def __init__(self, config: EngineConfig):
         self.config = config
 
@@ -100,7 +113,7 @@ class Engine:
                 raise ValueError(
                     "Prefix cache requires packed prefill"
                 )
-            # self._init_radix_cache()
+
         
 
     def _init_scheduler(self):
@@ -196,6 +209,7 @@ class Engine:
             packed_prefill_backend=packed_prefill_backend,
             kv_cache_manager=self.kv_cache_manager,
             cuda_graph_manager=self.cuda_graph_manager,
+            enable_batched_kv_write=self.config.enable_batched_kv_write,
         )
 
         self.request_ids = count()
@@ -337,7 +351,7 @@ class Engine:
         on_step: Callable[[int], None] | None = None,
     ) -> list[str]:
         """
-        Generate text in batch. This is a more efficient way to generate text for multiple prompts at once.
+        Generate a fixed batch with equal tokenized prompt lengths.
         """
 
         if (
@@ -398,7 +412,9 @@ class Engine:
         
         try:
             for _ in range(max_new_tokens):
-                logits = self.model(input_ids, last_token_only=True, kv_cache=kv_cache)[:, -1, :]
+                logits = self.model(
+                    input_ids, last_token_only=True, kv_cache=kv_cache
+                )[:, -1, :]
                 next_tokens = sample(logits, params)
 
                 generated_count = 0
@@ -427,7 +443,9 @@ class Engine:
             if kv_cache is not None:
                 kv_cache.release()
         
-        return [self.tokenizer.decode(output_ids[i], skip_special_tokens=True) for i in range(batch_size)]
+        return [
+            self.tokenizer.decode(ids, skip_special_tokens=True) for ids in output_ids
+        ]
 
     def add_request(
         self,
@@ -435,7 +453,7 @@ class Engine:
         params: SamplingParams,
     ) -> Request:
         """
-        This is for continous batching
+        Enqueue a request. Zero-output requests finish without admission.
         """
         if not self.config.enable_kv_cache:
             raise ValueError(
@@ -479,6 +497,11 @@ class Engine:
 
     @torch.inference_mode()
     def step(self) -> list[Request]:
+        """Run one scheduler iteration and return only newly finished requests.
+
+        A step can issue several forwards. A partial prompt consumes budget
+        without emitting a token. The caller retains each Request for streaming.
+        """
 
         batch = self.scheduler.schedule()
 

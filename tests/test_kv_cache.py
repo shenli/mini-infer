@@ -1,23 +1,29 @@
-import torch
 import pytest
+import torch
 
-from mini_infer.config import ModelConfig
-from mini_infer.models.qwen3 import Qwen3ForCausalLM
-from mini_infer.kv_cache import ContiguousKVCache, KVCacheAllocator, ReqToTokenPool, TokenToKVPool, PagedKVCache, PaddedDecodeKVCache
-from mini_infer.kv_cache.manager import (
-    PagedKVCacheManager,
-)
 from mini_infer.attention.context import (
     StaticPagedDecodeContext,
 )
-
-from mini_infer.model_runner import ModelRunner
-from mini_infer.forward_batch import ForwardMode 
-from mini_infer.scheduler import Request, RequestStatus
-from mini_infer.sampling import SamplingParams
-
-from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
 from mini_infer.attention.metadata import PagedAttentionMetadata
+from mini_infer.attention.paged_reference import ReferencePagedAttentionBackend
+from mini_infer.config import ModelConfig
+from mini_infer.forward_batch import ForwardMode
+from mini_infer.kv_cache import (
+    ContiguousKVCache,
+    KVCacheAllocator,
+    PaddedDecodeKVCache,
+    PagedKVCache,
+    ReqToTokenPool,
+    TokenToKVPool,
+)
+from mini_infer.kv_cache.manager import (
+    PagedKVCacheManager,
+)
+from mini_infer.model_runner import ModelRunner
+from mini_infer.models.qwen3 import Qwen3ForCausalLM
+from mini_infer.sampling import SamplingParams
+from mini_infer.scheduler import Request, RequestStatus
+
 
 def tiny_config():
     return ModelConfig(

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 314" width="960" height="314" role="img">
+<title>A slot identifies one token across every layer</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">A slot identifies one token across every layer</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 12</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="342" y="95" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Keys</text>
+<text x="196" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">0</text>
+<rect x="162" y="137" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="162" y="176" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="162" y="215" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="269" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">1</text>
+<rect x="235" y="137" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="269.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<rect x="235" y="176" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="269.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<rect x="235" y="215" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="269.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<text x="342" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">2</text>
+<rect x="308" y="137" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="308" y="176" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="308" y="215" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="415" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">3</text>
+<rect x="381" y="137" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="415.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<rect x="381" y="176" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="415.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<rect x="381" y="215" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="415.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<text x="488" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">4</text>
+<rect x="454" y="137" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="488.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<rect x="454" y="176" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="488.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<rect x="454" y="215" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="488.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<text x="741" y="95" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">Values</text>
+<text x="595" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">0</text>
+<rect x="561" y="137" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="561" y="176" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="561" y="215" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="668" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">1</text>
+<rect x="634" y="137" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="668.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<rect x="634" y="176" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="668.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<rect x="634" y="215" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="668.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<text x="741" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">2</text>
+<rect x="707" y="137" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="707" y="176" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="707" y="215" width="69" height="35" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="814" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">3</text>
+<rect x="780" y="137" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="814.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<rect x="780" y="176" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="814.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<rect x="780" y="215" width="69" height="35" rx="3" fill="#006954" stroke="none"/>
+<text x="814.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#fff">A₀</text>
+<text x="887" y="125" font-size="17" text-anchor="middle" font-weight="700" fill="#50657a">4</text>
+<rect x="853" y="137" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="887.5" y="160.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<rect x="853" y="176" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="887.5" y="199.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<rect x="853" y="215" width="69" height="35" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="887.5" y="238.62" font-size="18" text-anchor="middle" font-weight="700" fill="#2058a0">A₁</text>
+<text x="28" y="161" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Layer 0</text>
+<text x="28" y="200" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Layer 1</text>
+<text x="28" y="239" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Layer L − 1</text>
+<text x="28" y="290" font-size="18" text-anchor="start" font-weight="700" fill="#006954">Slot 3 always belongs to A₀ here. Each layer stores its own key and value.</text>
+</g>
+</svg>

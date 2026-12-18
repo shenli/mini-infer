@@ -1,0 +1,46 @@
+html { background: #fff; color: #172e42; }
+body { max-width: 50rem; margin: auto; padding: 2rem; font: 18px/1.55 Georgia, serif; }
+header, nav, h1, h2, table, .subtitle { font-family: "Helvetica Neue", Arial, sans-serif; }
+header { padding-top: 2rem; border-top: 8px solid #147264; }
+header h1 { font-size: 2.4em; line-height: 1.12; max-width: 18em; }
+.subtitle { font-size: 1.35em; color: #147264; }
+nav ul { padding: 0; list-style: none; }
+nav li { padding: .24em 0; border-bottom: 1px solid #c8d7dc; }
+h1 { font-size: 1.8em; line-height: 1.15; margin: 1em 0 .5em; }
+h2 { font-size: 1.24em; color: #096257; margin: 1.1em 0 .25em; }
+a { color: #14568e; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.trace { padding: .6rem 0; border-block: 1px solid #c8d7dc; margin: .6rem 0 1.5rem; }
+.trace summary { font: 600 1rem/1.5 system-ui, sans-serif; color: #096257; cursor: pointer; }
+.trace[open] { overflow-x: auto; }
+.trace img { min-width: min(100%, 58rem); background: white; }
+@media screen and (max-width: 46rem) {
+  body { padding: 1rem; overflow-wrap: anywhere; }
+  table { display: block; overflow-x: auto; overflow-wrap: normal; }
+  .trace img { min-width: 54rem; }
+}
+img, svg { width: 100%; height: auto; display: block; margin: 1em 0 .4em; }
+p:has(img), p:has(svg) { break-after: avoid; margin-bottom: .15em; }
+p:has(img) + p, p:has(svg) + p { margin-top: 0; color: #395674; font-size: .93em; }
+code { font: .88em Menlo, monospace; overflow-wrap: anywhere; }
+pre { background: #eef4f8; padding: .85em; white-space: pre-wrap; font-size: .92em; }
+table { border-collapse: collapse; font-size: .9em; width: 100%; }
+th, td { text-align: left; padding: .4em; border-bottom: 1px solid #bacbd3; }
+th { background: #daf1eb; }
+@page { size: A4; margin: 17mm 18mm 19mm;
+  @bottom-left { content: "MINI-INFER     /     M0 – M10"; font: 9pt Arial; color: #466179; }
+  @bottom-right { content: counter(page); font: bold 10pt Arial; color: #147264; }
+}
+@media print {
+  .trace { display: none; }
+  body { font-size: 11.7pt; line-height: 1.38; margin: 0; padding: 0; max-width: none;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body > h1 { break-before: page; margin-top: 0; }
+  /* Keep the scheduling chart and the explanation of its four bars together. */
+  #read-the-experiment--where-did-the-time-go { break-before: page; }
+  h1, h2 { break-after: avoid; }
+  p { orphans: 3; widows: 3; margin: .7em 0; }
+  pre, tr, img, svg, p:has(img), p:has(svg) { break-inside: avoid; }
+  pre { font-size: 9.8pt; }
+  nav li { padding: .39em; }
+  a { text-decoration: none; }
+}

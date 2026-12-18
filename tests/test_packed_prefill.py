@@ -1,21 +1,33 @@
 import pytest
 import torch
+from test_kv_cache import tiny_config
 
 from mini_infer.attention.metadata import (
     PackedPrefillMetadata,
 )
-
+from mini_infer.attention.packed_reference import (
+    ReferencePackedPrefillAttentionBackend,
+)
 from mini_infer.forward_batch import (
+    ForwardMode,
     pack_prefill_inputs,
 )
-
-from mini_infer.models.qwen3 import (
-    Qwen3ForCausalLM,
+from mini_infer.kv_cache import (
+    KVCacheAllocator,
+    PagedKVCache,
+    ReqToTokenPool,
+    TokenToKVPool,
 )
-
 from mini_infer.kv_cache.manager import (
     PagedKVCacheManager,
 )
+from mini_infer.model_runner import ModelRunner
+from mini_infer.models.qwen3 import (
+    Qwen3ForCausalLM,
+)
+from mini_infer.sampling import SamplingParams
+from mini_infer.scheduler import Request, RequestStatus
+
 
 def test_packed_prefill_metadata():
 
@@ -104,7 +116,6 @@ def test_pack_prefill_inputs():
         0, 1,
     ]]
 
-from test_kv_cache import tiny_config
 
 
 @torch.inference_mode()
@@ -151,19 +162,6 @@ def test_packed_last_token_logits():
         rtol=1e-4,
     )
 
-from mini_infer.attention.packed_reference import (
-    ReferencePackedPrefillAttentionBackend,
-)
-from mini_infer.forward_batch import ForwardMode
-from mini_infer.kv_cache import (
-    KVCacheAllocator,
-    PagedKVCache,
-    ReqToTokenPool,
-    TokenToKVPool,
-)
-from mini_infer.model_runner import ModelRunner
-from mini_infer.sampling import SamplingParams
-from mini_infer.scheduler import Request, RequestStatus
 
 
 @torch.inference_mode()

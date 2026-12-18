@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Two ways to run a scheduled pair",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Input / output"
+        },
+        "backend": {
+          "label": "Operation"
+        },
+        "database": {
+          "label": "Stored data"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "split",
+      "label": "Separate calls"
+    },
+    {
+      "id": "planning",
+      "label": "CPU scheduler"
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed enabled"
+    }
+  ],
+  "mainPath": [
+    "batch",
+    "choice",
+    "pack",
+    "single",
+    "sample"
+  ],
+  "nodes": [
+    {
+      "id": "batch",
+      "lane": "planning",
+      "col": 0,
+      "label": "ScheduleBatch",
+      "sublabel": "D ready, P admitted",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "choice",
+      "lane": "planning",
+      "col": 1,
+      "label": "Mix tasks?",
+      "sublabel": "both types present",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "pack",
+      "lane": "mixed",
+      "col": 1,
+      "label": "Pack D + P",
+      "sublabel": "IDs [1, 3]",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "single",
+      "lane": "mixed",
+      "col": 2,
+      "label": "One forward",
+      "sublabel": "rows 0 and 2",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "sample",
+      "lane": "mixed",
+      "col": 3,
+      "label": "Sample twice",
+      "sublabel": "D and final P",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "decode",
+      "lane": "split",
+      "col": 1,
+      "label": "Decode D",
+      "sublabel": "IDs [1, 1]",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "prompt",
+      "lane": "split",
+      "col": 2,
+      "label": "Prefill P",
+      "sublabel": "IDs [1, 2]",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "separate",
+      "lane": "split",
+      "col": 3,
+      "label": "Two outputs",
+      "sublabel": "one per call",
+      "type": "frontend",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "batch-choice",
+      "from": "batch",
+      "to": "choice",
+      "label": "plan",
+      "variant": "default"
+    },
+    {
+      "id": "choice-pack",
+      "from": "choice",
+      "to": "pack",
+      "label": "yes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pack-single",
+      "from": "pack",
+      "to": "single",
+      "label": "submit",
+      "variant": "default"
+    },
+    {
+      "id": "single-sample",
+      "from": "single",
+      "to": "sample",
+      "label": "logits",
+      "variant": "default"
+    },
+    {
+      "id": "choice-decode",
+      "from": "choice",
+      "to": "decode",
+      "label": "no",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "decode-prompt",
+      "from": "decode",
+      "to": "prompt",
+      "label": "then",
+      "variant": "default"
+    },
+    {
+      "id": "prompt-separate",
+      "from": "prompt",
+      "to": "separate",
+      "label": "finish",
+      "variant": "default"
+    }
+  ]
+}

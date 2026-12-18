@@ -41,7 +41,7 @@ environments = [
 testpaths = ["tests"]
 markers = [
     "cuda: requires an NVIDIA CUDA device",
-    "integration: requires pretrained model weights",
+    "integration: requires pretrained model weights or CUDA",
 ]
 
 [tool.ruff]

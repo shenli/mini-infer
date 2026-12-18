@@ -1,30 +1,30 @@
-import pytest
-import torch
 from dataclasses import replace
 
-from mini_infer.attention.metadata import (
-    PagedAttentionMetadata,
-    PackedPrefillMetadata,
-)
-from mini_infer.attention.paged_reference import (
-    ReferencePagedAttentionBackend,
-)
+import pytest
+import torch
+from test_kv_cache import tiny_config
+
 from mini_infer.attention.flashinfer_backend import (
     FlashInferAttentionBackend,
     FlashInferPackedPrefillBackend,
 )
-from mini_infer.kv_cache import TokenToKVPool
-
+from mini_infer.attention.metadata import (
+    PackedPrefillMetadata,
+    PagedAttentionMetadata,
+)
 from mini_infer.attention.packed_reference import (
     ReferencePackedPrefillAttentionBackend,
 )
+from mini_infer.attention.paged_reference import (
+    ReferencePagedAttentionBackend,
+)
 from mini_infer.config import EngineConfig
 from mini_infer.engine import Engine
+from mini_infer.kv_cache import TokenToKVPool
 from mini_infer.sampling import SamplingParams
 
-from test_kv_cache import tiny_config
 
-
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),
@@ -113,6 +113,7 @@ def test_flashinfer_matches_reference():
         )
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),
@@ -209,6 +210,7 @@ def test_flashinfer_packed_prefill_matches_reference():
         )
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),
@@ -291,6 +293,7 @@ def test_flashinfer_prefill_decode_lifecycle():
     assert engine.request_pool.mapping == {}
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),

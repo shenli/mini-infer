@@ -113,6 +113,7 @@ def make_engine(tokens, enable_kv_cache=True, kv_cache_type="contiguous"):
     engine.config = EngineConfig(
         device="cpu",
         enable_kv_cache=enable_kv_cache,
+        kv_cache_type=kv_cache_type,
     )
     engine.model = FakeModel(tokens).eval()
     engine.tokenizer = FakeTokenizer()
@@ -346,3 +347,23 @@ def test_max_sequence_length_with_cache():
 
     assert result == "5 6"
     assert len(engine.model.calls) == 2
+
+@pytest.mark.parametrize("field", ["attention_backend", "prefill_backend"])
+def test_flashinfer_rejects_cpu_before_import(field):
+    with pytest.raises(ValueError, match="FlashInfer requires CUDA"):
+        EngineConfig(device="cpu", kv_cache_type="paged", **{field: "flashinfer"})
+
+
+def test_invalid_batched_write_backend():
+    with pytest.raises(ValueError, match="paged decode"):
+        EngineConfig(device="cpu", enable_batched_kv_write=True)
+
+
+def test_zero_output_never_queued():
+    engine = make_engine([])
+    engine.kv_cache_manager = engine.cuda_graph_manager = None
+    engine._init_scheduler()
+    request = engine.add_request("hello", SamplingParams(max_new_tokens=0))
+    assert request.is_finished()
+    assert not engine.has_pending_requests()
+    assert engine.model.calls == []

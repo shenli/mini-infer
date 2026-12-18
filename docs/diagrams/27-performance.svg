@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 292" width="960" height="292" role="img">
+<title>M10 · End-to-end output tokens/s</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">M10 · End-to-end output tokens/s</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 27</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28" y="104" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Eager execution</text>
+<rect x="287" y="83" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="83" width="252.74" height="26" rx="0" fill="#50657a" stroke="none"/>
+<text x="930" y="104" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#50657a">478.16</text>
+<text x="28" y="158" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Sparse buckets</text>
+<rect x="287" y="137" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="137" width="428.29" height="26" rx="0" fill="#2058a0" stroke="none"/>
+<text x="930" y="158" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#2058a0">810.31</text>
+<text x="28" y="212" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Dense buckets</text>
+<rect x="287" y="191" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="191" width="512.0" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="930" y="212" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#006954">968.67</text>
+<text x="28" y="260" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">RTX 4070 Ti SUPER · Qwen3-0.6B · BF16 · 32 arrivals at zero · median of 5.</text>
+</g>
+</svg>

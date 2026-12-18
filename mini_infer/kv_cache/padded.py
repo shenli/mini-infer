@@ -6,8 +6,7 @@ from .base import KVCache
 
 class PaddedDecodeKVCache(KVCache):
     """
-    This is an adapter which can pad the caches of the request to make them all the same shape. 
-    Then they can run in the same model forward.
+    Pad dense histories to a common length. The runner masks unused columns.
     """
 
     def __init__(self, caches: list[KVCache]):

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Seven prompt tokens under a four-query budget",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "a",
+      "type": "frontend",
+      "label": "Stream A",
+      "sublabel": "one decode"
+    },
+    {
+      "id": "cpu",
+      "type": "backend",
+      "label": "Scheduler",
+      "sublabel": "budget 4"
+    },
+    {
+      "id": "b",
+      "type": "frontend",
+      "label": "Prompt B",
+      "sublabel": "seven positions"
+    },
+    {
+      "id": "sample",
+      "type": "backend",
+      "label": "Sampler",
+      "sublabel": "first output"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "cpu",
+      "to": "a",
+      "label": "Step 1 · decode",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "cpu",
+      "to": "b",
+      "label": "Process 0 to 2",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "b",
+      "to": "cpu",
+      "label": "Cursor 3",
+      "variant": "return",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "cpu",
+      "to": "a",
+      "label": "Step 2 · decode",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "cpu",
+      "to": "b",
+      "label": "Process 3 to 5",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "b",
+      "to": "cpu",
+      "label": "Cursor 6",
+      "variant": "return",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "cpu",
+      "to": "a",
+      "label": "Step 3 · decode",
+      "variant": "default",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "cpu",
+      "to": "b",
+      "label": "Process 6",
+      "variant": "default",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "b",
+      "to": "sample",
+      "label": "Prompt complete",
+      "variant": "emphasis",
+      "y": 541
+    }
+  ]
+}

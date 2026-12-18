@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "What changes while a request is running?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "frontend",
+      "label": "Caller",
+      "sublabel": "prompt + limit"
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "Scheduler",
+      "sublabel": "request states"
+    },
+    {
+      "id": "run",
+      "type": "backend",
+      "label": "Runner",
+      "sublabel": "model calls"
+    },
+    {
+      "id": "pool",
+      "type": "database",
+      "label": "KV manager",
+      "sublabel": "slot lifetime"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "user",
+      "to": "plan",
+      "label": "Queue as WAITING",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "plan",
+      "to": "run",
+      "label": "Admit as RUNNING",
+      "variant": "emphasis",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "run",
+      "to": "pool",
+      "label": "Reserve prompt slots",
+      "variant": "default",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "run",
+      "to": "plan",
+      "label": "Prompt incomplete",
+      "variant": "return",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "plan",
+      "to": "run",
+      "label": "Finish prefill",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "run",
+      "to": "plan",
+      "label": "First sample",
+      "variant": "return",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "plan",
+      "to": "run",
+      "label": "Decode to stop",
+      "variant": "default",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "run",
+      "to": "plan",
+      "label": "FINISHED",
+      "variant": "return",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "plan",
+      "to": "user",
+      "label": "Completed request",
+      "variant": "return",
+      "y": 541
+    }
+  ]
+}

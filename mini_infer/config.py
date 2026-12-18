@@ -71,6 +71,11 @@ def detect_device() -> str:
 
 @dataclass
 class EngineConfig:
+    """Engine-wide policy. The scheduler and KV pool use separate budgets.
+
+    kv_cache_capacity bounds physical paged slots. max_num_batched_tokens
+    bounds query work in one step, including one token per decoding request.
+    """
     model_name: str = "Qwen/Qwen3-0.6B"
     device: str = "auto"
     dtype: torch.dtype = torch.float32
@@ -80,8 +85,8 @@ class EngineConfig:
     max_batch_tokens: int = 512
     max_cache_tokens: int = 4096
 
+    # Legacy field. The implementation always maps one token to one page.
     page_size: int = 16
-    attention_backend: str = "naive"
 
     enable_kv_cache: bool = True
     kv_cache_type: Literal[
@@ -125,3 +130,20 @@ class EngineConfig:
     def __post_init__(self):
         if self.device == "auto":
             self.device = detect_device()
+
+        if self.dtype not in (torch.float32, torch.float16, torch.bfloat16):
+            raise ValueError("Use torch.float32, torch.float16 or torch.bfloat16")
+        if self.attention_backend not in ("naive", "paged_reference", "flashinfer"):
+            raise ValueError("Unknown decode attention backend")
+        if self.prefill_backend not in ("grouped", "packed_reference", "flashinfer"):
+            raise ValueError("Unknown prefill backend")
+        paged = self.enable_kv_cache and self.kv_cache_type == "paged"
+        if self.enable_batched_kv_write and (
+            not paged or self.attention_backend == "naive"
+        ):
+            raise ValueError("Batched KV write requires a paged decode backend")
+        if "flashinfer" in (self.attention_backend, self.prefill_backend):
+            if not paged or torch.device(self.device).type != "cuda":
+                raise ValueError("FlashInfer requires CUDA and paged KV cache")
+            if self.dtype not in (torch.float16, torch.bfloat16):
+                raise ValueError("FlashInfer requires FP16 or BF16")

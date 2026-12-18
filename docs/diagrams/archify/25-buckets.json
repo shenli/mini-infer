@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Decode dispatch with graph sizes 1, 2 and 4",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Input / output"
+        },
+        "backend": {
+          "label": "Operation"
+        },
+        "database": {
+          "label": "Runner state"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "cpu",
+      "label": "Runner"
+    },
+    {
+      "id": "graph",
+      "label": "Graph manager"
+    },
+    {
+      "id": "gpu",
+      "label": "GPU"
+    }
+  ],
+  "mainPath": [
+    "plan",
+    "match",
+    "lookup",
+    "capture",
+    "copy",
+    "replay",
+    "commit"
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "lane": "cpu",
+      "col": 0,
+      "label": "Decode batch",
+      "sublabel": "B live requests",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "match",
+      "lane": "cpu",
+      "col": 1,
+      "label": "Eligible?",
+      "sublabel": "exact size + limits",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "lookup",
+      "lane": "graph",
+      "col": 1,
+      "label": "Find runner",
+      "sublabel": "keyed by B",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "capture",
+      "lane": "graph",
+      "col": 2,
+      "label": "Capture",
+      "sublabel": "warm up first",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "copy",
+      "lane": "graph",
+      "col": 3,
+      "label": "Copy inputs",
+      "sublabel": "stable addresses",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "replay",
+      "lane": "gpu",
+      "col": 3,
+      "label": "Replay",
+      "sublabel": "recorded kernels",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "eager",
+      "lane": "gpu",
+      "col": 1,
+      "label": "Eager",
+      "sublabel": "regular forward",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "commit",
+      "lane": "gpu",
+      "col": 4,
+      "label": "Logits",
+      "sublabel": "one row per task",
+      "type": "frontend",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "plan-match",
+      "from": "plan",
+      "to": "match",
+      "label": "check",
+      "variant": "default"
+    },
+    {
+      "id": "match-lookup",
+      "from": "match",
+      "to": "lookup",
+      "label": "B = 2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lookup-capture",
+      "from": "lookup",
+      "to": "capture",
+      "label": "first call",
+      "variant": "default"
+    },
+    {
+      "id": "capture-copy",
+      "from": "capture",
+      "to": "copy",
+      "label": "ready",
+      "variant": "default"
+    },
+    {
+      "id": "lookup-copy",
+      "from": "lookup",
+      "to": "copy",
+      "label": "reuse",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "copy-replay",
+      "from": "copy",
+      "to": "replay",
+      "label": "launch",
+      "variant": "default"
+    },
+    {
+      "id": "match-eager",
+      "from": "match",
+      "to": "eager",
+      "label": "B = 3",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "replay-commit",
+      "from": "replay",
+      "to": "commit",
+      "label": "return",
+      "variant": "default"
+    },
+    {
+      "id": "eager-commit",
+      "from": "eager",
+      "to": "commit",
+      "label": "return",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ]
+}

@@ -2,13 +2,13 @@ from types import SimpleNamespace
 
 import pytest
 import torch
+from test_kv_cache import tiny_config
 
 from mini_infer.config import EngineConfig
 from mini_infer.engine import Engine
 from mini_infer.models.qwen3 import Qwen3ForCausalLM
 from mini_infer.sampling import SamplingParams
 
-from test_kv_cache import tiny_config
 
 class FakeTokenizer:
 
@@ -25,7 +25,7 @@ class FakeTokenizer:
             ]
         )
 
-def make_prefix_engine(capacity):
+def make_prefix_engine(capacity, **options):
 
     torch.manual_seed(42)
 
@@ -41,6 +41,7 @@ def make_prefix_engine(capacity):
         enable_prefix_cache=True,
         prefill_backend="packed_reference",
         attention_backend="paged_reference",
+        **options,
     )
 
     engine.model = Qwen3ForCausalLM(

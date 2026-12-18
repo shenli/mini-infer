@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 351" width="960" height="351" role="img">
+<title>Logical order and physical storage</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Logical order and physical storage</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 13</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="26" y="121" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">A reads</text>
+<rect x="204" y="87" width="96" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="252.0" y="115.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₀</text>
+<path d="M252 131C252 174 579 158 579 204" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round"/>
+<path d="M252 131C252 174 579 158 579 204" stroke="#006954" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path transform="translate(579 204) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="419" y="87" width="96" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="467.0" y="115.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₁</text>
+<path d="M467 131C467 174 341 158 341 204" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round"/>
+<path d="M467 131C467 174 341 158 341 204" stroke="#006954" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path transform="translate(341 204) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="634" y="87" width="96" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="682.0" y="115.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₂</text>
+<path d="M682 131C682 174 817 158 817 204" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round"/>
+<path d="M682 131C682 174 817 158 817 204" stroke="#006954" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path transform="translate(817 204) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="28" y="233" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Pool</text>
+<text x="28" y="309" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">After reuse</text>
+<text x="222" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 0</text>
+<rect x="168" y="206" width="108" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="222.0" y="234.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B₁</text>
+<rect x="168" y="281" width="108" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="222.0" y="309.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B₁</text>
+<text x="341" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 1</text>
+<rect x="287" y="206" width="108" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="341.0" y="234.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₁</text>
+<rect x="287" y="281" width="108" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="460" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 2</text>
+<rect x="406" y="206" width="108" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="406" y="281" width="108" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="579" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 3</text>
+<rect x="525" y="206" width="108" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="579.0" y="234.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₀</text>
+<rect x="525" y="281" width="108" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="698" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 4</text>
+<rect x="644" y="206" width="108" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="698.0" y="234.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<rect x="644" y="281" width="108" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="698.0" y="309.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B₀</text>
+<text x="817" y="272" font-size="16" text-anchor="middle" font-weight="400" fill="#50657a">slot 5</text>
+<rect x="763" y="206" width="108" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="817.0" y="234.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A₂</text>
+<rect x="763" y="281" width="108" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="817.0" y="309.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">C₀</text>
+</g>
+</svg>

@@ -4,6 +4,8 @@ from mini_infer.kv_cache.base import KVCache
 
 
 class ContiguousKVCache(KVCache):
+    """Grow per-layer [B,Hkv,T,D] tensors by copying history on each append.
+    """
 
     def __init__(self, num_layers: int):
         self.keys: list[torch.Tensor | None] = [

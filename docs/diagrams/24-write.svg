@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 294" width="960" height="294" role="img">
+<title>One indexed write per tensor and layer</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">One indexed write per tensor and layer</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 24</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="26" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Per request</text>
+<text x="26" y="143" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Two separate updates</text>
+<rect x="286" y="95" width="64" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="318.0" y="123.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">A</text>
+<path d="M350 117L376 117" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(376 117) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="377" y="95" width="46" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="400.0" y="123.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<rect x="434" y="95" width="64" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="466.0" y="123.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B</text>
+<path d="M498 117L524 117" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(524 117) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="525" y="95" width="46" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="548.0" y="123.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">6</text>
+<path d="M25 176L932 176" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="26" y="223" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Batched</text>
+<text x="26" y="248" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">One index vector</text>
+<rect x="286" y="200" width="122" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="347.0" y="228.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">[A, B]</text>
+<path d="M408 222L450 222" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(450 222) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="451" y="200" width="121" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="511.5" y="228.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">[5, 6]</text>
+<text x="632" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">A writes 5, then B writes 6</text>
+<text x="632" y="143" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Each request advances its length.</text>
+<text x="632" y="223" font-size="20" text-anchor="start" font-weight="700" fill="#006954">index_copy_</text>
+<text x="632" y="248" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Commit lengths after all layers.</text>
+</g>
+</svg>

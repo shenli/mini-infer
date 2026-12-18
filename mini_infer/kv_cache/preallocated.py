@@ -4,6 +4,8 @@ from mini_infer.kv_cache.base import KVCache
 
 
 class PreallocatedKVCache(KVCache):
+    """Reserve [L,B,Hkv,capacity,D] once per K/V and expose only written slices.
+    """
 
     def __init__(
         self,

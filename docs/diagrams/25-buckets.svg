@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="960" height="338" role="img">
+<title>Decode dispatch with graph sizes 1, 2 and 4</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Decode dispatch with graph sizes 1, 2 and 4</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 25</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="27" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Decode batch</text>
+<text x="27" y="143" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Check size and limits</text>
+<path d="M214 121L265 121" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(265 121) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="266" y="98" width="157" height="48" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="344.5" y="128.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">Eligible?</text>
+<path d="M423 121L530 121" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(530 121) rotate(0)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="476" y="107" font-size="17" text-anchor="middle" font-weight="700" fill="#006954">B = 2</text>
+<text x="540" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#006954">Find runner</text>
+<text x="540" y="143" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Exact size match</text>
+<path d="M701 121L778 121" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(778 121) rotate(0)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="736" y="105" font-size="16" text-anchor="middle" font-weight="700" fill="#006954">cold</text>
+<text x="789" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#006954">Capture</text>
+<text x="789" y="143" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">Warm up × 3</text>
+<path d="M850 157L850 233" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(850 233) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<path d="M590 157V192H792V233" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(792 233) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="675" y="181" font-size="17" text-anchor="middle" font-weight="700" fill="#006954">already warm</text>
+<rect x="748" y="234" width="184" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="840.0" y="262.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">Copy inputs</text>
+<path d="M748 256L682 256" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(682 256) rotate(180)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="516" y="234" width="166" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="599.0" y="262.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">Replay</text>
+<path d="M344 146L344 233" stroke="#a63b13" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(344 233) rotate(90)" fill="#a63b13" d="M0 0L-10 -5V5Z"/>
+<text x="360" y="196" font-size="18" text-anchor="start" font-weight="700" fill="#a63b13">B = 3</text>
+<rect x="264" y="234" width="160" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="344.0" y="262.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">Eager</text>
+<path d="M344 278V308H599V278" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M344 308L215 308" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(215 308) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="200" y="314" font-size="18" text-anchor="end" font-weight="700" fill="#152f43">Next-token logits</text>
+</g>
+</svg>

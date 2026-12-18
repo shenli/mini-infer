@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Why three predictions require only two decode steps",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "Caller",
+      "sublabel": "limit 3"
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Model",
+      "sublabel": "one pass per row"
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "KV cache",
+      "sublabel": "consumed IDs"
+    },
+    {
+      "id": "sample",
+      "type": "backend",
+      "label": "Sampler",
+      "sublabel": "choose next ID"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "client",
+      "to": "model",
+      "label": "Prompt [5, 8, 3]",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "model",
+      "to": "cache",
+      "label": "Cache three IDs",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "model",
+      "to": "sample",
+      "label": "Last prompt scores",
+      "variant": "default",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "sample",
+      "to": "model",
+      "label": "Feed back 17",
+      "variant": "return",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "model",
+      "to": "cache",
+      "label": "Append 17",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "model",
+      "to": "sample",
+      "label": "Predict 21",
+      "variant": "default",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "sample",
+      "to": "model",
+      "label": "Feed back 21",
+      "variant": "return",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "model",
+      "to": "cache",
+      "label": "Append 21",
+      "variant": "default",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "model",
+      "to": "client",
+      "label": "Stop after 42",
+      "variant": "emphasis",
+      "y": 541
+    }
+  ]
+}

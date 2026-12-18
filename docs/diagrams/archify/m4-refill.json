@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Does immediate admission always improve throughput?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Workload"
+        },
+        "backend": {
+          "label": "Operation"
+        },
+        "database": {
+          "label": "Measurement"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "top",
+      "label": "Grouped"
+    },
+    {
+      "id": "base",
+      "label": "Admission"
+    },
+    {
+      "id": "bottom",
+      "label": "Padded"
+    }
+  ],
+  "mainPath": [
+    "in0",
+    "in1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "lane": "base",
+      "col": 0,
+      "label": "Eight requests",
+      "sublabel": "four active slots",
+      "type": "frontend",
+      "width": 154
+    },
+    {
+      "id": "in1",
+      "lane": "base",
+      "col": 1,
+      "label": "FP32 decode",
+      "sublabel": "unequal lengths",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a0",
+      "lane": "top",
+      "col": 1,
+      "label": "Group by length",
+      "sublabel": "216 decode calls",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "a1",
+      "lane": "top",
+      "col": 2,
+      "label": "Wait for wave",
+      "sublabel": "89.29 tok/s",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "a2",
+      "lane": "top",
+      "col": 3,
+      "label": "Refill slots",
+      "sublabel": "89.32 tok/s",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b0",
+      "lane": "bottom",
+      "col": 1,
+      "label": "Pad histories",
+      "sublabel": "combine lengths",
+      "type": "backend",
+      "width": 154
+    },
+    {
+      "id": "b1",
+      "lane": "bottom",
+      "col": 2,
+      "label": "110 calls in waves",
+      "sublabel": "133.78 tok/s",
+      "type": "database",
+      "width": 154
+    },
+    {
+      "id": "b2",
+      "lane": "bottom",
+      "col": 3,
+      "label": "79 calls on refill",
+      "sublabel": "163.56 tok/s",
+      "type": "database",
+      "width": 154
+    }
+  ],
+  "edges": [
+    {
+      "id": "in0-in1",
+      "from": "in0",
+      "to": "in1",
+      "label": "plan",
+      "variant": "default"
+    },
+    {
+      "id": "in1-a0",
+      "from": "in1",
+      "to": "a0",
+      "label": "group",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a0-a1",
+      "from": "a0",
+      "to": "a1",
+      "label": "wait",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a1-a2",
+      "from": "a1",
+      "to": "a2",
+      "label": "refill",
+      "variant": "emphasis"
+    },
+    {
+      "id": "in1-b0",
+      "from": "in1",
+      "to": "b0",
+      "label": "pad",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "b0-b1",
+      "from": "b0",
+      "to": "b1",
+      "label": "wait",
+      "variant": "default"
+    },
+    {
+      "id": "b1-b2",
+      "from": "b1",
+      "to": "b2",
+      "label": "refill",
+      "variant": "default"
+    }
+  ]
+}

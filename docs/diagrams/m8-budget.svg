@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" width="960" height="346" role="img">
+<title>Output tokens/s by token budget</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Output tokens/s by token budget</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">M8</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="28" y="104" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Whole prompts</text>
+<rect x="287" y="83" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="83" width="512.0" height="26" rx="0" fill="#50657a" stroke="none"/>
+<text x="930" y="104" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#50657a">285.14</text>
+<text x="28" y="158" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Budget of 1024</text>
+<rect x="287" y="137" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="137" width="507.31" height="26" rx="0" fill="#2058a0" stroke="none"/>
+<text x="930" y="158" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#2058a0">282.53</text>
+<text x="28" y="212" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Budget of 512</text>
+<rect x="287" y="191" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="191" width="472.58" height="26" rx="0" fill="#2058a0" stroke="none"/>
+<text x="930" y="212" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#2058a0">263.19</text>
+<text x="28" y="266" font-size="18" text-anchor="start" font-weight="700" fill="#152f43">Budget of 256</text>
+<rect x="287" y="245" width="512" height="26" rx="0" fill="#edf2f5" stroke="none"/>
+<rect x="287" y="245" width="417.68" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="930" y="266" font-size="19" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="700" fill="#006954">232.61</text>
+<text x="28" y="314" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Four short prompts then eight long prompts. Check latency too.</text>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 343" width="960" height="343" role="img">
+<title>Replay reduces launches while preserving GPU work</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Replay reduces launches while preserving GPU work</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 22</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="25" y="103" font-size="22" text-anchor="start" font-weight="700" fill="#152f43">Eager</text>
+<text x="25" y="156" font-size="18" text-anchor="start" font-weight="700" fill="#50657a">CPU</text>
+<text x="25" y="259" font-size="18" text-anchor="start" font-weight="700" fill="#50657a">GPU</text>
+<rect x="89" y="127" width="83" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="130.5" y="154.78" font-size="17" text-anchor="middle" font-weight="700" fill="#2058a0">launch</text>
+<path d="M130 171L130 228" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(130 228) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="89" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="130.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">Q</text>
+<rect x="180" y="127" width="83" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="221.5" y="154.78" font-size="17" text-anchor="middle" font-weight="700" fill="#2058a0">launch</text>
+<path d="M221 171L221 228" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(221 228) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="180" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="221.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">K</text>
+<rect x="271" y="127" width="83" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="312.5" y="154.78" font-size="17" text-anchor="middle" font-weight="700" fill="#2058a0">launch</text>
+<path d="M312 171L312 228" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(312 228) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="271" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="312.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">V</text>
+<rect x="362" y="127" width="83" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="403.5" y="154.78" font-size="17" text-anchor="middle" font-weight="700" fill="#2058a0">launch</text>
+<path d="M403 171L403 228" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(403 228) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="362" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="403.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">…</text>
+<text x="490" y="103" font-size="22" text-anchor="start" font-weight="700" fill="#152f43">Replay</text>
+<text x="490" y="156" font-size="18" text-anchor="start" font-weight="700" fill="#50657a">CPU</text>
+<text x="490" y="259" font-size="18" text-anchor="start" font-weight="700" fill="#50657a">GPU</text>
+<rect x="554" y="127" width="358" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="733.0" y="155.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">Launch captured graph</text>
+<path d="M582 171L582 214" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(582 214) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="554" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="595.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">Q</text>
+<rect x="645" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="686.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">K</text>
+<rect x="736" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="777.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">V</text>
+<rect x="827" y="230" width="83" height="44" rx="3" fill="#152f43" stroke="none"/>
+<text x="868.5" y="258.8" font-size="20" text-anchor="middle" font-weight="700" fill="#fff">…</text>
+<path d="M554 226v-9H910v9" stroke="#006954" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="732.0" y="209" font-size="17" text-anchor="middle" font-weight="700" fill="#006954">recorded sequence</text>
+<path d="M470 82L470 288" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="27" y="318" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Capture records the operations once. The spacing here does not measure kernel time.</text>
+</g>
+</svg>

@@ -3,9 +3,9 @@ import torch
 
 from mini_infer.kv_cache import (
     KVCacheAllocator,
-    TokenToKVPool,
-    ReqToTokenPool,
     PagedKVCache,
+    ReqToTokenPool,
+    TokenToKVPool,
 )
 
 
@@ -158,60 +158,61 @@ def test_paged_cache_shared_pool():
 
 
 
-    def test_paged_cache_reserve_append():
+def test_paged_cache_reserve_append():
 
-        allocator = KVCacheAllocator(8)
-        request_pool = ReqToTokenPool()
+    allocator = KVCacheAllocator(8)
+    request_pool = ReqToTokenPool()
 
-        memory_pool = TokenToKVPool(
-            num_layers=2,
-            capacity=8,
-            num_kv_heads=2,
-            head_dim=4,
-            dtype=torch.float32,
-            device="cpu",
-        )
+    memory_pool = TokenToKVPool(
+        num_layers=2,
+        capacity=8,
+        num_kv_heads=2,
+        head_dim=4,
+        dtype=torch.float32,
+        device="cpu",
+    )
 
-        cache = PagedKVCache(
-            request_id=0,
-            num_layers=2,
-            allocator=allocator,
-            memory_pool=memory_pool,
-            request_pool=request_pool,
-        )
+    cache = PagedKVCache(
+        request_id=0,
+        num_layers=2,
+        allocator=allocator,
+        memory_pool=memory_pool,
+        request_pool=request_pool,
+    )
 
-        slots = cache.reserve_append(3)
+    slots = cache.reserve_append(3)
 
-        assert slots == [0, 1, 2]
+    assert slots == [0, 1, 2]
+    assert allocator.available_size == 5
+
+    # Reservation does not change written length.
+    assert cache.get_seq_length(0) == 0
+    assert cache.get_seq_length(1) == 0
+
+    k = torch.randn(1, 2, 3, 4)
+    v = torch.randn_like(k)
+
+    for layer_id in range(2):
+
+        cache.write(layer_id, k, v)
+
+        assert cache.get_seq_length(layer_id) == 3
+
+        # No additional slots should be allocated.
         assert allocator.available_size == 5
 
-        # Reservation does not change written length.
-        assert cache.get_seq_length(0) == 0
-        assert cache.get_seq_length(1) == 0
+        actual_k, actual_v = cache.read(layer_id)
 
-        k = torch.randn(1, 2, 3, 4)
-        v = torch.randn_like(k)
+        torch.testing.assert_close(actual_k, k)
+        torch.testing.assert_close(actual_v, v)
 
-        for layer_id in range(2):
+    cache.release()
 
-            cache.write(layer_id, k, v)
-
-            assert cache.get_seq_length(layer_id) == 3
-
-            # No additional slots should be allocated.
-            assert allocator.available_size == 5
-
-            actual_k, actual_v = cache.read(layer_id)
-
-            torch.testing.assert_close(actual_k, k)
-            torch.testing.assert_close(actual_v, v)
-
-        cache.release()
-
-        assert allocator.available_size == 8
-        assert request_pool.mapping == {}
+    assert allocator.available_size == 8
+    assert request_pool.mapping == {}
 
 
+@pytest.mark.cuda
 @pytest.mark.integration
 @pytest.mark.skipif(
     not torch.cuda.is_available(),

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "How slot 5 moves from A to C",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "a",
+      "type": "frontend",
+      "label": "Request A",
+      "sublabel": "[3, 1]"
+    },
+    {
+      "id": "pool",
+      "type": "database",
+      "label": "Allocator",
+      "sublabel": "free stack"
+    },
+    {
+      "id": "map",
+      "type": "database",
+      "label": "Request map",
+      "sublabel": "logical order"
+    },
+    {
+      "id": "c",
+      "type": "frontend",
+      "label": "Request C",
+      "sublabel": "new arrival"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "a",
+      "to": "pool",
+      "label": "Reserve one",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "pool",
+      "to": "a",
+      "label": "Slot 5",
+      "variant": "return",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "a",
+      "to": "map",
+      "label": "Append 5 to [3, 1]",
+      "variant": "default",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "map",
+      "to": "a",
+      "label": "Read [3, 1, 5]",
+      "variant": "return",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "a",
+      "to": "map",
+      "label": "Detach A on finish",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "a",
+      "to": "pool",
+      "label": "Free 3, 1, 5",
+      "variant": "default",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "c",
+      "to": "pool",
+      "label": "Reserve one slot",
+      "variant": "default",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "pool",
+      "to": "c",
+      "label": "Reuse 5",
+      "variant": "return",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "c",
+      "to": "map",
+      "label": "Attach [5]",
+      "variant": "emphasis",
+      "y": 541
+    }
+  ]
+}

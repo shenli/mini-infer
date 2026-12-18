@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Three different pairs reuse one captured graph",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      578
+    ]
+  },
+  "participants": [
+    {
+      "id": "cpu",
+      "type": "frontend",
+      "label": "Runner",
+      "sublabel": "current batch"
+    },
+    {
+      "id": "mgr",
+      "type": "backend",
+      "label": "Manager",
+      "sublabel": "exact sizes"
+    },
+    {
+      "id": "two",
+      "type": "database",
+      "label": "Graph for 2",
+      "sublabel": "shared runner"
+    },
+    {
+      "id": "one",
+      "type": "database",
+      "label": "Graph for 1",
+      "sublabel": "other runner"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "cpu",
+      "to": "mgr",
+      "label": "A and B",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "mgr",
+      "to": "two",
+      "label": "Slots 5 and 6",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "cpu",
+      "to": "mgr",
+      "label": "A and C",
+      "variant": "default",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "mgr",
+      "to": "two",
+      "label": "Slots 7 and 12",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "cpu",
+      "to": "mgr",
+      "label": "C and D",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "mgr",
+      "to": "two",
+      "label": "Slots 13 and 16",
+      "variant": "default",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "cpu",
+      "to": "mgr",
+      "label": "D alone",
+      "variant": "default",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "mgr",
+      "to": "one",
+      "label": "Slot 17",
+      "variant": "emphasis",
+      "y": 495
+    }
+  ]
+}

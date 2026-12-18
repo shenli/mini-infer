@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "How the two residual paths preserve hidden width",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      486
+    ]
+  },
+  "participants": [
+    {
+      "id": "layer",
+      "type": "frontend",
+      "label": "Layer",
+      "sublabel": "width 1,024"
+    },
+    {
+      "id": "norm",
+      "type": "backend",
+      "label": "RMSNorm",
+      "sublabel": "per token"
+    },
+    {
+      "id": "attn",
+      "type": "backend",
+      "label": "Attention",
+      "sublabel": "16 query heads"
+    },
+    {
+      "id": "ffn",
+      "type": "backend",
+      "label": "MLP",
+      "sublabel": "SwiGLU"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "layer",
+      "to": "norm",
+      "label": "Normalize x",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "norm",
+      "to": "attn",
+      "label": "Project Q, K and V",
+      "variant": "default",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "attn",
+      "to": "layer",
+      "label": "Attention update",
+      "variant": "return",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "layer",
+      "to": "norm",
+      "label": "Normalize x + update",
+      "variant": "emphasis",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "norm",
+      "to": "ffn",
+      "label": "Gate and up projections",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "ffn",
+      "to": "layer",
+      "label": "Down projection to 1,024",
+      "variant": "return",
+      "y": 403
+    }
+  ]
+}

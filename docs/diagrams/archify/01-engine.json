@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One step of continuous batching",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      624
+    ]
+  },
+  "participants": [
+    {
+      "id": "engine",
+      "type": "frontend",
+      "label": "Engine",
+      "sublabel": "step()"
+    },
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "Scheduler",
+      "sublabel": "CPU planning"
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "ModelRunner",
+      "sublabel": "pack and sample"
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Qwen3",
+      "sublabel": "decoder layers"
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "KV pool",
+      "sublabel": "device memory"
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-1",
+      "from": "engine",
+      "to": "scheduler",
+      "label": "Choose work",
+      "variant": "default",
+      "y": 173
+    },
+    {
+      "id": "step-2",
+      "from": "scheduler",
+      "to": "engine",
+      "label": "ScheduleBatch",
+      "variant": "return",
+      "y": 219
+    },
+    {
+      "id": "step-3",
+      "from": "engine",
+      "to": "runner",
+      "label": "Run decode and prompt chunks",
+      "variant": "emphasis",
+      "y": 265
+    },
+    {
+      "id": "step-4",
+      "from": "runner",
+      "to": "model",
+      "label": "IDs and positions",
+      "variant": "default",
+      "y": 311
+    },
+    {
+      "id": "step-5",
+      "from": "model",
+      "to": "cache",
+      "label": "Write new KV",
+      "variant": "default",
+      "y": 357
+    },
+    {
+      "id": "step-6",
+      "from": "cache",
+      "to": "model",
+      "label": "Visible history",
+      "variant": "return",
+      "y": 403
+    },
+    {
+      "id": "step-7",
+      "from": "model",
+      "to": "runner",
+      "label": "Next-token logits",
+      "variant": "return",
+      "y": 449
+    },
+    {
+      "id": "step-8",
+      "from": "runner",
+      "to": "engine",
+      "label": "Updated requests",
+      "variant": "return",
+      "y": 495
+    },
+    {
+      "id": "step-9",
+      "from": "engine",
+      "to": "scheduler",
+      "label": "Remove finished",
+      "variant": "default",
+      "y": 541
+    }
+  ]
+}

@@ -1,11 +1,10 @@
 from __future__ import annotations
 
+import logging
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import logging
-
-
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +61,7 @@ class RMSNorm(nn.Module):
 class SwiGLU(nn.Module):
     """
     This module implements the SwiGLU activation function
-    Refer to https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3/modular_qwen3.py for more details.
+    The SiLU gate modulates the up projection before projecting back.
     """
     def __init__(self, hidden_size, intermediate_size):
         super().__init__()

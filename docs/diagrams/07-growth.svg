@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 307" width="960" height="307" role="img">
+<title>Append D to a three-token history</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Append D to a three-token history</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">FIG. 07</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="33" y="98" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Concatenate</text>
+<rect x="33" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="71.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A</text>
+<path d="M71 169L71 203" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(71 203) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="33" y="205" width="77" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="71.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">A</text>
+<rect x="115" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="153.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<path d="M153 169L153 203" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(153 203) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="115" y="205" width="77" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="153.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">B</text>
+<rect x="197" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="235.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">C</text>
+<path d="M235 169L235 203" stroke="#2058a0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(235 203) rotate(90)" fill="#2058a0" d="M0 0L-10 -5V5Z"/>
+<rect x="197" y="205" width="77" height="44" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="235.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#2058a0">C</text>
+<rect x="279" y="205" width="77" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="317.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">D</text>
+<text x="33" y="283" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Copy A, B and C into a new allocation.</text>
+<text x="503" y="98" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Preallocate</text>
+<rect x="503" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="541.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A</text>
+<path d="M541 169L541 203" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(541 203) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="503" y="205" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="541.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">A</text>
+<rect x="585" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="623.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<path d="M623 169L623 203" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(623 203) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="585" y="205" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="623.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<rect x="667" y="122" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="705.5" y="150.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">C</text>
+<path d="M705 169L705 203" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(705 203) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<rect x="667" y="205" width="77" height="44" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="705.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">C</text>
+<rect x="749" y="122" width="77" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="749" y="205" width="77" height="44" rx="3" fill="#ffead9" stroke="none"/>
+<text x="787.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">D</text>
+<rect x="831" y="122" width="77" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<rect x="831" y="205" width="77" height="44" rx="3" fill="url(#skip)" stroke="none"/>
+<text x="869.5" y="233.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">–</text>
+<text x="503" y="283" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Keep the allocation. Write only D.</text>
+<path d="M472 80L472 289" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 from mini_infer.sampling import SamplingParams, sample
@@ -94,3 +95,19 @@ def test_sampling_shape():
     assert result.dtype == torch.long
     assert (result >= 0).all()
     assert (result < 100).all()
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"max_new_tokens": -1},
+        {"top_p": 0},
+        {"top_p": 1.1},
+        {"temperature": -1},
+        {"temperature": float("nan")},
+        {"top_k": -1},
+    ],
+)
+def test_invalid_sampling(options):
+    with pytest.raises(ValueError):
+        SamplingParams(**options)
