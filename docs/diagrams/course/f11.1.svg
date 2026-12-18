@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 578" width="960" height="578" role="img">
+<title>How can five positions occupy two layers?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">How can five positions occupy two layers?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F11.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="25" y="118" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Request A</text>
+<rect x="169.0" y="92" width="79.33333333333333" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="208.66666666666666" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">a0</text>
+<rect x="252.33333333333331" y="92" width="79.33333333333333" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="292.0" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">a1</text>
+<rect x="335.66666666666663" y="92" width="79.33333333333333" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="375.3333333333333" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">a2</text>
+<path d="M429 113L484 113" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(484 113) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="495.0" y="92" width="79.33333333333333" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="534.6666666666666" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">3</text>
+<rect x="578.3333333333334" y="92" width="79.33333333333333" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="618.0" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">7</text>
+<rect x="661.6666666666666" y="92" width="79.33333333333333" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="701.3333333333333" y="120.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">2</text>
+<text x="764" y="119" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Offset [0, 3)</text>
+<text x="25" y="173" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Request B</text>
+<rect x="169.0" y="147" width="121.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="229.5" y="175.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">b0</text>
+<rect x="294.0" y="147" width="121.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="354.5" y="175.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">b1</text>
+<path d="M429 168L484 168" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path transform="translate(484 168) rotate(0)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<rect x="495.0" y="147" width="121.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="555.5" y="175.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<rect x="620.0" y="147" width="121.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="680.5" y="175.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">8</text>
+<text x="764" y="174" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Offset [3, 5)</text>
+<text x="26" y="237" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Host maps above     ·     Device pool below     ·     Each column holds a key and a value per layer.</text>
+<path d="M24 252L936 252" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="27" y="300" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Slot</text>
+<text x="27" y="349" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Layer 0</text>
+<text x="27" y="398" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Layer 1</text>
+<text x="183" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">0</text>
+<rect x="141.0" y="321" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="183.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<rect x="141.0" y="370" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="183.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<text x="271" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">1</text>
+<rect x="229.0" y="321" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="271.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<rect x="229.0" y="370" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="271.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<text x="359" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">2</text>
+<rect x="317.0" y="321" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="359.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a2 · L0</text>
+<rect x="317.0" y="370" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="359.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a2 · L1</text>
+<text x="447" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">3</text>
+<rect x="405.0" y="321" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="447.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a0 · L0</text>
+<rect x="405.0" y="370" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="447.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a0 · L1</text>
+<text x="535" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">4</text>
+<rect x="493.0" y="321" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="535.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<rect x="493.0" y="370" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="535.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<text x="623" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">5</text>
+<rect x="581.0" y="321" width="84.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="623.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">b0 · L0</text>
+<rect x="581.0" y="370" width="84.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="623.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">b0 · L1</text>
+<text x="711" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">6</text>
+<rect x="669.0" y="321" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="711.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<rect x="669.0" y="370" width="84.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="711.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">free</text>
+<text x="799" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">7</text>
+<rect x="757.0" y="321" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="799.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a1 · L0</text>
+<rect x="757.0" y="370" width="84.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="799.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">a1 · L1</text>
+<text x="887" y="300" font-size="19" text-anchor="middle" font-weight="700" fill="#50657a">8</text>
+<rect x="845.0" y="321" width="84.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="887.0" y="349.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">b1 · L0</text>
+<rect x="845.0" y="370" width="84.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="887.0" y="398.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">b1 · L1</text>
+<path d="M447 424V435H266V473" stroke="#006954" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(266 473) rotate(90)" fill="#006954" d="M0 0L-10 -5V5Z"/>
+<text x="305" y="454" font-size="18" text-anchor="start" font-weight="400" fill="#006954">Read K and V by slot</text>
+<rect x="32.0" y="479" width="369.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="216.5" y="507.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">Indexed attention</text>
+<path d="M504 500L416 500" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path transform="translate(416 500) rotate(180)" fill="#50657a" d="M0 0L-10 -5V5Z"/>
+<text x="515" y="488" font-size="19" text-anchor="start" font-weight="400" fill="#152f43">Offsets [0,3,5]     Indices [3,7,2,5,8]</text>
+<text x="515" y="517" font-size="19" text-anchor="start" font-weight="400" fill="#152f43">Valid lengths on final pages [1,1]</text>
+<text x="26" y="554" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">The kernel receives both the device pool and integer metadata. No dense history is required.</text>
+</g>
+</svg>

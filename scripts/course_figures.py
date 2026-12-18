@@ -188,6 +188,144 @@ def devices():
     f.export()
 
 
+def pool():
+    f = plate("F11.1", "How can five positions occupy two layers?", 578)
+    for i, (r, slots) in enumerate((("A", [3, 7, 2]), ("B", [5, 8]))):
+        y = 92 + i * 55
+        f.text(25, y + 26, f"Request {r}", 20, INK, bold=True)
+        row(
+            f,
+            169,
+            y,
+            250,
+            "|".join(f"{r.lower()}{j}" for j in range(len(slots))),
+            GRAY,
+            INK,
+        )
+        f.arrow(429, y + 21, 484, y + 21)
+        row(
+            f,
+            495,
+            y,
+            250,
+            "|".join(map(str, slots)),
+            MINT if i else ICE,
+            TEAL if i else BLUE,
+        )
+        f.text(764, y + 27, ("Offset [0, 3)", "Offset [3, 5)")[i], 19, SLATE)
+    note(
+        f,
+        237,
+        "Host maps above     ·     Device pool below     ·     "
+        "Each column holds a key and a value per layer.",
+    )
+    f.line(24, 252, 936, 252, RULE)
+    for i, s in enumerate(("Slot", "Layer 0", "Layer 1")):
+        f.text(27, 300 + i * 49, s, 20, INK, bold=True)
+    for j, s in enumerate(
+        ("free", "free", "a2", "a0", "free", "b0", "free", "a1", "b1")
+    ):
+        x = 141 + j * 88
+        f.mid(x + 42, 300, j, 19, SLATE)
+        for layer in (0, 1):
+            bg, fg = {"a": (ICE, BLUE), "b": (MINT, TEAL), "f": (GRAY, SLATE)}[s[0]]
+            row(
+                f,
+                x,
+                321 + layer * 49,
+                88,
+                s if s == "free" else f"{s} · L{layer}",
+                bg,
+                fg,
+            )
+    f.path("M447 424V435H266V473", TEAL, 2, True)
+    f.head(266, 473, "down", TEAL)
+    f.text(305, 454, "Read K and V by slot", 18, TEAL)
+    row(f, 32, 479, 373, "Indexed attention", MINT, TEAL)
+    f.arrow(504, 500, 416, 500, SLATE, True)
+    f.text(515, 488, "Offsets [0,3,5]     Indices [3,7,2,5,8]", 19, INK)
+    f.text(515, 517, "Valid lengths on final pages [1,1]", 19, INK)
+    note(
+        f,
+        554,
+        "The kernel receives both the device pool and integer "
+        "metadata. No dense history is required.",
+    )
+    f.export()
+
+
+def ragged():
+    f = plate("F12.1", "How much of the rectangle is useful?", 345)
+    for j in range(6):
+        f.mid(264 + 120 * j, 99, j, 18, SLATE)
+    for i, n in enumerate((6, 4, 5)):
+        y = 114 + i * 52
+        f.text(27, y + 27, f"{'ABC'[i]}    length {n}", 20, INK, bold=True)
+        for j in range(6):
+            s, bg, fg = (
+                ("old", MINT, TEAL)
+                if j < n - 1
+                else (("new", PEACH, RUST) if j == n - 1 else ("× pad", GRAY, SLATE))
+            )
+            row(f, 205 + 120 * j, y, 120, s, bg, fg)
+    note(
+        f,
+        308,
+        "One decode call    ·    15 real key positions / 18 "
+        "columns across rows    ·    3 new physical slots",
+    )
+    f.export()
+    f = plate("F14.2", "Which three rows go to the vocabulary projection?", 371)
+    for i, s in enumerate(("Request", "Packed row", "Position", "Last row?")):
+        f.text(26, 118 + i * 49, s, 19, INK, bold=True)
+    for j, pos in enumerate((4, 5, 3, 4, 5, 0, 1, 2, 3)):
+        x = 182 + j * 83
+        a = 0 if j < 2 else (1 if j < 5 else 2)
+        for i, s in enumerate(
+            ("ABC"[a], str(j), str(pos), "select" if j in (1, 4, 8) else "·")
+        ):
+            bg, fg = (
+                (PEACH, RUST)
+                if s == "select"
+                else [(ICE, BLUE), (MINT, TEAL), (GRAY, INK)][a]
+            )
+            row(f, x, 90 + i * 49, 83, s, bg, fg)
+    note(f, 316, "Query offsets   [0, 2, 5, 9]       ·       Current spans   2, 3, 4")
+    note(
+        f, 348, "KV offsets         [0, 6, 12, 16]   ·       Full lengths      6, 6, 4"
+    )
+    f.export()
+    f = plate("F15.1", "Which physical rows survive a split?", 404)
+    f.text(25, 116, "Before", 20, INK, bold=True)
+    row(f, 183, 87, 350, "10|11|12")
+    row(f, 183, 132, 350, "7|3|20", MINT, TEAL)
+    f.text(557, 114, "Token IDs", 19, BLUE)
+    f.text(557, 160, "Canonical slots", 19, TEAL)
+    f.line(24, 189, 935, 189, RULE)
+    f.text(25, 263, "After", 20, INK, bold=True)
+    row(f, 183, 232, 234, "10|11")
+    row(f, 183, 277, 234, "7|3", MINT, TEAL)
+    for i, (token, slot) in enumerate(((12, 20), (13, 23))):
+        x = 557 + 206 * i
+        f.path(
+            f"M422 276H{470 + i * 27}V{211 + i * 133}H{x + 57}V{232 if not i else 319}",
+            SLATE,
+            2,
+            True,
+        )
+        row(f, x, 232, 118, str(token))
+        row(f, x, 277, 118, str(slot), MINT, TEAL)
+    note(
+        f,
+        380,
+        "Second writer offered [21, 22, 23]. Only slot 23 joins "
+        "the tree. No KV vectors move.",
+    )
+    f.export()
+
+
 if __name__ == "__main__":
     basics()
     devices()
+    pool()
+    ragged()

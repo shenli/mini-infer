@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 371" width="960" height="371" role="img">
+<title>Which three rows go to the vocabulary projection?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Which three rows go to the vocabulary projection?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F14.2</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="26" y="118" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Request</text>
+<text x="26" y="167" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Packed row</text>
+<text x="26" y="216" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Position</text>
+<text x="26" y="265" font-size="19" text-anchor="start" font-weight="700" fill="#152f43">Last row?</text>
+<rect x="182.0" y="90" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="221.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">A</text>
+<rect x="182.0" y="139" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="221.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">0</text>
+<rect x="182.0" y="188" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="221.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">4</text>
+<rect x="182.0" y="237" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="221.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">·</text>
+<rect x="265.0" y="90" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="304.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">A</text>
+<rect x="265.0" y="139" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="304.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">1</text>
+<rect x="265.0" y="188" width="79.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="304.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">5</text>
+<rect x="265.0" y="237" width="79.0" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="304.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">select</text>
+<rect x="348.0" y="90" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<rect x="348.0" y="139" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">2</text>
+<rect x="348.0" y="188" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<rect x="348.0" y="237" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="387.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">·</text>
+<rect x="431.0" y="90" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="470.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<rect x="431.0" y="139" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="470.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<rect x="431.0" y="188" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="470.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">4</text>
+<rect x="431.0" y="237" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="470.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">·</text>
+<rect x="514.0" y="90" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="553.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">B</text>
+<rect x="514.0" y="139" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="553.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">4</text>
+<rect x="514.0" y="188" width="79.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="553.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">5</text>
+<rect x="514.0" y="237" width="79.0" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="553.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">select</text>
+<rect x="597.0" y="90" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="636.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">C</text>
+<rect x="597.0" y="139" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="636.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">5</text>
+<rect x="597.0" y="188" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="636.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">0</text>
+<rect x="597.0" y="237" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="636.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">·</text>
+<rect x="680.0" y="90" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="719.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">C</text>
+<rect x="680.0" y="139" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="719.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">6</text>
+<rect x="680.0" y="188" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="719.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">1</text>
+<rect x="680.0" y="237" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="719.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">·</text>
+<rect x="763.0" y="90" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="802.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">C</text>
+<rect x="763.0" y="139" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="802.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">7</text>
+<rect x="763.0" y="188" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="802.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">2</text>
+<rect x="763.0" y="237" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="802.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">·</text>
+<rect x="846.0" y="90" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="885.5" y="118.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">C</text>
+<rect x="846.0" y="139" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="885.5" y="167.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">8</text>
+<rect x="846.0" y="188" width="79.0" height="42" rx="3" fill="#edf2f5" stroke="none"/>
+<text x="885.5" y="216.0" font-size="19" text-anchor="middle" font-weight="700" fill="#152f43">3</text>
+<rect x="846.0" y="237" width="79.0" height="42" rx="3" fill="#ffead9" stroke="none"/>
+<text x="885.5" y="265.0" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">select</text>
+<text x="26" y="316" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Query offsets   [0, 2, 5, 9]       ·       Current spans   2, 3, 4</text>
+<text x="26" y="348" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">KV offsets         [0, 6, 12, 16]   ·       Full lengths      6, 6, 4</text>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img">
+<title>Which physical rows survive a split?</title>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Which physical rows survive a split?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F15.1</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="25" y="116" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Before</text>
+<rect x="183.0" y="87" width="112.66666666666667" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="239.33333333333334" y="115.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">10</text>
+<rect x="299.6666666666667" y="87" width="112.66666666666667" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="356.0" y="115.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">11</text>
+<rect x="416.33333333333337" y="87" width="112.66666666666667" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="472.6666666666667" y="115.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">12</text>
+<rect x="183.0" y="132" width="112.66666666666667" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="239.33333333333334" y="160.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">7</text>
+<rect x="299.6666666666667" y="132" width="112.66666666666667" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="356.0" y="160.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<rect x="416.33333333333337" y="132" width="112.66666666666667" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="472.6666666666667" y="160.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">20</text>
+<text x="557" y="114" font-size="19" text-anchor="start" font-weight="400" fill="#2058a0">Token IDs</text>
+<text x="557" y="160" font-size="19" text-anchor="start" font-weight="400" fill="#006954">Canonical slots</text>
+<path d="M24 189L935 189" stroke="#c7d4de" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="25" y="263" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">After</text>
+<rect x="183.0" y="232" width="113.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="239.5" y="260.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">10</text>
+<rect x="300.0" y="232" width="113.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="356.5" y="260.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">11</text>
+<rect x="183.0" y="277" width="113.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="239.5" y="305.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">7</text>
+<rect x="300.0" y="277" width="113.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="356.5" y="305.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">3</text>
+<path d="M422 276H470V211H614V232" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="557.0" y="232" width="114.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="614.0" y="260.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">12</text>
+<rect x="557.0" y="277" width="114.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="614.0" y="305.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">20</text>
+<path d="M422 276H497V344H820V319" stroke="#50657a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="763.0" y="232" width="114.0" height="42" rx="3" fill="#e2edfd" stroke="none"/>
+<text x="820.0" y="260.0" font-size="19" text-anchor="middle" font-weight="700" fill="#2058a0">13</text>
+<rect x="763.0" y="277" width="114.0" height="42" rx="3" fill="#d5f2e8" stroke="none"/>
+<text x="820.0" y="305.0" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">23</text>
+<text x="26" y="380" font-size="19" text-anchor="start" font-weight="400" fill="#50657a">Second writer offered [21, 22, 23]. Only slot 23 joins the tree. No KV vectors move.</text>
+</g>
+</svg>
