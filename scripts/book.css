@@ -44,3 +44,17 @@ th { background: #daf1eb; }
   nav li { padding: .39em; }
   a { text-decoration: none; }
 }
+.samples summary { font: 600 1rem/1.5 system-ui, sans-serif; color: #096257; cursor: pointer; }
+@media screen and (max-width: 46rem) {
+  .samples p:has(img) { overflow-x: auto; }
+  .samples p:has(img)::before { content: "Scroll sideways to read the whole figure"; font: .85rem system-ui, sans-serif; color: #395674; }
+  .samples img { min-width: 44rem; }
+}
+@media print {
+  .samples table { break-inside: avoid; }
+  .samples table:has(+ p > em:only-child) { break-after: avoid; }
+  .samples section, .samples #take-the-design-apart { break-before: page; }
+  .samples section pre { break-inside: auto; font-size: 9pt; line-height: 1.21; }
+  .samples pre code { white-space: pre-wrap; }
+  .samples h3, .samples summary { break-after: avoid; }
+}

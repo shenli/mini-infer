@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 378" width="960" height="378" role="img">
+<title>Can the query at position 3 see position 4?</title>
+<defs><pattern id="past" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e4f4ec"/><path d="M0 9L9 0" stroke="#afdac8"/></pattern></defs>
+<defs><pattern id="skip" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f1f4f7"/><path d="M0 9L9 0" stroke="#ced9e1"/></pattern></defs>
+<rect width="960" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Arial, sans-serif">
+<rect x="24" y="19" width="5" height="26" rx="0" fill="#006954" stroke="none"/>
+<text x="44" y="41" font-size="26" text-anchor="start" font-weight="700" fill="#152f43">Can the query at position 3 see position 4?</text>
+<text x="932" y="40" font-size="17" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#50657a">F07.4</text>
+<path d="M24 61L936 61" stroke="#c7d4de" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<path d="M217 118v-9H630v9" stroke="#006954" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="423.5" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#006954">Three cached positions</text>
+<path d="M641 118v-9H912v9" stroke="#a63b13" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="776.5" y="101" font-size="17" text-anchor="middle" font-weight="700" fill="#a63b13">Two new inputs</text>
+<text x="280" y="151" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">0  ·  ID 5</text>
+<rect x="215" y="171" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="280.5" y="205.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<rect x="215" y="237" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="280.5" y="271.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<text x="421" y="151" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">1  ·  ID 8</text>
+<rect x="356" y="171" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="421.5" y="205.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<rect x="356" y="237" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="421.5" y="271.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<text x="562" y="151" font-size="19" text-anchor="middle" font-weight="700" fill="#006954">2  ·  ID 3</text>
+<rect x="497" y="171" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="562.5" y="205.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<rect x="497" y="237" width="131" height="56" rx="3" fill="url(#past)" stroke="none"/>
+<text x="562.5" y="271.8" font-size="20" text-anchor="middle" font-weight="700" fill="#006954">read</text>
+<text x="703" y="151" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">3  ·  ID 17</text>
+<rect x="638" y="171" width="131" height="56" rx="3" fill="#ffead9" stroke="none"/>
+<text x="703.5" y="205.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">read</text>
+<rect x="638" y="237" width="131" height="56" rx="3" fill="#ffead9" stroke="none"/>
+<text x="703.5" y="271.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">read</text>
+<text x="844" y="151" font-size="19" text-anchor="middle" font-weight="700" fill="#a63b13">4  ·  ID 21</text>
+<rect x="779" y="171" width="131" height="56" rx="3" fill="#fee6e3" stroke="none"/>
+<text x="844.5" y="205.8" font-size="20" text-anchor="middle" font-weight="700" fill="#972d28">×  hidden</text>
+<rect x="779" y="237" width="131" height="56" rx="3" fill="#ffead9" stroke="none"/>
+<text x="844.5" y="271.8" font-size="20" text-anchor="middle" font-weight="700" fill="#a63b13">read</text>
+<text x="24" y="150" font-size="18" text-anchor="start" font-weight="400" fill="#50657a">Key position</text>
+<text x="24" y="193" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Row 0   ·   ID 17</text>
+<text x="24" y="218" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">position 3</text>
+<text x="24" y="259" font-size="20" text-anchor="start" font-weight="700" fill="#152f43">Row 1   ·   ID 21</text>
+<text x="24" y="284" font-size="17" text-anchor="start" font-weight="400" fill="#50657a">position 4</text>
+<text x="24" y="344" font-size="21" text-anchor="start" font-weight="700" fill="#152f43">Visible when column ≤ 3 + row</text>
+<text x="928" y="344" font-size="21" text-anchor="end" font-family="Menlo, Consolas, monospace" font-weight="400" fill="#2058a0">tril(diagonal=5−2)</text>
+</g>
+</svg>

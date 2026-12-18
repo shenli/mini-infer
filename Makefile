@@ -42,10 +42,12 @@ viewers:
 
 figures:
 	python3 scripts/figures.py
+	python3 scripts/sample_figures.py
 	python3 scripts/results.py
 
 docs-check:
 	python3 scripts/figures.py --check
+	python3 scripts/sample_figures.py --check
 	python3 scripts/results.py --check
 	python3 scripts/book.py --check
 
