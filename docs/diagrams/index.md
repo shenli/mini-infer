@@ -1,6 +1,10 @@
 # Visual guide to mini-infer
 
-Each of the 36 original figures has two views. Open the **walkthrough** to trace the operations in Archify’s exported diagram. Open the **figure** to inspect the exact tensors, time steps or measured values. The [offline gallery](#offline-gallery) adds zoom and interactive tracing.
+The 37 figures in this gallery each have two views. Open the **walkthrough** to trace the operations in Archify’s exported diagram. Open the **figure** to inspect the exact tensors, time steps or measured values. The [offline gallery](#offline-gallery) adds zoom and interactive tracing.
+
+## Engine architecture
+
+Start with the [module map](00-modules.svg) to see who owns the requests, model batches and cache slots. Open the [dependency diagram](archify/00-modules.svg) for the relationships between modules or read the [architecture guide](../architecture.md). The [Archify source](archify/00-modules.json) cites the implementation at d0f6e7e.
 
 ## Course illustrations
 
@@ -74,7 +78,7 @@ The [course manifest](course.md) maps chapter questions to the illustrations, in
 
 ## Offline gallery
 
-With Node and [Archify](https://github.com/tt-a1i/archify) installed, run `make viewers` and open `build/archify/index.html`. The index and the 36 interactive pages work offline. Select a component to trace its connections. Each viewer can be opened on its own.
+With Node and [Archify](https://github.com/tt-a1i/archify) installed, run `make viewers` and open `build/archify/index.html`. The index and the 37 interactive pages work offline. Select a component to trace its connections. Each viewer can be opened on its own.
 
 The [builder](../../scripts/archify.py) uses Archify 2.17 from `~/.codex/skills/archify` by default. Set `ARCHIFY_HOME` to the directory containing `bin/archify.mjs` for another installation. To collect browser measurements and screenshots as well, run `python3 scripts/archify.py --visual` with Chrome or Chromium available.
 

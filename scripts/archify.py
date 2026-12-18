@@ -25,6 +25,7 @@ def check(receipt, *args):
 def build(source, visual):
     spec = json.loads(source.read_text())
     kind = spec["diagram_type"]
+    evidence = ["--repo-root", "."] if "repository" in spec["meta"] else []
     base = OUT / source.stem
     html = base.with_suffix(".html")
     result = check(
@@ -34,6 +35,7 @@ def build(source, visual):
         source,
         "--quality",
         "showcase",
+        *evidence,
     )
     assert result["ok"] and len(result["checks"]) == 9
     assert result["composition"]["summary"] == {"errors": 0, "warnings": 0}
@@ -45,6 +47,7 @@ def build(source, visual):
         html,
         "--quality",
         "showcase",
+        *evidence,
     )
     print(html, flush=True)
     if visual:
@@ -62,6 +65,7 @@ def build(source, visual):
 
 def gallery(files, visual):
     groups = {
+        "00": "Engine architecture",
         "01": "Model and generation",
         "05": "Caching and scheduling",
         "12": "Memory and attention",
