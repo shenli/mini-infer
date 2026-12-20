@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="f21.1" name="How many times does a layer call the cache?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: How many times does a layer call the cache?
+Visual protagonist: The same four slots at two layers
+Spatial encoding: Each rectangle represents one logical update of both K and V.
+Reject if: Call count is interpreted as a measured count of kernel launches.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="single" value="One request per update" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="180" y="30" width="440" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vector" value="One update per batch" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="730" y="30" width="440" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="layer0" value="Layer 0" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="160" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="layer0slot0" value="4" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="170" y="150" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer0slot1" value="18" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer0slot2" value="24" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="430" y="150" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer0slot3" value="40" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="batch0" value="[4, 18, 24, 40]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="750" y="150" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1" value="Layer 1" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="320" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1slot0" value="4" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="170" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1slot1" value="18" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="300" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1slot2" value="24" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="430" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1slot3" value="40" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="560" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="batch1" value="[4, 18, 24, 40]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="750" y="310" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="old" value="8 logical updates" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="220" y="450" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="new" value="2 logical updates" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="750" y="450" width="400" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

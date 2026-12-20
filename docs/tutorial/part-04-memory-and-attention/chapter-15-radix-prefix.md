@@ -12,7 +12,7 @@ Imagine the tree already holds [10,11,12] → [7,3,20]. Another request computed
 
 ![Before split, common compressed edge and two children with their canonical slots](../../diagrams/course/f15.1.svg)
 
-*F15.1 · The edge labels name token IDs above slot IDs. Follow either branch from the root. Incoming slots 21 and 22 are absent from both paths.*
+*F15.1 · Read the token IDs above their slots. Both branches keep slots 7 and 3 for the shared prefix. Which of the three offered slots survives the split?*
 
 ## Make lookup change the tree
 

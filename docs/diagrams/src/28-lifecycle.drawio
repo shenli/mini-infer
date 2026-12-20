@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="28-lifecycle" name="What happens to request B after admission?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: What happens to request B after admission?
+Visual protagonist: The prompt cursor becomes an output count and finally retained history.
+Spatial encoding: Follow the arrows from admission to the final eviction.
+Reject if: The last output is cached or finish implies immediate eviction.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b0" value="Submit B&#10;7 prompt tokens" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="Pin 2 prefix slots" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="440" y="20" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b0-b1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b0" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Cursor at 2 of 7" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="20" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b1-b2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" value="Step 2   ·   A + 2&#10;Finish B’s prompt" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="250" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="Step 1   ·   A + 3&#10;Cursor at 5 of 7" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="440" y="250" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="Start mixed work" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="250" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b2-m2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b2" target="m2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2-m1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m2" target="m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m1-m0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m1" target="m0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d0" value="First output for B" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="Steps 3 to 5&#10;Three more outputs" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="440" y="490" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d0-d1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d0" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Finish B&#10;Retain 10 slots" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="490" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d1-d2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0-d0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m0" target="d0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="free" value="Evict idle prefixes&#10;32 free slots" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="690" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d2-free" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="free">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="f19.2" name="How do two partial sums become one attention result?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: How do two partial sums become one attention result?
+Visual protagonist: The shared maximum determines the scale
+Spatial encoding: Two reductions merge only after rescaling.
+Reject if: Partial averages are combined without their weights.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="part0" value="Scores   0, ln 2&#10;m = ln 2    z = 1.5    u = 9" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="480" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="scale0" value="z = 0.75    u = 4.5" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="100" y="310" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="part0-scale0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="part0" target="scale0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part1" value="Scores   ln 4&#10;m = ln 4    z = 1    u = 10" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="660" y="20" width="480" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="scale1" value="z = 1    u = 10" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="700" y="310" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="part1-scale1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="part1" target="scale1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="merged" value="Shared maximum ln 4&#10;(4.5 + 10) / (0.75 + 1) = 58 / 7" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="340" y="530" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="scale0-merged" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.25;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="scale0" target="merged">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="470" />
+              <mxPoint x="470" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="scale1-merged" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.75;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="scale1" target="merged">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="470" />
+              <mxPoint x="730" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label0" value="× 0.5" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="240" y="200" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="× 1" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="840" y="200" width="120" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

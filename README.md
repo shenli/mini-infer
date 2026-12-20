@@ -25,7 +25,7 @@ A tokenizer splits text into pieces called tokens and assigns each piece an inte
 
 Each **decode** step feeds the last prediction back into the model. If the next predictions are `21` and `42`, which of those IDs has the model actually read when we stop?
 
-[![Prefill reads 5, 8, 3 and predicts 17. Two decode steps read 17 and 21, ending with the prediction 42.](docs/diagrams/04-generation.svg)](docs/diagrams/archify/04-generation.svg)
+![Prefill reads 5, 8, 3 and predicts 17. Two decode steps read 17 and 21, ending with the prediction 42.](docs/diagrams/04-generation.svg)
 
 The model has read five tokens. It never had to read `42`. At each layer, attention saves a **key** and a **value** for every position it has read. Together these form the **KV cache**. How long should that cache be after each pass?
 
@@ -55,7 +55,7 @@ Imagine one person is halfway through an answer when another submits a long prom
 2. **Run the model.** The [runner](mini_infer/model_runner.py) groups the inputs. Attention reads each request’s history from memory and saves new results for later.
 3. **Return predictions.** The engine selects a token for each request ready to produce one. It updates the requests, releases finished work and schedules another turn.
 
-[![A scheduling decision becomes model inputs, attention reads and writes the cache, and sampling returns token IDs](docs/diagrams/01-engine.svg)](docs/diagrams/archify/01-engine.svg)
+![A scheduling decision becomes model inputs, attention reads and writes the cache, and sampling returns token IDs](docs/diagrams/01-engine.svg)
 
 [Trace a request through the architecture](docs/architecture.md) · [Explore interactive diagrams](docs/diagrams/index.md) · [See the tensor shapes](docs/tensor-shapes.md)
 

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="07-growth" name="What moves when D arrives?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: What moves when D arrives?
+Visual protagonist: A three-token history
+Spatial encoding: The same append branches into replacement or a slice write.
+Reject if: Preallocation looks like a copy of A, B and C.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="history" value="History [A, B, C]   +   new token D" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="320" y="30" width="560" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="op0" value="Copy A, B, C and write D" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="70" y="310" width="480" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="history-op0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.25;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="history" target="op0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="180" />
+              <mxPoint x="310" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="result0" value="New allocation&#10;[A, B, C, D]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="70" y="490" width="480" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="op0-result0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="op0" target="result0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="op1" value="Write D at position 3" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="650" y="310" width="480" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="history-op1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.75;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="history" target="op1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="180" />
+              <mxPoint x="890" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="result1" value="Same allocation&#10;[A, B, C, D, unused]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="650" y="490" width="480" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="op1-result1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="op1" target="result1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label0" value="Concatenate" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="210" y="240" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="Preallocate" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="790" y="240" width="200" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

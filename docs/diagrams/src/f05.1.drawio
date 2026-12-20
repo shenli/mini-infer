@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="f05.1" name="Which candidates survive both filters?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: Which candidates survive both filters?
+Visual protagonist: A top-k filter changes the denominator
+Spatial encoding: The candidate set shrinks before the cumulative mass test.
+Reject if: The top-p calculation uses 100 as denominator or discards ID 1.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="set0" value="Five candidates&#10;IDs 0, 1, 2, 3, 4" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="set1" value="Top 3&#10;IDs 0, 1, 2" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="440" y="30" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="set0-set1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="set0" target="set1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="set2" value="Top p = 0.75&#10;IDs 0 and 1" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="30" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="set1-set2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="set1" target="set2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="weight0" value="Weights&#10;40, 30, 15, 10, 5" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="weight1" value="Weights&#10;40, 30, 15" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="440" y="290" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="weight2" value="Weights&#10;40, 30" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="850" y="290" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="set0-weight0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="set0" target="weight0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="set1-weight1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="set1" target="weight1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="set2-weight2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="set2" target="weight2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mass" value="Mass before ID 1 = 40 / 85 ≈ 0.471     ·     Mass before ID 2 = 70 / 85 ≈ 0.824" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=26;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="460" width="1100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="label0" value="Total 100" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="110" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="Total 85" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="520" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="Total 70" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="930" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

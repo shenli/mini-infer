@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="15-paged" name="Where is paged history gathered?">
+    <mxGraphModel page="0" grid="1" gridSize="10" pageWidth="1200" pageHeight="900" background="#FBFBFB" shadow="0">
+      <root>
+        <!-- Reader question: Where is paged history gathered?
+Visual protagonist: Three ways to consume the same slot lists
+Spatial encoding: The backend branches share the map at the top.
+Reject if: The indexed kernel appears to build a dense batch.
+Layout: 10 px grid, 1200 px canvas. -->
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="slots" value="A [3, 1, 5]     ·     B [4, 0]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="600" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="access0" value="Gather a dense batch&#10;Pad B to length 3" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="10" y="300" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="slots-access0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.2;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="slots" target="access0">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="170" />
+              <mxPoint x="190" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end0" value="Batched PyTorch&#10;Mask the last key of B" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="10" y="500" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="access0-end0" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="access0" target="end0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="access1" value="Gather per request&#10;Lengths 3 and 2" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="slots-access1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="slots" target="access1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end1" value="Separate PyTorch calls&#10;One per request" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="420" y="500" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="access1-end1" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="access1" target="end1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="access2" value="Index the pool&#10;Offsets [0, 3, 5]" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="830" y="300" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="slots-access2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.8;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="slots" target="access2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="170" />
+              <mxPoint x="1010" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end2" value="Paged attention&#10;Read KV directly" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#F2F2F2;fontSize=26;arcSize=26;" vertex="1" parent="1">
+          <mxGeometry x="830" y="500" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="access2-end2" style="html=0;edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;strokeColor=#919191;strokeWidth=1.8;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=22;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="access2" target="end2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label0" value="Padded" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="100" y="200" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="Reference" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="510" y="200" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="FlashInfer" style="rounded=1;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontStyle=1;strokeColor=#DCDCDC;strokeWidth=1.7;fontColor=#404040;fillColor=#FBFBFB;fontSize=22;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="920" y="200" width="180" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

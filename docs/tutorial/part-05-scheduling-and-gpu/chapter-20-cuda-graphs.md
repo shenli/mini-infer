@@ -52,7 +52,7 @@ What does the first caller pay for? Before recording anything, mini-infer runs t
 
 ![On a cold call the engine prepares, warms up three times and captures once. Both the first and later calls refresh the inputs and replay.](../../diagrams/samples/f20.2.svg)
 
-*F20.2 · The first real prediction also uses replay. The engine advances the request once, after replay. On later calls of this size, follow the shorter path on the right.*
+*F20.2 · The first real prediction also uses replay. The engine advances the request once, after replay. Start at “Later call” to see which three operations the next eligible batch skips.*
 
 ## Build a graph small enough to inspect
 

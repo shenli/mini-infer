@@ -75,7 +75,7 @@ Consider a single decode step with 16 live requests and 28 layers.
 
 These are counts of calls in the implementation, not GPU kernel timings. FlashInfer reads paged history efficiently, but it does not eliminate the Python loop that writes the new K and V before attention.
 
-![How the two paged paths update the same slots](../diagrams/archify/24-write.svg)
+![How the two paged paths update the same slots](../diagrams/24-write.svg)
 
 ### Isolate the writes
 

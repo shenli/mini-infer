@@ -37,6 +37,10 @@ The [prototype validation log](review.md#nvidia-validation) records separate Ubu
 
 ## Reading and distribution
 
+After the [diagram update](../diagrams/index.md#editing-figures), the full PDF spans 133 pages and the two sample chapters span 32. All 60 illustrations in the offline book loaded at widths of 360, 768 and 1,360 pixels. The 37 editable diagrams passed geometry and text checks.
+
+### Original course build
+
 - `python3 scripts/book.py --markdown`, `make book` and `make pdf` produced the combined manuscript, offline HTML and 130-page PDF in `build/`. The Markdown uses relative image paths. Share HTML or PDF for a standalone copy.
 - `python3 scripts/book.py --samples --pdf` produced 31 pages and `python3 scripts/book.py --legacy --pdf` produced 44 using Git history at d0f6e7e. Only the legacy build needs that commit. The earlier [sample review](review.md) describes the shorter prototype build.
 - The [illustration manifest](../diagrams/course.md) covers 60 placements. There are 33 new SVGs alongside 36 retained originals with Archify companions. Offline Chrome loaded every course image and resolved internal links at 360, 768 and 1360 pixels without page overflow. Checks included SVG text bounds, dark preference, grayscale and PDF page previews. Chrome emitted display-link diagnostics but finished all three exports. There was no physical print proof.

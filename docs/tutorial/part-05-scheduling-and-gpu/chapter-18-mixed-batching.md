@@ -48,7 +48,7 @@ Lay down [4,7,8,11] and write [3,2,3,1] below it. The query offsets are [0,1,3,4
 
 ![Four packed query rows map to three logits and then two sampled destinations](../../diagrams/course/f18.2.svg)
 
-*F18.2 · Keep the column labels. Task B advances even though the second emitted ID belongs to C.*
+*F18.2 · Follow the selected rows down each column. Task B advances even though the second emitted ID belongs to C.*
 
 ## A bug that returns the right number of tokens
 

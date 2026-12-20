@@ -66,7 +66,7 @@ To see why a full score matrix is optional, give three values [2,8,4] unnormaliz
 
 ![Two tiles contribute different total weights to a single attention result](../../diagrams/course/f13.4.svg)
 
-*F13.4 · Cover the last column. Multiply the values by their weights within each tile. Add the two numerators and the two denominators before dividing.*
+*F13.4 · Cover the result at the bottom. Multiply the values by their weights within each tile. Add the two numerators and the two denominators before dividing.*
 
 Run `uv run --frozen python -m scripts.lab 5` for an independent pair of maps. Compare only the boundaries, then read [the metadata tests](../../../tests/test_attention_metadata.py).
 

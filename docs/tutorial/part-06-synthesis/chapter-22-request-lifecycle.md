@@ -8,7 +8,7 @@ This time we will follow a **recorded CPU execution**. The numbers in this chapt
 
 ![Request lifetime from admission through partial prompt execution, completion and eviction](../../diagrams/28-lifecycle.svg)
 
-*F22.1 · Read the lifecycle top to bottom. Use the CPU branch for this experiment. Graph eligibility is considered separately below.*
+*F22.1 · Start at the upper left. Follow the arrows back across the second row as B finishes its prompt on the CPU. Graph eligibility is considered separately below.*
 
 The [tiny engine](../../../examples/trace_request.py) uses two layers, a 32-slot pool, two active places and a step budget of four. The tokenizer splits strings of integers. The scheduler and model runner are the actual implementations. The packed and paged reference backends run on CPU. A forward pre-hook observes inputs **after reservation** and **before any layer writes them**.
 

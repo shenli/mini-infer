@@ -19,7 +19,7 @@ Try the questions before looking at the solutions. In 07, change the middle inpu
 
 ## Figure manifest
 
-All ten are original schematics. Each row names a function in [the generator](../../scripts/sample_figures.py). The chapter is the first two digits. Timings in F20.1 are illustrative. Numerical benchmark tables are documented separately in the measurement notes.
+All ten are original schematics. Each row links an editable drawing or names a function in [the generator](../../scripts/sample_figures.py). The chapter is the first two digits. Timings in F20.1 are illustrative. Numerical benchmark tables are documented separately in the measurement notes.
 
 | Output | Source and form | Question | Data |
 |---|---|---|---|
@@ -28,11 +28,11 @@ All ten are original schematics. Each row names a function in [the generator](..
 | [F07.3](../diagrams/samples/f07.3.svg) | reuse · layer grid | Does 42 have KV? | Five consumed lab inputs |
 | [F07.4](../diagrams/samples/f07.4.svg) | reuse · mask | Where does the diagonal start? | Three past, two incoming |
 | [F20.1](../diagrams/samples/f20.1.svg) | timeline · CPU and GPU | When is the GPU idle? | Four 2 µs kernels, 5 µs spacing |
-| [F20.2](../diagrams/samples/f20.2.svg) | timeline · sequence | Which work happens once? | [Capture and replay](../../mini_infer/cuda_graph_runner.py) |
+| [F20.2](../diagrams/samples/f20.2.svg) | [Draw.io](../diagrams/src/f20.2.drawio) · sequence | Which work happens once? | [Capture and replay](../../mini_infer/cuda_graph_runner.py) |
 | [F20.3 and F20.4](../diagrams/samples/f20.3+4.svg) | addresses · three frames | How can a fixed pointer select slot 24 after slot 4? | Replay lab plus symbolic logits |
-| [F20.5](../diagrams/samples/f20.5.svg) | addresses · references | Does a second size duplicate weights? | [Backend](../../mini_infer/attention/flashinfer_backend.py) and runner |
-| [F20.6](../diagrams/samples/f20.6.svg) | dispatch · decision table | Do two inputs always qualify? | [Model runner](../../mini_infer/model_runner.py), sizes 1, 2, 4 |
-| [F20.7](../diagrams/samples/f20.7.svg) | dispatch · state transition | When do lengths agree? | First pair, [cache commit](../../mini_infer/kv_cache/paged.py) |
+| [F20.5](../diagrams/samples/f20.5.svg) | [Draw.io](../diagrams/src/f20.5.drawio) · references | Does a second size duplicate weights? | [Backend](../../mini_infer/attention/flashinfer_backend.py) and runner |
+| [F20.6](../diagrams/samples/f20.6.svg) | [Draw.io](../diagrams/src/f20.6.drawio) · decision table | Do two inputs always qualify? | [Model runner](../../mini_infer/model_runner.py), sizes 1, 2, 4 |
+| [F20.7](../diagrams/samples/f20.7.svg) | [Draw.io](../diagrams/src/f20.7.drawio) · state transition | When do lengths agree? | First pair, [cache commit](../../mini_infer/kv_cache/paged.py) |
 
 ## Checks performed
 

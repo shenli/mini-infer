@@ -1,8 +1,8 @@
 # Inside the inference engine
 
-[![Engine owns the scheduler, model runner and paged KV cache manager. The scheduler tracks requests, the runner executes model batches and the cache manager owns token storage.](diagrams/00-modules.svg)](diagrams/archify/00-modules.svg)
+![Engine owns the scheduler, model runner and paged KV cache manager. The scheduler tracks requests, the runner executes model batches and the cache manager owns token storage.](diagrams/00-modules.svg)
 
-*The three branches group responsibilities within one process. This view shows continuous batching with paged storage. [Explore the module dependencies](diagrams/archify/00-modules.svg).*
+*The three branches group responsibilities within one process. This view shows continuous batching with paged storage. [Editable module map](diagrams/src/00-modules.drawio).*
 
 [Engine](../mini_infer/engine.py) loads the tokenizer and Qwen3 weights once. The most useful distinction when reading the code is **which state each module owns**.
 
@@ -36,7 +36,7 @@ while not request.is_finished():
         print(token_id)
 ```
 
-![Engine asks the scheduler for work. ModelRunner prepares the inputs, runs Qwen3 against the KV pool and updates the requests. Engine then removes finished requests.](diagrams/archify/01-engine.svg)
+![Engine asks the scheduler for work. ModelRunner prepares the inputs, runs Qwen3 against the KV pool and updates the requests. Engine then removes finished requests.](diagrams/01-engine.svg)
 
 *On the CPU, the scheduler picks the requests. The runner turns that decision into tensors for the model and translates the resulting scores back into output IDs. The weights and cache stay on the selected device. This step takes one model call, also called a forward pass.*
 
@@ -97,7 +97,7 @@ Read across row 1. Why can `14` read slot 5 but neither 4 nor 6?
 - **Another request is invisible.** The [offsets](../mini_infer/attention/metadata.py) split the four query rows into groups of one and three. They split the eight KV entries into histories of three and five. The [reference backend](../mini_infer/attention/packed_reference.py) pairs each group with its own history. Slot 4 belongs to A.
 - **The future is invisible.** Slot 6 belongs to B, but holds the next token, `15`. The [causal mask](../mini_infer/attention/naive_backend.py) hides it from `14` even though the model processes both in one call.
 
-The [request map](../mini_infer/kv_cache/request_pool.py) includes all four new destinations before the first layer runs. At that instant each request still has only two computed positions. One slot number selects storage across **all** layers in the [KV pool](../mini_infer/kv_cache/memory_pool.py). The two-layer example needs four new slots, just as a 28-layer model would. [See the physical layout](diagrams/archify/12-pool.svg) and [tensor shapes](tensor-shapes.md).
+The [request map](../mini_infer/kv_cache/request_pool.py) includes all four new destinations before the first layer runs. At that instant each request still has only two computed positions. One slot number selects storage across **all** layers in the [KV pool](../mini_infer/kv_cache/memory_pool.py). The two-layer example needs four new slots, just as a 28-layer model would. [See the physical layout](diagrams/12-pool.svg) and [tensor shapes](tensor-shapes.md).
 
 ## Why only A gets a token
 
@@ -115,7 +115,7 @@ The final lines of the first step show the difference between streaming and fini
 
 On the next step B consumes `17 18` and gets its first prediction. A finishes in step 3 and B in step 5.
 
-![B borrows two positions, completes its prompt in two mixed calls and produces four outputs before its computed positions pass to the prefix cache.](diagrams/archify/28-lifecycle.svg)
+![B borrows two positions, completes its prompt in two mixed calls and produces four outputs before its computed positions pass to the prefix cache.](diagrams/28-lifecycle.svg)
 
 *B has seven prompt IDs and four output IDs at completion. Only ten have passed through the model. The last prediction never became an input.*
 
@@ -135,7 +135,7 @@ Steps 1 and 2 mix prompt and decode work. Step 3 is the first pure decode batch,
 | [Batched writes](../mini_infer/attention/context.py) update a whole decode batch at once | The runner prepares one vector of destinations for all layers, then commits the new lengths after the forward. | Each decoding request still needs one new slot. You can enable batched writes independently of graph replay. |
 | [CUDA Graphs](../mini_infer/cuda_graph_runner.py) replay a recorded forward | For eligible pure decode, the runner copies fresh IDs, positions and slot indices into fixed buffers. | Scheduling, slot allocation, length updates and sampling happen outside replay. Mixed calls run eagerly. |
 
-These choices explain a surprising [benchmark result](benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv). FlashInfer could read a batch of 16 histories while the engine still wrote them one request at a time. Batching the writes raised paged throughput from **887 to 1,711 output tokens/s** before enabling graphs. The fixed contiguous batch reached **1,557**. Both paged runs produced identical token IDs. The contiguous run diverged. See [the write operations side by side](diagrams/archify/24-write.svg).
+These choices explain a surprising [benchmark result](benchmarks/README.md#why-did-paged-kv-trail-contiguous-kv). FlashInfer could read a batch of 16 histories while the engine still wrote them one request at a time. Batching the writes raised paged throughput from **887 to 1,711 output tokens/s** before enabling graphs. The fixed contiguous batch reached **1,557**. Both paged runs produced identical token IDs. The contiguous run diverged. See [the write operations side by side](diagrams/24-write.svg).
 
 ## Finding the active path
 
@@ -143,6 +143,6 @@ The [default configuration](../mini_infer/config.py) uses contiguous storage, gr
 
 1. **How much work fits?** `kv_cache_capacity` bounds physical paged slots. `max_num_batched_tokens` bounds new input positions per step. The older `max_cache_tokens`, `max_batch_tokens` and `page_size` fields on `EngineConfig` do not control these decisions.
 2. **Can the work share one call?** With `enable_mixed_batch` and both task types present, the runner packs them together. Otherwise it processes decode first, then prefill. Packed prefill can combine different prompt lengths. Grouped execution separates incompatible lengths.
-3. **How does pure decode run?** A paged attention backend takes priority over padding. Otherwise the runner pads histories or groups equal lengths. For paged CUDA decode it checks [graph eligibility](diagrams/archify/25-buckets.svg) before reserving slots. An unsupported batch size runs eagerly.
+3. **How does pure decode run?** A paged attention backend takes priority over padding. Otherwise the runner pads histories or groups equal lengths. For paged CUDA decode it checks [graph eligibility](diagrams/25-buckets.svg) before reserving slots. An unsupported batch size runs eagerly.
 
 [Supported combinations and failure handling](limitations.md) · [Five-step trace](tutorial/part-06-synthesis/chapter-22-request-lifecycle.md) · [Diagram index](diagrams/index.md)

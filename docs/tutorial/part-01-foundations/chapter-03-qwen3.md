@@ -20,7 +20,7 @@ At position zero only the first value is visible. Position one sees both, and wi
 
 ![An attention branch and a feed-forward branch each return to the residual stream](../../diagrams/02-layer.svg)
 
-*F03.1 · Follow one row down the layer. At the attention product, look sideways at the other visible rows. Repeat the layer with a new set of parameters.*
+*F03.1 · Follow the top path first. Its sum h becomes the input to the lower path. Trace both skip connections to see why each addition preserves the width of 1,024.*
 
 ## Follow the residual
 

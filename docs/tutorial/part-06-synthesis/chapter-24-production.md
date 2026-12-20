@@ -12,7 +12,7 @@ Suppose the busy worker can start the remaining work in 60 ms. The idle worker c
 
 ![A client reaches a router and two workers with separate KV ownership and a possible transfer](../../diagrams/course/f24.1.svg)
 
-*F24.1 · Only the single worker computation is implemented here. Gray areas show extra responsibilities a deployment would need. A slot number alone has no meaning on the other worker.*
+*F24.1 · Each worker has its own pool. The router and the transfer along the dashed arrow are hypothetical. mini-infer implements one worker, and its slot numbers are local to that worker.*
 
 Our [engine](../../../mini_infer/engine.py) is synchronous, single-device and designed around dense Qwen3. One process chooses work, prepares inputs and updates requests. The [compatibility table](../../limitations.md) lists the actual constraints. The designs below are reading directions and thought experiments. The linked source revisions were inspected on December 18, 2026. No cross-engine benchmark was run.
 
